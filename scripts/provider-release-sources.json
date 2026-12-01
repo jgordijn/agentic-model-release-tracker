@@ -499,6 +499,24 @@
       ],
       "includeSignals": ["Celeris", "model", "coding", "agentic", "tool use", "reasoning"],
       "excludeSignals": ["voice-only", "research-only", "feature", "preview-only", "integration"]
+    },
+    {
+      "name": "StepFun",
+      "group": "Chinese+Other",
+      "primarySources": [
+        "https://www.stepfun.com/",
+        "https://www.stepfun.com/step-5",
+        "https://huggingface.co/stepfun-ai",
+        "https://platform.stepfun.ai/docs/en/guides/models/step-5"
+      ],
+      "searchQueries": [
+        "site:stepfun.com StepFun model release coding agentic after:{since}",
+        "site:stepfun.com/step-5 Step 5 model release coding agentic after:{since}",
+        "site:platform.stepfun.ai/docs/en/guides/models/step-5 Step 5 model coding agentic after:{since}",
+        "site:huggingface.co/stepfun-ai Step model coding agentic after:{since}"
+      ],
+      "includeSignals": ["StepFun", "Step", "model", "coding", "agentic", "tool use", "software engineering"],
+      "excludeSignals": ["quantization", "fine-tune", "image-only", "audio-only", "preview-only"]
     }
   ],
   "missingLabs": [
@@ -531,20 +549,6 @@
       ],
       "includeSignals": ["Cohere", "Command", "Aya", "model", "coding", "agentic", "tool use"],
       "excludeSignals": ["tiny", "vision-only", "translation-only", "adapter", "quantization"]
-    },
-    {
-      "name": "StepFun",
-      "group": "Missing labs",
-      "primarySources": [
-        "https://www.stepfun.com/",
-        "https://huggingface.co/stepfun-ai"
-      ],
-      "searchQueries": [
-        "site:stepfun.com StepFun model release coding agentic after:{since}",
-        "site:huggingface.co/stepfun-ai Step model coding agentic after:{since}"
-      ],
-      "includeSignals": ["StepFun", "Step", "model", "coding", "agentic", "tool use"],
-      "excludeSignals": ["quantization", "fine-tune", "image-only", "audio-only"]
     },
     {
       "name": "AI21 Labs",

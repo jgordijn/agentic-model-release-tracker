@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 67);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 68);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -54,6 +54,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Agnes 2.5 Pro Theta": [24, "default"],
     "Claude Fable 5.2": [65, "max"],
     "Muse Ember": [36, "max"],
+    "Step 5": [40, "default"],
     "JT-4.1 Flash 236B A21B": [19, "default"],
   };
   for (const [model, [score, configuration]] of Object.entries(expected)) {
@@ -89,17 +90,17 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("November 24 refresh preserves the November 23 baseline and adds one verified model row", () => {
-  const newModels = new Set(["Ling-3.2-air"]);
+test("December 1 refresh preserves the November 24 baseline and adds one verified model row", () => {
+  const newModels = new Set(["Step 5"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model));
 
-  assert.equal(baseline.length, 184, "November 23 baseline row count before the current refresh");
-  assert.equal(new Set(baseline.map((release) => release.model)).size, 184);
-  assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-11-22"));
-  assert.equal(RELEASES.length, 185);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 185);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-11-23"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-11-24"), "no row is later than the research cutoff");
+  assert.equal(baseline.length, 185, "November 24 baseline row count before the current refresh");
+  assert.equal(new Set(baseline.map((release) => release.model)).size, 185);
+  assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-11-23"));
+  assert.equal(RELEASES.length, 186);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 186);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-11-30"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-01"), "no row is later than the research cutoff");
 });
 
 test("November 24 Ling-3.2-air preserves official provenance and exact metric separation", () => {
@@ -846,8 +847,31 @@ test("included Meta and Tencent providers are no longer marked missing", () => {
   assert.equal(IMPORTANT_MISSING_LABS.includes("Tencent"), false);
 });
 
-test("the explicitly missing lab list remains unchanged", () => {
-  assert.deepEqual(IMPORTANT_MISSING_LABS, ["Amazon", "Cohere", "StepFun", "AI21 Labs"]);
+test("the explicitly missing lab list reflects StepFun promotion", () => {
+  assert.deepEqual(IMPORTANT_MISSING_LABS, ["Amazon", "Cohere", "AI21 Labs"]);
+});
+
+test("December 1 promotes StepFun from missing lab to configured provider", () => {
+  const step = RELEASES.find((release) => release.model === "Step 5");
+
+  assert.ok(step);
+  assert.equal(step.provider, "StepFun");
+  assert.equal(IMPORTANT_MISSING_LABS.includes("StepFun"), false);
+  assert.equal(step.releaseDate, "2026-11-30");
+  assert.equal(step.releaseCategory, "base");
+  assert.equal(step.sourceType, "official");
+  assert.deepEqual(step.focus, ["agentic", "programming"]);
+  assert.equal(step.sourceUrl, "https://www.stepfun.com/step-5");
+  assert.deepEqual(step.aliases, ["step-5"]);
+  assert.equal(step.codingIndex, null);
+  assert.equal(step.scoreSourceUrl, undefined);
+  assert.equal(step.intelligenceIndex, 40);
+  assert.equal(step.intelligenceIndexConfiguration, "default");
+  assert.equal(step.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/step-5");
+  assert.match(step.notes, /upgraded flagship model for agentic work.*coding\/software engineering.*tool use/i);
+  assert.match(step.notes, /release-date fallback/i);
+  assert.match(step.notes, /no Coding Index field/i);
+  assert.match(step.notes, /Step 5 Preview.*not a second dashboard row/i);
 });
 
 test("IFM is tracked as a newly discovered provider rather than a missing lab", () => {

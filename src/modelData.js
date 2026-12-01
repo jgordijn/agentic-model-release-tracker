@@ -5,8 +5,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // Existing rows use the dated 2026-09-23 snapshot; entries added during the
 // 2026-09-29/30, 2026-10-01, 2026-10-05, 2026-10-08, 2026-10-10/13, 2026-10-15, 2026-10-16, 2026-11-06, 2026-11-10, 2026-11-13, 2026-11-16, 2026-11-18, 2026-11-19, and 2026-11-23 refreshes use the exact current AA
 // model-page configuration where available. No Intelligence Index value is ever
-// copied into codingIndex. The 2026-11-24 refresh adds the exact default
-// configuration for Ling-3.2-air after its November 23 release.
+// copied into codingIndex. The 2026-11-24 refresh adds the exact default configuration for Ling-3.2-air
+// after its November 23 release; the 2026-12-01 refresh adds Step 5 after its November 30 release.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -73,6 +73,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Nemotron 3.5 Super VL": [26, "default", "https://artificialanalysis.ai/models/nemotron-3-5-super-vl"],
   o3: [20, "default", "https://artificialanalysis.ai/models/o3"],
   "Qwen4 Max": [43, "default", "https://artificialanalysis.ai/models/qwen4-max"],
+  "Step 5": [40, "default", "https://artificialanalysis.ai/models/step-5"],
   "Tencent Hy4": [35, "default", "https://artificialanalysis.ai/models/tencent-hy4"],
   "Trinity-Large-Thinking": [11, "default", "https://artificialanalysis.ai/models/trinity-large-thinking"],
 };
@@ -92,7 +93,6 @@ function release(row) {
 export const IMPORTANT_MISSING_LABS = [
   "Amazon",
   "Cohere",
-  "StepFun",
   "AI21 Labs",
 ];
 
@@ -2123,6 +2123,17 @@ export const RELEASES = [
     sourceUrl: "https://huggingface.co/inclusionAI/Ling-3.2-air",
     aliases: ["Ling-3.2-air", "ling-3-2-air", "inclusionAI/Ling-3.2-air"],
     notes: "InclusionAI's official Hugging Face model card introduces Ling-3.2-air as an open-weight 124B-total/5.5B-active hybrid-linear MoE model sharing Ling-3.0-flash-VL's native multimodal architecture, with stronger workflow automation and professional-document reasoning, tool-call parsers, and Terminal-Bench 4.0 results. It is a distinct base model line, not a lightweight air tier, quantization, pure snapshot, or API alias. The official Hugging Face registry createdAt marker is 2026-11-23T03:55:12Z and controls public availability; the official ModelScope page independently records dateModified 2026-11-23. Artificial Analysis's exact model page identifies the release as November 23, 2026 and reports Intelligence Index 23 for the default/no-suffix configuration, stored separately at https://artificialanalysis.ai/models/ling-3-2-air. The exact Artificial Analysis page exposes no exact Coding Index field, and Easy Benchmarks returns Model Not Found for the exact model, so codingIndex remains null rather than using Intelligence Index, AutomationBench-AA, FrontierCode, Terminal-Bench, or maker-reported values. Direct source/benchmark audit retrieved 2026-11-24."
+  }),
+  release({
+    model: "Step 5",
+    provider: "StepFun",
+    group: "Chinese+Other",
+    releaseDate: "2026-11-30",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://www.stepfun.com/step-5",
+    aliases: ["step-5"],
+    notes: "StepFun's official Step 5 release page introduces Step 5 as an upgraded flagship model for agentic work, with coding/software engineering, tool use, long-running tasks, scientific reasoning, cybersecurity, and API availability; the official documentation identifies model ID step-5 and the supported coding/agentic capabilities. The maker page says the model is released 'today' but does not expose a calendar date in the fetched page; Artificial Analysis's exact model page and embedded catalog identify the release as November 30, 2026, which is retained as the release-date fallback. Artificial Analysis reports Intelligence Index 40 for the default/no-suffix configuration, stored separately at https://artificialanalysis.ai/models/step-5. The exact Artificial Analysis page exposes no Coding Index field, and StepFun's Terminal-Bench, FrontierCode-AA, SWE-Sweep, DeepSWE, internal software-engineering, and other scores are not Artificial Analysis Coding Index values; codingIndex remains null. Step 5 Preview is the prior preview-only candidate and is not a second dashboard row. Direct source/benchmark audit retrieved 2026-12-01."
   }),
 ];
 

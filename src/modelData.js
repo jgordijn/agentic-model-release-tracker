@@ -6,7 +6,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // 2026-09-29/30, 2026-10-01, 2026-10-05, 2026-10-08, 2026-10-10/13, 2026-10-15, 2026-10-16, 2026-11-06, 2026-11-10, 2026-11-13, 2026-11-16, 2026-11-18, 2026-11-19, and 2026-11-23 refreshes use the exact current AA
 // model-page configuration where available. No Intelligence Index value is ever
 // copied into codingIndex. The 2026-11-24 refresh adds the exact default configuration for Ling-3.2-air
-// after its November 23 release; the 2026-12-01 refresh adds Step 5 after its November 30 release.
+// after its November 23 release; the 2026-12-01 refresh adds Step 5 after its November 30 release;
+// the 2026-12-02 refresh adds Amazon Ergo after its December 1 release.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -73,6 +74,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Nemotron 3.5 Super VL": [26, "default", "https://artificialanalysis.ai/models/nemotron-3-5-super-vl"],
   o3: [20, "default", "https://artificialanalysis.ai/models/o3"],
   "Qwen4 Max": [43, "default", "https://artificialanalysis.ai/models/qwen4-max"],
+  "Amazon Ergo": [38, "default", "https://artificialanalysis.ai/models/amazon-ergo"],
   "Step 5": [40, "default", "https://artificialanalysis.ai/models/step-5"],
   "Tencent Hy4": [35, "default", "https://artificialanalysis.ai/models/tencent-hy4"],
   "Trinity-Large-Thinking": [11, "default", "https://artificialanalysis.ai/models/trinity-large-thinking"],
@@ -91,7 +93,6 @@ function release(row) {
 }
 
 export const IMPORTANT_MISSING_LABS = [
-  "Amazon",
   "Cohere",
   "AI21 Labs",
 ];
@@ -2134,6 +2135,17 @@ export const RELEASES = [
     sourceUrl: "https://www.stepfun.com/step-5",
     aliases: ["step-5"],
     notes: "StepFun's official Step 5 release page introduces Step 5 as an upgraded flagship model for agentic work, with coding/software engineering, tool use, long-running tasks, scientific reasoning, cybersecurity, and API availability; the official documentation identifies model ID step-5 and the supported coding/agentic capabilities. The maker page says the model is released 'today' but does not expose a calendar date in the fetched page; Artificial Analysis's exact model page and embedded catalog identify the release as November 30, 2026, which is retained as the release-date fallback. Artificial Analysis reports Intelligence Index 40 for the default/no-suffix configuration, stored separately at https://artificialanalysis.ai/models/step-5. The exact Artificial Analysis page exposes no Coding Index field, and StepFun's Terminal-Bench, FrontierCode-AA, SWE-Sweep, DeepSWE, internal software-engineering, and other scores are not Artificial Analysis Coding Index values; codingIndex remains null. Step 5 Preview is the prior preview-only candidate and is not a second dashboard row. Direct source/benchmark audit retrieved 2026-12-01."
+  }),
+  release({
+    model: "Amazon Ergo",
+    provider: "Amazon",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-01",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://www.aboutamazon.com/amazon-ergo",
+    aliases: ["Amazon Ergo-1.0", "amazon.ergo-1.0", "Amazon-FMR/Ergo"],
+    notes: "Amazon Frontier Model Research's official December 1, 2026 announcement introduces Amazon Ergo as a frontier open-weights model built for software engineering and agentic workflows; the official Hugging Face model card and Amazon Bedrock model card independently confirm the December 1 launch date, open weights, agentic-coding scope, and model ID amazon.ergo-1.0. Ergo-bf16, Ergo-mxfp8, and Ergo-dspark are packaging or a draft/feature-extraction artifact for the same family, not separate releases. Artificial Analysis's exact model page (retrieved 2026-12-02) reports Intelligence Index 38 for the default/no-suffix configuration, stored separately at https://artificialanalysis.ai/models/amazon-ergo. It exposes no exact Artificial Analysis Coding Index field, and Easy Benchmarks returns Model Not Found for the exact Amazon Ergo page; Amazon's DeepSWE, FrontierSWE, Terminal-Bench, AutomationBench-AA, and internal FMR-Bench values are not substitutes, so codingIndex remains null."
   }),
 ];
 

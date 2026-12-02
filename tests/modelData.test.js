@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 68);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 69);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -55,6 +55,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Claude Fable 5.2": [65, "max"],
     "Muse Ember": [36, "max"],
     "Step 5": [40, "default"],
+    "Amazon Ergo": [38, "default"],
     "JT-4.1 Flash 236B A21B": [19, "default"],
   };
   for (const [model, [score, configuration]] of Object.entries(expected)) {
@@ -90,17 +91,17 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 1 refresh preserves the November 24 baseline and adds one verified model row", () => {
-  const newModels = new Set(["Step 5"]);
+test("December 2 refresh preserves the December 1 baseline and adds one verified model row", () => {
+  const newModels = new Set(["Amazon Ergo"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model));
 
-  assert.equal(baseline.length, 185, "November 24 baseline row count before the current refresh");
-  assert.equal(new Set(baseline.map((release) => release.model)).size, 185);
-  assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-11-23"));
-  assert.equal(RELEASES.length, 186);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 186);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-11-30"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-01"), "no row is later than the research cutoff");
+  assert.equal(baseline.length, 186, "December 1 baseline row count before the current refresh");
+  assert.equal(new Set(baseline.map((release) => release.model)).size, 186);
+  assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-11-30"));
+  assert.equal(RELEASES.length, 187);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 187);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-02"), "no row is later than the research cutoff");
 });
 
 test("November 24 Ling-3.2-air preserves official provenance and exact metric separation", () => {
@@ -848,7 +849,7 @@ test("included Meta and Tencent providers are no longer marked missing", () => {
 });
 
 test("the explicitly missing lab list reflects StepFun promotion", () => {
-  assert.deepEqual(IMPORTANT_MISSING_LABS, ["Amazon", "Cohere", "AI21 Labs"]);
+  assert.deepEqual(IMPORTANT_MISSING_LABS, ["Cohere", "AI21 Labs"]);
 });
 
 test("December 1 promotes StepFun from missing lab to configured provider", () => {
@@ -872,6 +873,32 @@ test("December 1 promotes StepFun from missing lab to configured provider", () =
   assert.match(step.notes, /release-date fallback/i);
   assert.match(step.notes, /no Coding Index field/i);
   assert.match(step.notes, /Step 5 Preview.*not a second dashboard row/i);
+});
+
+test("December 2 promotes Amazon from missing lab to a configured provider", () => {
+  const ergo = RELEASES.find((release) => release.model === "Amazon Ergo");
+
+  assert.ok(ergo);
+  assert.equal(ergo.provider, "Amazon");
+  assert.equal(ergo.group, "Chinese+Other");
+  assert.equal(ergo.releaseDate, "2026-12-01");
+  assert.equal(ergo.releaseCategory, "base");
+  assert.equal(ergo.sourceType, "official");
+  assert.deepEqual(ergo.focus, ["agentic", "programming"]);
+  assert.equal(ergo.sourceUrl, "https://www.aboutamazon.com/amazon-ergo");
+  assert.deepEqual(ergo.aliases, ["Amazon Ergo-1.0", "amazon.ergo-1.0", "Amazon-FMR/Ergo"]);
+  assert.equal(ergo.codingIndex, null);
+  assert.equal(ergo.scoreSourceUrl, undefined);
+  assert.equal(ergo.intelligenceIndex, 38);
+  assert.equal(ergo.intelligenceIndexConfiguration, "default");
+  assert.equal(ergo.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/amazon-ergo");
+  assert.match(ergo.notes, /frontier open-weights model.*software engineering and agentic workflows/i);
+  assert.match(ergo.notes, /December 1 launch date/);
+  assert.match(ergo.notes, /Ergo-bf16, Ergo-mxfp8, and Ergo-dspark.*not separate releases/i);
+  assert.match(ergo.notes, /Intelligence Index 38.*default\/no-suffix/i);
+  assert.match(ergo.notes, /no exact Artificial Analysis Coding Index field/i);
+  assert.match(ergo.notes, /Easy Benchmarks returns Model Not Found/i);
+  assert.equal(IMPORTANT_MISSING_LABS.includes("Amazon"), false);
 });
 
 test("IFM is tracked as a newly discovered provider rather than a missing lab", () => {

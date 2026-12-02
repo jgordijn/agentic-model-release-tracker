@@ -31,13 +31,13 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 1 refresh cache key", async () => {
+test("HTML and module imports use the December 2 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261201a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261201a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261201a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261202a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261202a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261202a"/);
   assert.doesNotMatch(`${html}\n${app}`, /20261119a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261118a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261117a/);
@@ -308,7 +308,7 @@ test("provider checklist config covers every explicit missing lab", async () => 
   const missingLabs = config.missingLabs ?? [];
   const checkerPath = new URL("../scripts/check-provider-releases.mjs", import.meta.url);
 
-  assert.deepEqual(missingLabs.map((entry) => entry.name), ["Amazon", "Cohere", "AI21 Labs"]);
+  assert.deepEqual(missingLabs.map((entry) => entry.name), ["Cohere", "AI21 Labs"]);
   for (const entry of missingLabs) {
     assert.ok(entry.primarySources.length >= 2, entry.name);
     assert.ok(entry.searchQueries.some((query) => query.includes("{since}")), entry.name);
@@ -316,8 +316,8 @@ test("provider checklist config covers every explicit missing lab", async () => 
 
   const output = execFileSync(process.execPath, [checkerPath.pathname, "--markdown"], { encoding: "utf8" });
   const names = [...config.providers, ...missingLabs].map((entry) => entry.name);
-  assert.equal(config.providers.length, 28);
-  assert.equal(missingLabs.length, 3);
+  assert.equal(config.providers.length, 29);
+  assert.equal(missingLabs.length, 2);
   for (const name of names) assert.ok(output.includes(`## ${name}\n`), `checker output includes ${name}`);
   assert.equal((output.match(/^## (?!Explicitly missing labs$).+/gm) ?? []).length, names.length, "checker emits every provider exactly once");
   assert.ok(output.includes("## Explicitly missing labs\n"));
@@ -335,6 +335,31 @@ test("StepFun release checklist includes the official Step 5 surfaces", async ()
   assert.ok(stepFun.searchQueries.some((query) => query.includes("platform.stepfun.ai/docs/en/guides/models/step-5")));
   assert.ok(stepFun.includeSignals.includes("software engineering"));
   assert.ok(stepFun.excludeSignals.includes("preview-only"));
+});
+
+test("Amazon promotion adds the official Ergo release surfaces", async () => {
+  const source = await readFile(new URL("../scripts/provider-release-sources.json", import.meta.url), "utf8");
+  const config = JSON.parse(source);
+  const amazon = config.providers.find((entry) => entry.name === "Amazon");
+
+  assert.ok(amazon);
+  assert.equal(amazon.group, "Chinese+Other");
+  for (const requiredSource of [
+    "https://huggingface.co/Amazon-FMR",
+    "https://huggingface.co/Amazon-FMR/Ergo",
+    "https://www.aboutamazon.com/amazon-ergo",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+  ]) {
+    assert.ok(amazon.primarySources.includes(requiredSource), requiredSource);
+  }
+  assert.ok(amazon.searchQueries.some((query) => query.includes("Amazon Ergo") && query.includes("{since}")));
+  for (const signal of ["Amazon", "Ergo", "model", "coding", "agentic", "tool use"]) {
+    assert.ok(amazon.includeSignals.includes(signal), signal);
+  }
+  for (const signal of ["quantization", "preview-only", "snapshot", "alias"]) {
+    assert.ok(amazon.excludeSignals.includes(signal), signal);
+  }
+  assert.equal((config.missingLabs ?? []).some((entry) => entry.name === "Amazon"), false);
 });
 
 test("chart projection is drawn as a green dashed same-year trend", async () => {

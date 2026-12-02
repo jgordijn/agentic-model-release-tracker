@@ -49,8 +49,8 @@ const missingNames = (config.missingLabs ?? []).map((entry) => entry.name);
 const releaseProviders = [...new Set(RELEASES.map((release) => release.provider))];
 for (const provider of releaseProviders) expect(configuredNames.includes(provider), `release provider is not configured: ${provider}`);
 expect(new Set([...configuredNames, ...missingNames]).size === configuredNames.length + missingNames.length, "provider names are duplicated");
-expect(configuredNames.length === 28, `expected 28 configured providers, got ${configuredNames.length}`);
-expect(missingNames.length === 3, `expected 3 missing labs, got ${missingNames.length}`);
+expect(configuredNames.length === 29, `expected 29 configured providers, got ${configuredNames.length}`);
+expect(missingNames.length === 2, `expected 2 missing labs, got ${missingNames.length}`);
 expect(JSON.stringify(missingNames) === JSON.stringify(IMPORTANT_MISSING_LABS), "missing lab list differs from dataset");
 for (const entry of [...config.providers, ...(config.missingLabs ?? [])]) {
   expect(entry.primarySources.length > 0, `${entry.name}: no primary sources`);
@@ -97,11 +97,15 @@ const requiredUrls = [
   "https://www.stepfun.com/step-5",
   "https://platform.stepfun.ai/docs/en/guides/models/step-5",
   "https://artificialanalysis.ai/models/step-5",
+  "https://www.aboutamazon.com/amazon-ergo",
+  "https://huggingface.co/Amazon-FMR/Ergo",
+  "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+  "https://artificialanalysis.ai/models/amazon-ergo",
   "https://artificialanalysis.ai/leaderboards/models",
 ];
 for (const url of requiredUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
-const MAX_URLS = 360;
+const MAX_URLS = 370;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
 
 const smokeResults = [];

@@ -517,23 +517,30 @@
       ],
       "includeSignals": ["StepFun", "Step", "model", "coding", "agentic", "tool use", "software engineering"],
       "excludeSignals": ["quantization", "fine-tune", "image-only", "audio-only", "preview-only"]
-    }
-  ],
-  "missingLabs": [
+    },
     {
       "name": "Amazon",
-      "group": "Missing labs",
+      "group": "Chinese+Other",
       "primarySources": [
         "https://aws.amazon.com/about-aws/whats-new/",
-        "https://www.amazon.science/index.rss"
+        "https://www.amazon.science/index.rss",
+        "https://huggingface.co/Amazon-FMR",
+        "https://huggingface.co/Amazon-FMR/Ergo",
+        "https://www.aboutamazon.com/amazon-ergo",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
       ],
       "searchQueries": [
         "site:aws.amazon.com/new Amazon Nova model coding agentic after:{since}",
-        "site:amazon.science Amazon model release coding agentic after:{since}"
+        "site:amazon.science Amazon model release coding agentic after:{since}",
+        "site:huggingface.co/Amazon-FMR Amazon Ergo model coding agentic after:{since}",
+        "site:aboutamazon.com/amazon-ergo Amazon Ergo model after:{since}",
+        "site:docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html Amazon Ergo after:{since}"
       ],
-      "includeSignals": ["Amazon", "Nova", "model", "coding", "agentic", "tool use"],
-      "excludeSignals": ["product feature", "partner integration", "benchmark-only"]
-    },
+      "includeSignals": ["Amazon", "Ergo", "Nova", "model", "coding", "agentic", "tool use"],
+      "excludeSignals": ["product feature", "partner integration", "benchmark-only", "quantization", "preview-only", "snapshot", "alias"]
+    }
+  ],
+  "missingLabs": [
     {
       "name": "Cohere",
       "group": "Missing labs",

@@ -7,7 +7,10 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // model-page configuration where available. No Intelligence Index value is ever
 // copied into codingIndex. The 2026-11-24 refresh adds the exact default configuration for Ling-3.2-air
 // after its November 23 release; the 2026-12-01 refresh adds Step 5 after its November 30 release;
-// the 2026-12-02 refresh adds Amazon Ergo after its December 1 release.
+// the 2026-12-02 refresh adds Amazon Ergo after its December 1 release;
+// the 2026-12-04 refresh adds GLM-5.4 and MiniCPM5-15B-A2.5B after their
+// December 2 and December 3 releases. MiniMax M4 is documented as a future
+// December 4 publication after this run's cutoff and is not pre-added.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2146,6 +2149,28 @@ export const RELEASES = [
     sourceUrl: "https://www.aboutamazon.com/amazon-ergo",
     aliases: ["Amazon Ergo-1.0", "amazon.ergo-1.0", "Amazon-FMR/Ergo"],
     notes: "Amazon Frontier Model Research's official December 1, 2026 announcement introduces Amazon Ergo as a frontier open-weights model built for software engineering and agentic workflows; the official Hugging Face model card and Amazon Bedrock model card independently confirm the December 1 launch date, open weights, agentic-coding scope, and model ID amazon.ergo-1.0. Ergo-bf16, Ergo-mxfp8, and Ergo-dspark are packaging or a draft/feature-extraction artifact for the same family, not separate releases. Artificial Analysis's exact model page (retrieved 2026-12-02) reports Intelligence Index 38 for the default/no-suffix configuration, stored separately at https://artificialanalysis.ai/models/amazon-ergo. It exposes no exact Artificial Analysis Coding Index field, and Easy Benchmarks returns Model Not Found for the exact Amazon Ergo page; Amazon's DeepSWE, FrontierSWE, Terminal-Bench, AutomationBench-AA, and internal FMR-Bench values are not substitutes, so codingIndex remains null."
+  }),
+  release({
+    model: "GLM-5.4",
+    provider: "Z.ai",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-02",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://docs.z.ai/guides/llm/glm-5.4",
+    aliases: ["glm-5.4"],
+    notes: "Z.ai's official GLM-5.4 documentation, last modified 2026-12-02T03:55:56.552Z, identifies GLM-5.4 as its latest flagship model built on the Loop Transformer architecture, available through the API and GLM Coding Plan with function calling, 1M context, software engineering, generalized coding, and long-horizon agentic capabilities. Artificial Analysis lists the exact GLM-5.4 (Max) catalog row with releaseDate 2026-12-02; that catalog date is corroborating release-date evidence because the maker documentation exposes a modification timestamp rather than a separate launch field. The fetched Artificial Analysis leaderboard/model evidence exposes Intelligence Index content but no exact Coding Index value, so codingIndex remains null; Z.ai's own coding and agentic benchmark claims are not substitutes."
+  }),
+  release({
+    model: "MiniCPM5-15B-A2.5B",
+    provider: "OpenBMB",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-03",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://github.com/OpenBMB/MiniCPM",
+    aliases: ["MiniCPM5-15B-A2.5B", "openbmb/MiniCPM5-15B-A2.5B"],
+    notes: "OpenBMB's official MiniCPM repository changelog records the 2026.12.03 release of MiniCPM5-15B-A2.5B, a distinct sparse-MoE foundation model with 2.5B active parameters for on-device work agents, coding agents, tool use, and long-context reasoning; the official Hugging Face model card confirms the same final BF16 release and scope. SFT, midtrain, base, quantized, LiteRT, and DSpark artifacts are packaging/checkpoints for this family and are not separate rows. Artificial Analysis lists the exact MiniCPM5-15B-A2.5B catalog row with Intelligence Index 11, but no exact Coding Index field was exposed; OpenBMB's coding-agent, SWE-bench, Terminal-Bench, and other benchmark values are not the requested Artificial Analysis Coding Index, so codingIndex remains null."
   }),
 ];
 

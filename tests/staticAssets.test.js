@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 2 refresh cache key", async () => {
+test("HTML and module imports use the December 4 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261202a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261202a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261202a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261204a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261204a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261204a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261202a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261119a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261118a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261117a/);
@@ -106,9 +107,17 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(google.primarySources.includes("https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"));
   assert.ok(google.searchQueries.some((query) => query.includes("Gemini 4 Neon") && query.includes("{since}")));
 
+  const zai = config.providers.find((entry) => entry.name === "Z.ai");
+  assert.ok(zai.primarySources.includes("https://docs.z.ai/guides/llm/glm-5.4"));
+  assert.ok(zai.searchQueries.some((query) => query.includes("GLM-5.4") && query.includes("{since}")));
+
+  const minimax = config.providers.find((entry) => entry.name === "MiniMax");
+  assert.ok(minimax.primarySources.includes("https://www.minimax.io/blog/m4"));
+  assert.ok(minimax.searchQueries.some((query) => query.includes("MiniMax M4") && query.includes("{since}")));
+
   for (const [providerName, requiredSource] of [
     ["DeepSeek", "https://api-docs.deepseek.com/news/news261017"],
-    ["MiniMax", "https://www.minimax.io/blog/minimax-m31f"],
+    ["MiniMax", "https://www.minimax.io/blog/m4"],
     ["Inception", "https://inceptionlabs.ai/blog/introducing-mercury-2-5"],
     ["IBM Granite", "https://research.ibm.com/blog/introducing-granite-4-2"],
     ["LongCat", "https://longcat.ai/blog/longcat-2.0"],
@@ -117,6 +126,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
     ["Celeris", "https://celeris.ai/celeris-1-magnus"],
     ["InclusionAI", "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante"],
     ["Moonshot.ai", "https://www.kimi.ai/blog/kimi-k3-1-pro"],
+    ["Z.ai", "https://docs.z.ai/guides/llm/glm-5.4"],
   ]) {
     const provider = config.providers.find((entry) => entry.name === providerName);
 
@@ -183,7 +193,10 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
 
   const alibaba = config.providers.find((entry) => entry.name === "Alibaba");
   assert.ok(alibaba.primarySources.includes("https://www.qwencloud.com/models"));
+  assert.ok(alibaba.primarySources.includes("https://www.qwencloud.com/models/qwen4-35b-a3b"));
+  assert.ok(alibaba.primarySources.includes("https://huggingface.co/Qwen/Qwen4-35B-A3B"));
   assert.ok(alibaba.searchQueries.some((query) => query.includes("qwencloud.com/models")));
+  assert.ok(alibaba.searchQueries.some((query) => query.includes("Qwen4 35B A3B") && query.includes("{since}")));
 
   const apodex = config.providers.find((entry) => entry.name === "Apodex");
   assert.equal(apodex.group, "Chinese+Other");
@@ -231,8 +244,10 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
     "https://huggingface.co/OpenBMB",
     "https://github.com/OpenBMB",
     "https://github.com/OpenBMB/MiniCPM",
+    "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
   ]);
   assert.ok(openbmb.searchQueries.every((query) => query.includes("{since}")));
+  assert.ok(openbmb.searchQueries.some((query) => query.includes("MiniCPM5-15B-A2.5B")));
   for (const signal of ["OpenBMB", "MiniCPM", "model", "coding", "agentic", "tool use", "on-device"]) {
     assert.ok(openbmb.includeSignals.includes(signal), signal);
   }

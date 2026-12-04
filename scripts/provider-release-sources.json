@@ -83,12 +83,14 @@
       "primarySources": [
         "https://huggingface.co/OpenBMB",
         "https://github.com/OpenBMB",
-        "https://github.com/OpenBMB/MiniCPM"
+        "https://github.com/OpenBMB/MiniCPM",
+        "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
       ],
       "searchQueries": [
         "site:github.com/OpenBMB/MiniCPM MiniCPM model release coding agentic after:{since}",
         "site:huggingface.co/openbmb MiniCPM model coding agentic after:{since}",
-        "OpenBMB MiniCPM model release coding agentic after:{since}"
+        "OpenBMB MiniCPM model release coding agentic after:{since}",
+        "site:huggingface.co/openbmb/MiniCPM5-15B-A2.5B MiniCPM5-15B-A2.5B agentic coding after:{since}"
       ],
       "includeSignals": ["OpenBMB", "MiniCPM", "model", "coding", "agentic", "tool use", "on-device"],
       "excludeSignals": ["quantization only", "SFT checkpoint", "midtrain checkpoint", "base checkpoint", "DSpark", "image-only", "audio-only"]
@@ -155,12 +157,16 @@
       "primarySources": [
         "https://qwenlm.github.io/blog",
         "https://qwen.ai/blog",
-        "https://www.qwencloud.com/models"
+        "https://www.qwencloud.com/models",
+        "https://www.qwencloud.com/models/qwen4-35b-a3b",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B"
       ],
       "searchQueries": [
         "site:qwenlm.github.io/blog Qwen model release coding agentic after:{since}",
         "site:qwen.ai/blog Qwen model release coding agentic after:{since}",
-        "site:qwencloud.com/models Qwen model coding agentic after:{since}"
+        "site:qwencloud.com/models Qwen model coding agentic after:{since}",
+        "site:qwencloud.com/models/qwen4-35b-a3b Qwen4 35B A3B model coding agentic after:{since}",
+        "site:huggingface.co/Qwen/Qwen4-35B-A3B Qwen4 35B A3B model coding agentic after:{since}"
       ],
       "includeSignals": ["Qwen", "Coder", "model", "agentic", "tool use", "coding", "SWE", "Terminal", "MCP", "language world model"],
       "excludeSignals": ["embedding", "reranker", "image edit"]
@@ -256,11 +262,13 @@
       "primarySources": [
         "https://www.minimax.io/news",
         "https://www.minimax.io/blog",
-        "https://www.minimax.io/blog/minimax-m31f"
+        "https://www.minimax.io/blog/minimax-m31f",
+        "https://www.minimax.io/blog/m4"
       ],
       "searchQueries": [
         "site:minimax.io MiniMax M model release coding agentic after:{since}",
-        "site:minimax.io/blog MiniMax model coding agent after:{since}"
+        "site:minimax.io/blog MiniMax model coding agent after:{since}",
+        "site:minimax.io/blog/m4 MiniMax M4 model coding agentic after:{since}"
       ],
       "includeSignals": ["MiniMax", "M", "model", "agent", "coding"],
       "excludeSignals": ["audio", "video", "image"]
@@ -270,11 +278,13 @@
       "group": "Chinese+Other",
       "primarySources": [
         "https://z.ai/blog",
-        "https://docs.z.ai/release-notes/new-released"
+        "https://docs.z.ai/release-notes/new-released",
+        "https://docs.z.ai/guides/llm/glm-5.4"
       ],
       "searchQueries": [
         "site:z.ai/blog GLM model release coding agentic after:{since}",
-        "site:docs.z.ai/release-notes GLM model release after:{since}"
+        "site:docs.z.ai/release-notes GLM model release after:{since}",
+        "site:docs.z.ai/guides/llm/glm-5.4 GLM-5.4 model coding agentic after:{since}"
       ],
       "includeSignals": ["GLM", "model", "agentic", "coding", "tool"],
       "excludeSignals": ["docs-only"]

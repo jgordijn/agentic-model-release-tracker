@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 69);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 70);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -56,6 +56,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Muse Ember": [36, "max"],
     "Step 5": [40, "default"],
     "Amazon Ergo": [38, "default"],
+    "MiniMax M4": [47, "max"],
     "JT-4.1 Flash 236B A21B": [19, "default"],
   };
   for (const [model, [score, configuration]] of Object.entries(expected)) {
@@ -91,20 +92,20 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 4 refresh preserves the December 2 baseline and adds two verified model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B"]);
+test("December 5 refresh preserves the December 2 baseline and adds three verified model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 189);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 189);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-03"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-04"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 190);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 190);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-04"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-05"), "no row is later than the research cutoff");
 });
 
-test("December 4 rows preserve official provenance, scope, and exact Coding Index unknowns", () => {
+test("December 5 rows preserve official provenance, scope, and exact Coding Index unknowns", () => {
   const expected = {
     "GLM-5.4": {
       provider: "Z.ai",
@@ -119,6 +120,19 @@ test("December 4 rows preserve official provenance, scope, and exact Coding Inde
       releaseCategory: "base",
       sourceUrl: "https://github.com/OpenBMB/MiniCPM",
       aliases: ["MiniCPM5-15B-A2.5B", "openbmb/MiniCPM5-15B-A2.5B"],
+      intelligenceIndex: null,
+      intelligenceIndexConfiguration: null,
+      intelligenceIndexSourceUrl: null,
+    },
+    "MiniMax M4": {
+      provider: "MiniMax",
+      releaseDate: "2026-12-04",
+      releaseCategory: "base",
+      sourceUrl: "https://www.minimax.io/blog/m4",
+      aliases: ["MiniMax-M4", "minimax-m4"],
+      intelligenceIndex: 47,
+      intelligenceIndexConfiguration: "max",
+      intelligenceIndexSourceUrl: "https://artificialanalysis.ai/models/minimax-m4",
     },
   };
 
@@ -131,9 +145,9 @@ test("December 4 rows preserve official provenance, scope, and exact Coding Inde
     assert.deepEqual(release.focus, ["agentic", "programming"], model);
     assert.equal(release.codingIndex, null, model);
     assert.equal(release.scoreSourceUrl, undefined, model);
-    assert.equal(release.intelligenceIndex, null, model);
-    assert.equal(release.intelligenceIndexConfiguration, null, model);
-    assert.equal(release.intelligenceIndexSourceUrl, null, model);
+    assert.equal(release.intelligenceIndex, fields.intelligenceIndex ?? null, model);
+    assert.equal(release.intelligenceIndexConfiguration, fields.intelligenceIndexConfiguration ?? null, model);
+    assert.equal(release.intelligenceIndexSourceUrl, fields.intelligenceIndexSourceUrl ?? null, model);
     for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
   }
 
@@ -147,8 +161,13 @@ test("December 4 rows preserve official provenance, scope, and exact Coding Inde
   assert.match(minicpm.notes, /SFT, midtrain, base, quantized.*not separate rows/i);
   assert.match(minicpm.notes, /Artificial Analysis.*Intelligence Index 11/i);
   assert.match(minicpm.notes, /codingIndex remains null/i);
+  const m4 = RELEASES.find((release) => release.model === "MiniMax M4");
+  assert.match(m4.notes, /datePublished 2026-12-04T12:00:00\.000Z/i);
+  assert.match(m4.notes, /Artificial Analysis.*Intelligence Index 47/i);
+  assert.match(m4.notes, /no dashboard Coding Index field/i);
+  assert.match(m4.notes, /Easy Benchmarks returns Model Not Found/i);
   assert.equal(RELEASES.some((release) => release.model === "Qwen4 35B A3B"), false, "Qwen size variant remains collapsed");
-  assert.equal(RELEASES.some((release) => release.model === "MiniMax M4"), false, "future-dated MiniMax release is not pre-added");
+  assert.equal(RELEASES.some((release) => release.model === "MiniMax M4"), true, "MiniMax M4 is in-window at the current cutoff");
 });
 
 test("November 24 Ling-3.2-air preserves official provenance and exact metric separation", () => {

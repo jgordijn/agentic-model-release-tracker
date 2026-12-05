@@ -9,8 +9,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // after its November 23 release; the 2026-12-01 refresh adds Step 5 after its November 30 release;
 // the 2026-12-02 refresh adds Amazon Ergo after its December 1 release;
 // the 2026-12-04 refresh adds GLM-5.4 and MiniCPM5-15B-A2.5B after their
-// December 2 and December 3 releases. MiniMax M4 is documented as a future
-// December 4 publication after this run's cutoff and is not pre-added.
+// December 2 and December 3 releases; the 2026-12-05 refresh adds MiniMax M4
+// after its December 4 maker publication.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -64,6 +64,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "MiMo-V2.6-Pro": [46, "default", "https://artificialanalysis.ai/models/mimo-v2-6-pro"],
   "MiniCPM5-2B": [12, "default", "https://artificialanalysis.ai/models/minicpm5-2b"],
   "MiniMax M3.1 Flash": [43, "reasoning", "https://artificialanalysis.ai/models/minimax-m3-1-flash"],
+  "MiniMax M4": [47, "max", "https://artificialanalysis.ai/models/minimax-m4"],
   "Mistral Large 4": [26, "high", "https://artificialanalysis.ai/models/mistral-large-4"],
   "Mistral Large 3": [9, "default", "https://artificialanalysis.ai/models/mistral-large-3"],
   "Mistral Medium 3.5": [14, "default", "https://artificialanalysis.ai/models/mistral-medium-3-5"],
@@ -2171,6 +2172,17 @@ export const RELEASES = [
     sourceUrl: "https://github.com/OpenBMB/MiniCPM",
     aliases: ["MiniCPM5-15B-A2.5B", "openbmb/MiniCPM5-15B-A2.5B"],
     notes: "OpenBMB's official MiniCPM repository changelog records the 2026.12.03 release of MiniCPM5-15B-A2.5B, a distinct sparse-MoE foundation model with 2.5B active parameters for on-device work agents, coding agents, tool use, and long-context reasoning; the official Hugging Face model card confirms the same final BF16 release and scope. SFT, midtrain, base, quantized, LiteRT, and DSpark artifacts are packaging/checkpoints for this family and are not separate rows. Artificial Analysis lists the exact MiniCPM5-15B-A2.5B catalog row with Intelligence Index 11, but no exact Coding Index field was exposed; OpenBMB's coding-agent, SWE-bench, Terminal-Bench, and other benchmark values are not the requested Artificial Analysis Coding Index, so codingIndex remains null."
+  }),
+  release({
+    model: "MiniMax M4",
+    provider: "MiniMax",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-04",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://www.minimax.io/blog/m4",
+    aliases: ["MiniMax-M4", "minimax-m4"],
+    notes: "MiniMax's official M4 announcement is directly reachable and publishes JSON-LD datePublished 2026-12-04T12:00:00.000Z. It introduces MiniMax M4 as a distinct general-purpose base model with 2.74T total parameters, 66B active parameters, a 1M-token context window, coding, computer use, tool-heavy work, and API access; the planned open-weight release is future packaging, not a reason to omit the live model. It is not a product feature, modality-only model, quantization, checkpoint, or API alias. Artificial Analysis lists the exact MiniMax-M4 family at https://artificialanalysis.ai/models/minimax-m4, with default effort max and Intelligence Index 47; that separate Intelligence Index value is stored through AA_INTELLIGENCE_SCORES. The exact Artificial Analysis page and current Coding Agent Index page expose no dashboard Coding Index field, and Easy Benchmarks returns Model Not Found for the exact M4 page, so codingIndex remains null rather than using Intelligence Index, Coding Agent Index, FrontierCode, Terminal-Bench, or MiniMax's benchmark claims. The AA catalog's releaseDate 2026-12-03 is treated as catalog metadata; the maker publication timestamp controls this row's 2026-12-04 release date."
   }),
 ];
 

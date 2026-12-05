@@ -31,7 +31,8 @@
 
 ## Review decision record
 
-- A read-only critical review is required before publication. The key metric gate is explicit: M4's exact AA Intelligence Index `47` is kept only in the separate Intelligence Index fields; `codingIndex` stays `null` because neither the direct AA page nor the reachable current Coding Agent Index page supplies the dashboard's exact historical Coding Index row.
+- A bounded fresh-context, read-only critical review was performed before publication and returned **PASS** with no critical or important findings. The reviewer confirmed the maker date/scope, separate Intelligence/Coding metrics, row/schema/provider coverage, Qwen size-variant skip, cache keys, tests, and ledger consistency. Minor observations were retained as evidence limits: concurrent HTTP smoke counts can vary with transient network failures, and the M4 URLs are covered by the dynamic URL union plus direct fetch evidence rather than the verifier's older static required-URL list.
+- The key metric gate is explicit: M4's exact AA Intelligence Index `47` is kept only in the separate Intelligence Index fields; `codingIndex` stays `null` because neither the direct AA page nor the reachable current Coding Agent Index page supplies the dashboard's exact historical Coding Index row.
 - No provider-config change is needed: the MiniMax exact M4 page and related search query were already present in `scripts/provider-release-sources.json` from the previous refresh.
 
 ## Provider coverage and decisions

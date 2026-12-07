@@ -87,8 +87,13 @@ const requiredUrls = [
   "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
   "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
   "https://huggingface.co/inclusionAI/Ling-3.2-air",
+  "https://www.ant-ling.com/en/",
+  "https://developer.ant-ling.com/en/docs/getting-started/changelog/",
+  "https://developer.ant-ling.com/en/docs/models/ling/",
+  "https://developer.ant-ling.com/en/docs/getting-started/quickstart/",
   "https://artificialanalysis.ai/models/lingsante-3-1-flash-1119",
   "https://artificialanalysis.ai/models/ling-3-2-air",
+  "https://artificialanalysis.ai/models/ling-3-2-flash",
   "https://www.modelscope.cn/models/inclusionAI/Ling-3.2-air",
   "https://artificialanalysis.ai/models/muse-ember",
   "https://artificialanalysis.ai/models/agnes-2-5-pro-theta",
@@ -105,7 +110,7 @@ const requiredUrls = [
 ];
 for (const url of requiredUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
-const MAX_URLS = 370;
+const MAX_URLS = 380;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
 
 const smokeResults = [];

@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 70);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 71);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -44,6 +44,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Ling 3.1 Flash": [41, "default"],
     "Ling 3.1 Flash 1019": [29, "default"],
     "Ling-3.2-air": [23, "default"],
+    "Ling 3.2 Flash": [33, "default"],
     "Muse Wonder": [52, "max"],
     "Muse Wonder Full": [56, "max"],
     "Muse Spark Open": [39, "xhigh"],
@@ -92,17 +93,44 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 5 refresh preserves the December 2 baseline and adds three verified model rows", () => {
+test("December 5 refresh and December 7 correction preserve the December 2 baseline", () => {
   const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4"]);
-  const baseline = RELEASES.filter((release) => !newModels.has(release.model));
+  const correctionModels = new Set(["Ling 3.2 Flash"]);
+  const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 190);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 190);
+  assert.equal(RELEASES.length, 191);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 191);
   assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-04"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-05"), "no row is later than the research cutoff");
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-07"), "no row is later than the research cutoff");
+});
+
+test("December 7 Ling 3.2 Flash correction preserves official provenance and exact metric separation", () => {
+  const ling = RELEASES.find((release) => release.model === "Ling 3.2 Flash");
+
+  assert.ok(ling);
+  assert.equal(ling.provider, "InclusionAI");
+  assert.equal(ling.group, "Chinese+Other");
+  assert.equal(ling.releaseDate, "2026-11-05");
+  assert.equal(ling.releaseCategory, "base");
+  assert.equal(ling.sourceType, "official");
+  assert.deepEqual(ling.focus, ["agentic", "programming"]);
+  assert.equal(ling.sourceUrl, "https://developer.ant-ling.com/en/docs/getting-started/changelog/");
+  assert.deepEqual(ling.aliases, ["Ling-3.2-flash", "ling-3-2-flash"]);
+  assert.equal(ling.codingIndex, null);
+  assert.equal(ling.scoreSourceUrl, undefined);
+  assert.equal(ling.intelligenceIndex, 33);
+  assert.equal(ling.intelligenceIndexConfiguration, "default");
+  assert.equal(ling.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/ling-3-2-flash");
+  assert.match(ling.notes, /official developer changelog.*2026-11-05.*v2\.0\.6/i);
+  assert.match(ling.notes, /560B total\/25B active.*1M context.*image\/text\/video/i);
+  assert.match(ling.notes, /multimodal long-horizon agents.*3D interaction.*medical multimodal/i);
+  assert.match(ling.notes, /catalog releaseDate is 2026-12-05.*discovery metadata/i);
+  assert.match(ling.notes, /Intelligence Index 33.*default\/no-suffix/i);
+  assert.match(ling.notes, /FrontierCode-AA result is not.*Coding Index/i);
+  assert.match(ling.notes, /post-publication correction supersedes.*InclusionAI no-add decision/i);
 });
 
 test("December 5 rows preserve official provenance, scope, and exact Coding Index unknowns", () => {

@@ -10,7 +10,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // the 2026-12-02 refresh adds Amazon Ergo after its December 1 release;
 // the 2026-12-04 refresh adds GLM-5.4 and MiniCPM5-15B-A2.5B after their
 // December 2 and December 3 releases; the 2026-12-05 refresh adds MiniMax M4
-// after its December 4 maker publication.
+// after its December 4 maker publication; the 2026-12-07 correction backfills
+// the omitted Ling 3.2 Flash model with its November 5 maker release date.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -60,6 +61,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Ling 3.1 Flash": [41, "default", "https://artificialanalysis.ai/models/ling-3-1-flash"],
   "Ling 3.1 Flash 1019": [29, "default", "https://artificialanalysis.ai/models/ling-3-1-flash-1019"],
   "Ling-3.2-air": [23, "default", "https://artificialanalysis.ai/models/ling-3-2-air"],
+  "Ling 3.2 Flash": [33, "default", "https://artificialanalysis.ai/models/ling-3-2-flash"],
   "MiMo-V2.5-Pro": [26, "default", "https://artificialanalysis.ai/models/mimo-v2-5-pro"],
   "MiMo-V2.6-Pro": [46, "default", "https://artificialanalysis.ai/models/mimo-v2-6-pro"],
   "MiniCPM5-2B": [12, "default", "https://artificialanalysis.ai/models/minicpm5-2b"],
@@ -1941,6 +1943,17 @@ export const RELEASES = [
     sourceUrl: "https://thinkingmachines.ai/news/inkling-2-small/",
     aliases: ["inkling-2-small", "inkling-small-1102-rc17"],
     notes: "Thinking Machines' official announcement is dated 2026-11-05 and introduces Inkling 2 Small as the second model generation: a 594B-total/17B-active mixture-of-experts model with image input, variable effort, agentic coding, long-horizon work, tool use, and Tinker availability. It is a distinct base model line, not a preview-only configuration, product feature, quantization, or API alias; the initial closed-weight Tinker availability does not make it preview-only. The maker reports Intelligence Index 31 and other coding/agentic benchmark values, but those are not Artificial Analysis Coding Index values. The exact Artificial Analysis model page https://artificialanalysis.ai/models/inkling-2-small and live leaderboard identify Inkling 2 Small with releaseDate 2026-11-05 and Artificial Analysis Intelligence Index 31 with no effort suffix, stored separately as the default configuration; no exact Coding Index field is exposed. The AA release alias inkling-small-1102-rc17 and public model slug inkling-2-small are aliases, not separate rows. Easy Benchmarks returned Model Not Found for the exact candidate path, so codingIndex remains null. Direct source/benchmark audit retrieved 2026-11-06.",
+  }),
+  release({
+    model: "Ling 3.2 Flash",
+    provider: "InclusionAI",
+    group: "Chinese+Other",
+    releaseDate: "2026-11-05",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://developer.ant-ling.com/en/docs/getting-started/changelog/",
+    aliases: ["Ling-3.2-flash", "ling-3-2-flash"],
+    notes: "Correction/backfill to the prior InclusionAI coverage decisions: Ant Ling's official developer changelog records Ling-3.2-flash as launched on 2026-11-05 (v2.0.6), and its official homepage and API reference confirm the exact model ID, 560B total/25B active parameters, 1M context, native image/text/video input, multimodal long-horizon agents, 3D interaction, medical multimodal work, and API tool-call availability. It is a distinct general-purpose Ling base-model line, not a modality-only product, quantization, preview, or API alias. Artificial Analysis's exact model page and embedded catalog were fetched 2026-12-07: the catalog releaseDate is 2026-12-05 (discovery metadata), the page reports Intelligence Index 33 with the default/no-suffix configuration, and its visible FrontierCode-AA result is not the dashboard's Coding Index. No exact Artificial Analysis Coding Index field was exposed, so codingIndex remains null; the maker date controls the releaseDate. This post-publication correction supersedes the earlier InclusionAI no-add decision while preserving that audit snapshot.",
   }),
   release({
     model: "GPT-6 Cyber",

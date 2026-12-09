@@ -74,6 +74,8 @@ for (const entry of [...config.providers, ...(config.missingLabs ?? [])]) {
 const requiredUrls = [
   "https://www.anthropic.com/claude-fable-and-mythos-5-2",
   "https://research.meta.ai/blog/muse-ember",
+  "https://research.meta.ai/blog/muse-ember-1-1",
+  "https://artificialanalysis.ai/models/muse-ember-1-1",
   "https://www.agnes-ai.com/zh-Hans/docs/agnes-25-pro-theta",
   "https://artificialanalysis.ai/models/jt-4-1-flash-236b-a21b",
   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",

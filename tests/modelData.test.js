@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 71);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 72);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -55,6 +55,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Agnes 2.5 Pro Theta": [24, "default"],
     "Claude Fable 5.2": [65, "max"],
     "Muse Ember": [36, "max"],
+    "Muse Ember 1.1": [41, "max"],
     "Step 5": [40, "default"],
     "Amazon Ergo": [38, "default"],
     "MiniMax M4": [47, "max"],
@@ -93,18 +94,43 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 5 refresh and December 7 correction preserve the December 2 baseline", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4"]);
+test("December 8 Meta refresh preserves the December 2 baseline and adds Muse Ember 1.1", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 191);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 191);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-04"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-07"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 192);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 192);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-08"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-09"), "no row is later than the research cutoff");
+});
+
+test("December 8 Muse Ember 1.1 preserves official provenance and exact metric separation", () => {
+  const ember = RELEASES.find((release) => release.model === "Muse Ember 1.1");
+
+  assert.ok(ember);
+  assert.equal(ember.provider, "Meta");
+  assert.equal(ember.group, "Chinese+Other");
+  assert.equal(ember.releaseDate, "2026-12-08");
+  assert.equal(ember.releaseCategory, "base");
+  assert.equal(ember.sourceType, "official");
+  assert.deepEqual(ember.focus, ["agentic", "programming"]);
+  assert.equal(ember.sourceUrl, "https://research.meta.ai/blog/muse-ember-1-1");
+  assert.deepEqual(ember.aliases, ["muse-ember-1.1"]);
+  assert.equal(ember.codingIndex, null);
+  assert.equal(ember.scoreSourceUrl, undefined);
+  assert.equal(ember.intelligenceIndex, 41);
+  assert.equal(ember.intelligenceIndexConfiguration, "max");
+  assert.equal(ember.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/muse-ember-1-1");
+  assert.match(ember.notes, /substantive update.*high-volume agentic workflows.*coding subtasks/i);
+  assert.match(ember.notes, /distinct Artificial Analysis family row/i);
+  assert.match(ember.notes, /not a product feature.*preview-only.*mini\/nano\/lite/i);
+  assert.match(ember.notes, /Intelligence Index 41.*max configuration/i);
+  assert.match(ember.notes, /no exact Artificial Analysis Coding Index field/i);
+  assert.match(ember.notes, /Coding Agent Index-AA.*not the dashboard's historical Coding Index/i);
 });
 
 test("December 7 Ling 3.2 Flash correction preserves official provenance and exact metric separation", () => {

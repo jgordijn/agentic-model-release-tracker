@@ -11,7 +11,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // the 2026-12-04 refresh adds GLM-5.4 and MiniCPM5-15B-A2.5B after their
 // December 2 and December 3 releases; the 2026-12-05 refresh adds MiniMax M4
 // after its December 4 maker publication; the 2026-12-07 correction backfills
-// the omitted Ling 3.2 Flash model with its November 5 maker release date.
+// the omitted Ling 3.2 Flash model with its November 5 maker release date;
+// the 2026-12-09 refresh adds Meta's December 8 Muse Ember 1.1 release.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -73,6 +74,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Muse Wonder": [52, "max", "https://artificialanalysis.ai/models/muse-wonder"],
   "Muse Wonder Full": [56, "max", "https://artificialanalysis.ai/models/muse-wonder-full"],
   "Muse Ember": [36, "max", "https://artificialanalysis.ai/models/muse-ember"],
+  "Muse Ember 1.1": [41, "max", "https://artificialanalysis.ai/models/muse-ember-1-1"],
   "Muse Spark 1.3": [48, "max", "https://artificialanalysis.ai/models/muse-spark-1-3"],
   "Muse Spark Open": [39, "xhigh", "https://artificialanalysis.ai/models/muse-spark-open"],
   "Mercury 2.5": [12, "default", "https://artificialanalysis.ai/models/mercury-2-5"],
@@ -2196,6 +2198,17 @@ export const RELEASES = [
     sourceUrl: "https://www.minimax.io/blog/m4",
     aliases: ["MiniMax-M4", "minimax-m4"],
     notes: "MiniMax's official M4 announcement is directly reachable and publishes JSON-LD datePublished 2026-12-04T12:00:00.000Z. It introduces MiniMax M4 as a distinct general-purpose base model with 2.74T total parameters, 66B active parameters, a 1M-token context window, coding, computer use, tool-heavy work, and API access; the planned open-weight release is future packaging, not a reason to omit the live model. It is not a product feature, modality-only model, quantization, checkpoint, or API alias. Artificial Analysis lists the exact MiniMax-M4 family at https://artificialanalysis.ai/models/minimax-m4, with default effort max and Intelligence Index 47; that separate Intelligence Index value is stored through AA_INTELLIGENCE_SCORES. The exact Artificial Analysis page and current Coding Agent Index page expose no dashboard Coding Index field, and Easy Benchmarks returns Model Not Found for the exact M4 page, so codingIndex remains null rather than using Intelligence Index, Coding Agent Index, FrontierCode, Terminal-Bench, or MiniMax's benchmark claims. The AA catalog's releaseDate 2026-12-03 is treated as catalog metadata; the maker publication timestamp controls this row's 2026-12-04 release date."
+  }),
+  release({
+    model: "Muse Ember 1.1",
+    provider: "Meta",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-08",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://research.meta.ai/blog/muse-ember-1-1",
+    aliases: ["muse-ember-1.1"],
+    notes: "Meta's official 2026-12-08 announcement introduces Muse Ember 1.1 as a substantive update to the Muse Ember base model for high-volume agentic workflows, coding subtasks, tool calls, and multimodal work; it is available as API model ID muse-ember-1.1 and has a distinct Artificial Analysis family row. It is not a product feature, preview-only configuration, mini/nano/lite tier, quantization, or API alias: the maker describes separate model-version capability, architecture, context-efficiency, and pricing changes. Artificial Analysis's exact model page https://artificialanalysis.ai/models/muse-ember-1-1 reports Intelligence Index 41 for the max configuration, stored separately. Its page and live leaderboard expose no exact Artificial Analysis Coding Index field; Meta's Coding Agent Index-AA, Terminal-Bench, FrontierCode, and other scores are not the dashboard's historical Coding Index, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-09.",
   }),
 ];
 

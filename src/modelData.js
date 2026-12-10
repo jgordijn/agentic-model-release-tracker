@@ -12,7 +12,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // December 2 and December 3 releases; the 2026-12-05 refresh adds MiniMax M4
 // after its December 4 maker publication; the 2026-12-07 correction backfills
 // the omitted Ling 3.2 Flash model with its November 5 maker release date;
-// the 2026-12-09 refresh adds Meta's December 8 Muse Ember 1.1 release.
+// the 2026-12-09 refresh adds Meta's December 8 Muse Ember 1.1 release;
+// the 2026-12-10 refresh adds Nanbeige's December 8 public model-card release.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -84,6 +85,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Qwen4 Max": [43, "default", "https://artificialanalysis.ai/models/qwen4-max"],
   "Amazon Ergo": [38, "default", "https://artificialanalysis.ai/models/amazon-ergo"],
   "Step 5": [40, "default", "https://artificialanalysis.ai/models/step-5"],
+  "Nanbeige4.3-3B": [15, "default", "https://artificialanalysis.ai/models/nanbeige4-3-3b"],
   "Tencent Hy4": [35, "default", "https://artificialanalysis.ai/models/tencent-hy4"],
   "Trinity-Large-Thinking": [11, "default", "https://artificialanalysis.ai/models/trinity-large-thinking"],
 };
@@ -2209,6 +2211,17 @@ export const RELEASES = [
     sourceUrl: "https://research.meta.ai/blog/muse-ember-1-1",
     aliases: ["muse-ember-1.1"],
     notes: "Meta's official 2026-12-08 announcement introduces Muse Ember 1.1 as a substantive update to the Muse Ember base model for high-volume agentic workflows, coding subtasks, tool calls, and multimodal work; it is available as API model ID muse-ember-1.1 and has a distinct Artificial Analysis family row. It is not a product feature, preview-only configuration, mini/nano/lite tier, quantization, or API alias: the maker describes separate model-version capability, architecture, context-efficiency, and pricing changes. Artificial Analysis's exact model page https://artificialanalysis.ai/models/muse-ember-1-1 reports Intelligence Index 41 for the max configuration, stored separately. Its page and live leaderboard expose no exact Artificial Analysis Coding Index field; Meta's Coding Agent Index-AA, Terminal-Bench, FrontierCode, and other scores are not the dashboard's historical Coding Index, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-09.",
+  }),
+  release({
+    model: "Nanbeige4.3-3B",
+    provider: "Nanbeige",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-08",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+    aliases: ["Nanbeige4.3-3B", "Nanbeige/Nanbeige4.3-3B"],
+    notes: "Nanbeige's official Hugging Face model card introduces Nanbeige4.3-3B as a compact agentic model spanning coding, tool use, professional office work, deep research, and reasoning; it documents a distinct Looped Transformer model with 3B non-embedding parameters, tool-call support, coding-agent workflows, and a 524K context. The official Hugging Face registry createdAt marker is 2026-12-08T01:40:01Z and the official ModelScope registry createdTime is 2026-12-08T13:08:11Z; no separate day-level maker announcement was found, so December 8 is the public-availability fallback. Artificial Analysis's exact model page https://artificialanalysis.ai/models/nanbeige4-3-3b, retrieved 2026-12-10, reports Intelligence Index 15 for the default/no-suffix configuration, stored separately; its catalog releaseDate 2026-12-10 is benchmark discovery metadata and does not override the maker registry date. The exact Artificial Analysis page exposes no dashboard Coding Index field, Easy Benchmarks returns Model Not Found for the exact page, and the model card's Terminal-Bench, SWE-bench, DeepSWE, and other scores are not the requested Artificial Analysis Coding Index, so codingIndex remains null. FP8, INT8, INT4, GGUF, and DFlash2 repositories are quantized or serving variants of this model and are not separate rows. Direct official model-card/AA audit retrieved 2026-12-10.",
   }),
 ];
 

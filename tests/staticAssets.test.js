@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 9 refresh cache key", async () => {
+test("HTML and module imports use the December 10 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261209a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261209a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261209a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261210a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261210a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261210a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261209a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261207a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261205a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261204a/);
@@ -78,11 +79,11 @@ test("the dashboard lets users rank by Intelligence Index or historical Coding I
   assert.match(app, /codingMetricNote:/);
 });
 
-test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agnes AI, InclusionAI, Moonshot.ai, and China Mobile primary sources", async () => {
+test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agnes AI, InclusionAI, Moonshot.ai, China Mobile, and Nanbeige primary sources", async () => {
   const source = await readFile(new URL("../scripts/provider-release-sources.json", import.meta.url), "utf8");
   const config = JSON.parse(source);
 
-  for (const providerName of ["Meta", "Tencent", "Apodex", "IFM", "OpenBMB", "Agnes AI", "InclusionAI", "China Mobile"]) {
+  for (const providerName of ["Meta", "Tencent", "Apodex", "IFM", "OpenBMB", "Agnes AI", "InclusionAI", "China Mobile", "Nanbeige"]) {
     const provider = config.providers.find((entry) => entry.name === providerName);
 
     assert.ok(provider, providerName);
@@ -103,6 +104,14 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(meta.searchQueries.some((query) => query.includes("Muse Spark Open")));
   assert.ok(meta.searchQueries.some((query) => query.includes("Muse Ember 1.1") && query.includes("{since}")));
   assert.ok(meta.searchQueries.some((query) => query.includes("Muse Ember")));
+
+  const nanbeige = config.providers.find((entry) => entry.name === "Nanbeige");
+  assert.ok(nanbeige.primarySources.includes("https://huggingface.co/Nanbeige/Nanbeige4.3-3B"));
+  assert.ok(nanbeige.primarySources.includes("https://modelscope.cn/models/Nanbeige/Nanbeige4.3-3B"));
+  assert.ok(nanbeige.searchQueries.some((query) => query.includes("Nanbeige4.3-3B") && query.includes("{since}")));
+  for (const signal of ["Nanbeige", "model", "coding", "agentic", "tool use", "reasoning", "software engineering"]) {
+    assert.ok(nanbeige.includeSignals.includes(signal), signal);
+  }
 
   const anthropic = config.providers.find((entry) => entry.name === "Anthropic");
   assert.ok(anthropic.primarySources.includes("https://www.anthropic.com/claude-fable-and-mythos-5-2"));
@@ -343,7 +352,7 @@ test("provider checklist config covers every explicit missing lab", async () => 
 
   const output = execFileSync(process.execPath, [checkerPath.pathname, "--markdown"], { encoding: "utf8" });
   const names = [...config.providers, ...missingLabs].map((entry) => entry.name);
-  assert.equal(config.providers.length, 29);
+  assert.equal(config.providers.length, 30);
   assert.equal(missingLabs.length, 2);
   for (const name of names) assert.ok(output.includes(`## ${name}\n`), `checker output includes ${name}`);
   assert.equal((output.match(/^## (?!Explicitly missing labs$).+/gm) ?? []).length, names.length, "checker emits every provider exactly once");

@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 72);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 73);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -58,6 +58,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Muse Ember 1.1": [41, "max"],
     "Step 5": [40, "default"],
     "Amazon Ergo": [38, "default"],
+    "Nanbeige4.3-3B": [15, "default"],
     "MiniMax M4": [47, "max"],
     "JT-4.1 Flash 236B A21B": [19, "default"],
   };
@@ -94,18 +95,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 8 Meta refresh preserves the December 2 baseline and adds Muse Ember 1.1", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1"]);
+test("December 10 refresh preserves the December 2 baseline and adds Muse Ember 1.1 and Nanbeige4.3-3B", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 192);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 192);
+  assert.equal(RELEASES.length, 193);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 193);
   assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-08"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-09"), "no row is later than the research cutoff");
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-10"), "no row is later than the research cutoff");
 });
 
 test("December 8 Muse Ember 1.1 preserves official provenance and exact metric separation", () => {
@@ -1746,4 +1747,32 @@ test("November 7 refresh adds GPT-6 Cyber as a specialized OpenAI line with an u
   assert.match(cyber.notes, /exact Artificial Analysis candidate page returned 404/i);
   assert.match(cyber.notes, /no GPT-6 Cyber row/i);
   assert.match(cyber.notes, /codingIndex remains null/i);
+});
+
+test("December 10 Nanbeige4.3-3B preserves official scope, registry-date fallback, and metric separation", () => {
+  const nanbeige = RELEASES.find((release) => release.model === "Nanbeige4.3-3B");
+
+  assert.ok(nanbeige);
+  assert.equal(nanbeige.provider, "Nanbeige");
+  assert.equal(nanbeige.group, "Chinese+Other");
+  assert.equal(nanbeige.releaseDate, "2026-12-08");
+  assert.equal(nanbeige.releaseCategory, "base");
+  assert.equal(nanbeige.sourceType, "official");
+  assert.deepEqual(nanbeige.focus, ["agentic", "programming"]);
+  assert.equal(nanbeige.sourceUrl, "https://huggingface.co/Nanbeige/Nanbeige4.3-3B");
+  assert.deepEqual(nanbeige.aliases, ["Nanbeige4.3-3B", "Nanbeige/Nanbeige4.3-3B"]);
+  assert.equal(nanbeige.codingIndex, null);
+  assert.equal(nanbeige.scoreSourceUrl, undefined);
+  assert.equal(nanbeige.intelligenceIndex, 15);
+  assert.equal(nanbeige.intelligenceIndexConfiguration, "default");
+  assert.equal(nanbeige.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/nanbeige4-3-3b");
+  assert.match(nanbeige.notes, /compact agentic model.*coding.*tool use.*deep research/i);
+  assert.match(nanbeige.notes, /createdAt marker is 2026-12-08T01:40:01Z/);
+  assert.match(nanbeige.notes, /ModelScope registry createdTime is 2026-12-08T13:08:11Z/);
+  assert.match(nanbeige.notes, /public-availability fallback/i);
+  assert.match(nanbeige.notes, /Intelligence Index 15.*default\/no-suffix/i);
+  assert.match(nanbeige.notes, /catalog releaseDate 2026-12-10.*does not override/i);
+  assert.match(nanbeige.notes, /no dashboard Coding Index field/i);
+  assert.match(nanbeige.notes, /Easy Benchmarks returns Model Not Found/i);
+  assert.match(nanbeige.notes, /FP8, INT8, INT4, GGUF, and DFlash2.*not separate rows/i);
 });

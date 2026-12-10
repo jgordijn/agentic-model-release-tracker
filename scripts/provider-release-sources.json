@@ -558,6 +558,27 @@
       ],
       "includeSignals": ["Amazon", "Ergo", "Nova", "model", "coding", "agentic", "tool use"],
       "excludeSignals": ["product feature", "partner integration", "benchmark-only", "quantization", "preview-only", "snapshot", "alias"]
+    },
+    {
+      "name": "Nanbeige",
+      "group": "Chinese+Other",
+      "primarySources": [
+        "https://huggingface.co/Nanbeige",
+        "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+        "https://modelscope.cn/organization/nanbeige",
+        "https://modelscope.cn/models/Nanbeige/Nanbeige4.3-3B",
+        "https://github.com/Nanbeige",
+        "https://x.com/nanbeige"
+      ],
+      "searchQueries": [
+        "site:huggingface.co/Nanbeige Nanbeige model coding agentic after:{since}",
+        "site:huggingface.co/Nanbeige/Nanbeige4.3-3B Nanbeige4.3-3B coding agentic after:{since}",
+        "site:modelscope.cn/models/Nanbeige Nanbeige model coding agentic after:{since}",
+        "site:github.com/Nanbeige Nanbeige model release coding agentic after:{since}",
+        "site:x.com/nanbeige Nanbeige model release coding agentic after:{since}"
+      ],
+      "includeSignals": ["Nanbeige", "model", "coding", "agentic", "tool use", "reasoning", "software engineering"],
+      "excludeSignals": ["quantization", "adapter", "checkpoint", "base checkpoint", "DFlash", "GGUF", "FP8", "INT4", "INT8"]
     }
   ],
   "missingLabs": [

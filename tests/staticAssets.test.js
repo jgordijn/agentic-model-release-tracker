@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 10 refresh cache key", async () => {
+test("HTML and module imports use the December 11 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261210a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261210a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261210a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261211a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261211a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261211a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261210a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261209a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261207a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261205a/);
@@ -352,7 +353,7 @@ test("provider checklist config covers every explicit missing lab", async () => 
 
   const output = execFileSync(process.execPath, [checkerPath.pathname, "--markdown"], { encoding: "utf8" });
   const names = [...config.providers, ...missingLabs].map((entry) => entry.name);
-  assert.equal(config.providers.length, 30);
+  assert.equal(config.providers.length, 31);
   assert.equal(missingLabs.length, 2);
   for (const name of names) assert.ok(output.includes(`## ${name}\n`), `checker output includes ${name}`);
   assert.equal((output.match(/^## (?!Explicitly missing labs$).+/gm) ?? []).length, names.length, "checker emits every provider exactly once");
@@ -396,6 +397,32 @@ test("Amazon promotion adds the official Ergo release surfaces", async () => {
     assert.ok(amazon.excludeSignals.includes(signal), signal);
   }
   assert.equal((config.missingLabs ?? []).some((entry) => entry.name === "Amazon"), false);
+});
+
+test("Microsoft promotion adds the official MAI Code 2.1 release surfaces", async () => {
+  const source = await readFile(new URL("../scripts/provider-release-sources.json", import.meta.url), "utf8");
+  const config = JSON.parse(source);
+  const microsoft = config.providers.find((entry) => entry.name === "Microsoft");
+
+  assert.ok(microsoft);
+  assert.equal(microsoft.group, "Frontier labs");
+  for (const requiredSource of [
+    "https://microsoft.ai/",
+    "https://microsoft.ai/models/",
+    "https://microsoft.ai/blog/",
+    "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+    "https://ai.azure.com/catalog/models/mai-code-2-1",
+  ]) {
+    assert.ok(microsoft.primarySources.includes(requiredSource), requiredSource);
+  }
+  assert.ok(microsoft.searchQueries.some((query) => query.includes("MAI Code 2.1") && query.includes("{since}")));
+  for (const signal of ["Microsoft", "MAI", "Code", "model", "coding", "agentic", "software engineering", "tool use"]) {
+    assert.ok(microsoft.includeSignals.includes(signal), signal);
+  }
+  for (const signal of ["Copilot feature", "partner integration", "preview-only", "mini", "nano", "lite", "modality-only", "snapshot", "alias"]) {
+    assert.ok(microsoft.excludeSignals.includes(signal), signal);
+  }
+  assert.equal((config.missingLabs ?? []).some((entry) => entry.name === "Microsoft"), false);
 });
 
 test("chart projection is drawn as a green dashed same-year trend", async () => {

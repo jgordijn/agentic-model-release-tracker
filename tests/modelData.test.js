@@ -95,18 +95,43 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 10 refresh preserves the December 2 baseline and adds Muse Ember 1.1 and Nanbeige4.3-3B", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B"]);
+test("December 11 refresh preserves the December 2 baseline and adds MAI Code 2.1", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 193);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 193);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-08"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-10"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 194);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 194);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-10"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-11"), "no row is later than the research cutoff");
+});
+
+test("December 10 MAI Code 2.1 preserves official registry provenance and exact metric separation", () => {
+  const mai = RELEASES.find((release) => release.model === "MAI Code 2.1");
+
+  assert.ok(mai);
+  assert.equal(mai.provider, "Microsoft");
+  assert.equal(mai.group, "Frontier labs");
+  assert.equal(mai.releaseDate, "2026-12-10");
+  assert.equal(mai.releaseCategory, "base");
+  assert.equal(mai.sourceType, "official");
+  assert.deepEqual(mai.focus, ["agentic", "programming"]);
+  assert.equal(mai.sourceUrl, "https://ai.azure.com/catalog/models/mai-code-2-1");
+  assert.deepEqual(mai.aliases, ["mai-code-2-1"]);
+  assert.equal(mai.codingIndex, null);
+  assert.equal(mai.scoreSourceUrl, undefined);
+  assert.equal(mai.intelligenceIndex, null);
+  assert.equal(mai.intelligenceIndexConfiguration, null);
+  assert.equal(mai.intelligenceIndexSourceUrl, null);
+  assert.match(mai.notes, /official model catalog.*exact `mai-code-2-1` model identity/i);
+  assert.match(mai.notes, /proprietary Microsoft model released December 10, 2026/i);
+  assert.match(mai.notes, /no separately dated Microsoft announcement.*version 2\.1/i);
+  assert.match(mai.notes, /distinct named programming\/agentic model version/i);
+  assert.match(mai.notes, /no dashboard Coding Index field/i);
+  assert.equal(IMPORTANT_MISSING_LABS.includes("Microsoft"), false);
 });
 
 test("December 8 Muse Ember 1.1 preserves official provenance and exact metric separation", () => {

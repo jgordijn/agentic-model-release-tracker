@@ -2223,6 +2223,17 @@ export const RELEASES = [
     aliases: ["Nanbeige4.3-3B", "Nanbeige/Nanbeige4.3-3B"],
     notes: "Nanbeige's official Hugging Face model card introduces Nanbeige4.3-3B as a compact agentic model spanning coding, tool use, professional office work, deep research, and reasoning; it documents a distinct Looped Transformer model with 3B non-embedding parameters, tool-call support, coding-agent workflows, and a 524K context. The official Hugging Face registry createdAt marker is 2026-12-08T01:40:01Z and the official ModelScope registry createdTime is 2026-12-08T13:08:11Z; no separate day-level maker announcement was found, so December 8 is the public-availability fallback. Artificial Analysis's exact model page https://artificialanalysis.ai/models/nanbeige4-3-3b, retrieved 2026-12-10, reports Intelligence Index 15 for the default/no-suffix configuration, stored separately; its catalog releaseDate 2026-12-10 is benchmark discovery metadata and does not override the maker registry date. The exact Artificial Analysis page exposes no dashboard Coding Index field, Easy Benchmarks returns Model Not Found for the exact page, and the model card's Terminal-Bench, SWE-bench, DeepSWE, and other scores are not the requested Artificial Analysis Coding Index, so codingIndex remains null. FP8, INT8, INT4, GGUF, and DFlash2 repositories are quantized or serving variants of this model and are not separate rows. Direct official model-card/AA audit retrieved 2026-12-10.",
   }),
+  release({
+    model: "MAI Code 2.1",
+    provider: "Microsoft",
+    group: "Frontier labs",
+    releaseDate: "2026-12-10",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://ai.azure.com/catalog/models/mai-code-2-1",
+    aliases: ["mai-code-2-1"],
+    notes: "Microsoft Foundry's official model catalog exposes the exact `mai-code-2-1` model identity for Microsoft's MAI Code family. Artificial Analysis's exact model page identifies MAI Code 2.1 as a proprietary Microsoft model released December 10, 2026, with reasoning, text/image input, text output, and a 922k-token context; that benchmark-catalog date is used as the release-date fallback because no separately dated Microsoft announcement or public model-card page for version 2.1 was exposed. It is treated as a distinct named programming/agentic model version rather than a Copilot feature, partner integration, preview-only configuration, modality-only product, pure snapshot, or serving alias. The exact Artificial Analysis page reports Intelligence Index N/A and no dashboard Coding Index field; no Intelligence, maker, FrontierCode, Terminal-Bench, or other non-Coding score is substituted, so codingIndex remains null. Direct official Foundry/AA audit retrieved 2026-12-11.",
+  }),
 ];
 
 export const DATA_SOURCES = [

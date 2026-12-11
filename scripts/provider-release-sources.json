@@ -579,6 +579,24 @@
       ],
       "includeSignals": ["Nanbeige", "model", "coding", "agentic", "tool use", "reasoning", "software engineering"],
       "excludeSignals": ["quantization", "adapter", "checkpoint", "base checkpoint", "DFlash", "GGUF", "FP8", "INT4", "INT8"]
+    },
+    {
+      "name": "Microsoft",
+      "group": "Frontier labs",
+      "primarySources": [
+        "https://microsoft.ai/",
+        "https://microsoft.ai/models/",
+        "https://microsoft.ai/blog/",
+        "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+        "https://ai.azure.com/catalog/models/mai-code-2-1"
+      ],
+      "searchQueries": [
+        "site:microsoft.ai Microsoft MAI Code model coding agentic after:{since}",
+        "site:ai.azure.com/catalog/models/mai-code-2-1 MAI Code 2.1 model after:{since}",
+        "\"MAI Code 2.1\" Microsoft model release after:{since}"
+      ],
+      "includeSignals": ["Microsoft", "MAI", "Code", "model", "coding", "agentic", "software engineering", "tool use"],
+      "excludeSignals": ["Copilot feature", "partner integration", "preview-only", "mini", "nano", "lite", "modality-only", "snapshot", "alias"]
     }
   ],
   "missingLabs": [

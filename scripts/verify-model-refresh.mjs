@@ -49,7 +49,7 @@ const missingNames = (config.missingLabs ?? []).map((entry) => entry.name);
 const releaseProviders = [...new Set(RELEASES.map((release) => release.provider))];
 for (const provider of releaseProviders) expect(configuredNames.includes(provider), `release provider is not configured: ${provider}`);
 expect(new Set([...configuredNames, ...missingNames]).size === configuredNames.length + missingNames.length, "provider names are duplicated");
-expect(configuredNames.length === 30, `expected 30 configured providers, got ${configuredNames.length}`);
+expect(configuredNames.length === 31, `expected 31 configured providers, got ${configuredNames.length}`);
 expect(missingNames.length === 2, `expected 2 missing labs, got ${missingNames.length}`);
 expect(JSON.stringify(missingNames) === JSON.stringify(IMPORTANT_MISSING_LABS), "missing lab list differs from dataset");
 for (const entry of [...config.providers, ...(config.missingLabs ?? [])]) {
@@ -112,6 +112,8 @@ const requiredUrls = [
   "https://modelscope.cn/models/Nanbeige/Nanbeige4.3-3B",
   "https://artificialanalysis.ai/models/nanbeige4-3-3b",
   "https://easy-benchmarks.com/models/nanbeige4-3-3b",
+  "https://ai.azure.com/catalog/models/mai-code-2-1",
+  "https://artificialanalysis.ai/models/mai-code-2-1",
   "https://artificialanalysis.ai/leaderboards/models",
 ];
 for (const url of requiredUrls) urls.add(url);

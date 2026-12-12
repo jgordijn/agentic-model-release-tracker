@@ -13,7 +13,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // after its December 4 maker publication; the 2026-12-07 correction backfills
 // the omitted Ling 3.2 Flash model with its November 5 maker release date;
 // the 2026-12-09 refresh adds Meta's December 8 Muse Ember 1.1 release;
-// the 2026-12-10 refresh adds Nanbeige's December 8 public model-card release.
+// the 2026-12-10 refresh adds Nanbeige's December 8 public model-card release;
+// the 2026-12-12 refresh adds OpenAI's December 11 GPT-6.3 Astra release.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2233,6 +2234,17 @@ export const RELEASES = [
     sourceUrl: "https://ai.azure.com/catalog/models/mai-code-2-1",
     aliases: ["mai-code-2-1"],
     notes: "Microsoft Foundry's official model catalog exposes the exact `mai-code-2-1` model identity for Microsoft's MAI Code family. Artificial Analysis's exact model page identifies MAI Code 2.1 as a proprietary Microsoft model released December 10, 2026, with reasoning, text/image input, text output, and a 922k-token context; that benchmark-catalog date is used as the release-date fallback because no separately dated Microsoft announcement or public model-card page for version 2.1 was exposed. It is treated as a distinct named programming/agentic model version rather than a Copilot feature, partner integration, preview-only configuration, modality-only product, pure snapshot, or serving alias. The exact Artificial Analysis page reports Intelligence Index N/A and no dashboard Coding Index field; no Intelligence, maker, FrontierCode, Terminal-Bench, or other non-Coding score is substituted, so codingIndex remains null. Direct official Foundry/AA audit retrieved 2026-12-11.",
+  }),
+  release({
+    model: "GPT-6.3 Astra",
+    provider: "OpenAI",
+    group: "Frontier labs",
+    releaseDate: "2026-12-11",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://openai.com/index/introducing-gpt-6-3-astra/",
+    aliases: ["gpt-6.3-astra"],
+    notes: "OpenAI's official December 11, 2026 announcement introduces GPT-6.3 Astra as a flagship model for coding, software engineering, and long-running agentic work; the official API catalog confirms the exact model ID `gpt-6.3-astra` and describes it as a flagship model for complex reasoning and coding. The Artificial Analysis model page independently identifies the model as released December 11, 2026, but exposes no exact Artificial Analysis Coding Index field; the exact Easy Benchmarks model page returns Model Not Found. OpenAI's Terminal-Bench, FrontierCode, Vals, and other maker or third-party scores are not the requested Coding Index, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-12.",
   }),
 ];
 

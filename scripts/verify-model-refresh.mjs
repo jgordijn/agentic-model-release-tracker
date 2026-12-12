@@ -114,11 +114,14 @@ const requiredUrls = [
   "https://easy-benchmarks.com/models/nanbeige4-3-3b",
   "https://ai.azure.com/catalog/models/mai-code-2-1",
   "https://artificialanalysis.ai/models/mai-code-2-1",
+  "https://openai.com/index/introducing-gpt-6-3-astra/",
+  "https://artificialanalysis.ai/models/gpt-6-3-astra",
+  "https://easy-benchmarks.com/models/gpt-6-3-astra",
   "https://artificialanalysis.ai/leaderboards/models",
 ];
 for (const url of requiredUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
-const MAX_URLS = 390;
+const MAX_URLS = 393;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
 
 const smokeResults = [];

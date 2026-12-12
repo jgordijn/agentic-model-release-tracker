@@ -95,18 +95,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 11 refresh preserves the December 2 baseline and adds MAI Code 2.1", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1"]);
+test("December 12 refresh preserves the December 2 baseline and adds MAI Code 2.1 plus GPT-6.3 Astra", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 194);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 194);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-10"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-11"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 195);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 195);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-11"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-12"), "no row is later than the research cutoff");
 });
 
 test("December 10 MAI Code 2.1 preserves official registry provenance and exact metric separation", () => {
@@ -132,6 +132,30 @@ test("December 10 MAI Code 2.1 preserves official registry provenance and exact 
   assert.match(mai.notes, /distinct named programming\/agentic model version/i);
   assert.match(mai.notes, /no dashboard Coding Index field/i);
   assert.equal(IMPORTANT_MISSING_LABS.includes("Microsoft"), false);
+});
+
+test("December 11 GPT-6.3 Astra preserves maker provenance and exact Coding Index unknown", () => {
+  const astra = RELEASES.find((release) => release.model === "GPT-6.3 Astra");
+
+  assert.ok(astra);
+  assert.equal(astra.provider, "OpenAI");
+  assert.equal(astra.group, "Frontier labs");
+  assert.equal(astra.releaseDate, "2026-12-11");
+  assert.equal(astra.releaseCategory, "base");
+  assert.equal(astra.sourceType, "official");
+  assert.deepEqual(astra.focus, ["agentic", "programming"]);
+  assert.equal(astra.sourceUrl, "https://openai.com/index/introducing-gpt-6-3-astra/");
+  assert.deepEqual(astra.aliases, ["gpt-6.3-astra"]);
+  assert.equal(astra.codingIndex, null);
+  assert.equal(astra.scoreSourceUrl, undefined);
+  assert.equal(astra.intelligenceIndex, null);
+  assert.equal(astra.intelligenceIndexConfiguration, null);
+  assert.equal(astra.intelligenceIndexSourceUrl, null);
+  assert.match(astra.notes, /official December 11, 2026 announcement.*GPT-6\.3 Astra/i);
+  assert.match(astra.notes, /exact model ID `gpt-6\.3-astra`/i);
+  assert.match(astra.notes, /no exact Artificial Analysis Coding Index field/i);
+  assert.match(astra.notes, /Easy Benchmarks model page returns Model Not Found/i);
+  assert.match(astra.notes, /Terminal-Bench, FrontierCode, Vals.*not the requested Coding Index/i);
 });
 
 test("December 8 Muse Ember 1.1 preserves official provenance and exact metric separation", () => {

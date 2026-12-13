@@ -15,6 +15,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // the 2026-12-09 refresh adds Meta's December 8 Muse Ember 1.1 release;
 // the 2026-12-10 refresh adds Nanbeige's December 8 public model-card release;
 // the 2026-12-12 refresh adds OpenAI's December 11 GPT-6.3 Astra release.
+// The 2026-12-13 audit backfills GPT-6.3 Astra's exact AA Intelligence Index
+// value at max; no exact historical Coding Index field was available.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -40,6 +42,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "GPT-6.1 Terra": [48, "max", "https://artificialanalysis.ai/models/gpt-6-1-terra"],
   "GPT-6.2 Astra": [62, "max", "https://artificialanalysis.ai/models/gpt-6-2-astra"],
   "GPT-6.2 Sol": [57, "max", "https://artificialanalysis.ai/models/gpt-6-2-sol"],
+  "GPT-6.3 Astra": [64, "max", "https://artificialanalysis.ai/models/gpt-6-3-astra"],
   "Gemini 4 Argon": [53, "high", "https://artificialanalysis.ai/models/gemini-4-argon"],
   "Gemini 4 Carbon": [59, "high", "https://artificialanalysis.ai/models/gemini-4-carbon"],
   "Gemini 4 Hydrogen": [51, "high", "https://artificialanalysis.ai/models/gemini-4-hydrogen-high"],
@@ -2244,7 +2247,7 @@ export const RELEASES = [
     focus: ["agentic", "programming"],
     sourceUrl: "https://openai.com/index/introducing-gpt-6-3-astra/",
     aliases: ["gpt-6.3-astra"],
-    notes: "OpenAI's official December 11, 2026 announcement introduces GPT-6.3 Astra as a flagship model for coding, software engineering, and long-running agentic work; the official API catalog confirms the exact model ID `gpt-6.3-astra` and describes it as a flagship model for complex reasoning and coding. The Artificial Analysis model page independently identifies the model as released December 11, 2026, but exposes no exact Artificial Analysis Coding Index field; the exact Easy Benchmarks model page returns Model Not Found. OpenAI's Terminal-Bench, FrontierCode, Vals, and other maker or third-party scores are not the requested Coding Index, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-12.",
+    notes: "OpenAI's official December 11, 2026 announcement introduces GPT-6.3 Astra as a flagship model for coding, software engineering, and long-running agentic work; the official API catalog confirms the exact model ID `gpt-6.3-astra` and describes it as a flagship model for complex reasoning and coding. The Artificial Analysis model page independently identifies the model as released December 11, 2026 and reports Intelligence Index 64 at max, but exposes no exact Artificial Analysis Coding Index field; the exact Easy Benchmarks model page returns Model Not Found. OpenAI's Terminal-Bench, FrontierCode, Vals, and other maker or third-party scores are not the requested Coding Index, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-13.",
   }),
 ];
 

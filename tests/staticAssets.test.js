@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 12 refresh cache key", async () => {
+test("HTML and module imports use the December 13 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261212a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261212a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261212a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261213a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261213a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261213a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261212a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261211a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261210a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261209a/);

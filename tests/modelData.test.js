@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 73);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 74);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -33,6 +33,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Kimi K3.1 Pro": [55, "max"],
     "GPT-6 Luna": [37, "max"],
     "GPT-6 Astra": [53, "max"],
+    "GPT-6.3 Astra": [64, "max"],
     "Claude Opus 5.5": [58, "max with fallback"],
     "Grok 4.7": [46, "xhigh"],
     "MiniCPM5-2B": [12, "default"],
@@ -134,7 +135,7 @@ test("December 10 MAI Code 2.1 preserves official registry provenance and exact 
   assert.equal(IMPORTANT_MISSING_LABS.includes("Microsoft"), false);
 });
 
-test("December 11 GPT-6.3 Astra preserves maker provenance and exact Coding Index unknown", () => {
+test("December 11 GPT-6.3 Astra preserves maker provenance, Intelligence Index provenance, and exact Coding Index unknown", () => {
   const astra = RELEASES.find((release) => release.model === "GPT-6.3 Astra");
 
   assert.ok(astra);
@@ -148,12 +149,13 @@ test("December 11 GPT-6.3 Astra preserves maker provenance and exact Coding Inde
   assert.deepEqual(astra.aliases, ["gpt-6.3-astra"]);
   assert.equal(astra.codingIndex, null);
   assert.equal(astra.scoreSourceUrl, undefined);
-  assert.equal(astra.intelligenceIndex, null);
-  assert.equal(astra.intelligenceIndexConfiguration, null);
-  assert.equal(astra.intelligenceIndexSourceUrl, null);
+  assert.equal(astra.intelligenceIndex, 64);
+  assert.equal(astra.intelligenceIndexConfiguration, "max");
+  assert.equal(astra.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/gpt-6-3-astra");
   assert.match(astra.notes, /official December 11, 2026 announcement.*GPT-6\.3 Astra/i);
   assert.match(astra.notes, /exact model ID `gpt-6\.3-astra`/i);
   assert.match(astra.notes, /no exact Artificial Analysis Coding Index field/i);
+  assert.match(astra.notes, /Intelligence Index 64 at max/i);
   assert.match(astra.notes, /Easy Benchmarks model page returns Model Not Found/i);
   assert.match(astra.notes, /Terminal-Bench, FrontierCode, Vals.*not the requested Coding Index/i);
 });

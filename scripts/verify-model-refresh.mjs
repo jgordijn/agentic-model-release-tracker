@@ -72,6 +72,11 @@ for (const entry of [...config.providers, ...(config.missingLabs ?? [])]) {
   for (const url of entry.primarySources) urls.add(url);
 }
 const requiredUrls = [
+  "https://api-docs.deepseek.com/news/news261214/",
+  "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "https://modelscope.cn/api/v1/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+  "https://easy-benchmarks.com/models/deepseek-v4-1-flash",
   "https://www.anthropic.com/claude-fable-and-mythos-5-2",
   "https://research.meta.ai/blog/muse-ember",
   "https://research.meta.ai/blog/muse-ember-1-1",
@@ -121,7 +126,7 @@ const requiredUrls = [
 ];
 for (const url of requiredUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
-const MAX_URLS = 393;
+const MAX_URLS = 397;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
 
 const smokeResults = [];

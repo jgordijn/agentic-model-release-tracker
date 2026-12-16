@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 74);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 75);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -36,6 +36,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "GPT-6.3 Astra": [64, "max"],
     "Claude Opus 5.5": [58, "max with fallback"],
     "Grok 4.7": [46, "xhigh"],
+    "DeepSeek V4.1 Flash 1214": [41, "max"],
     "MiniCPM5-2B": [12, "default"],
     "Gemini 4 Argon": [53, "high"],
     "Gemini 4 Carbon": [59, "high"],
@@ -96,18 +97,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 12 refresh preserves the December 2 baseline and adds MAI Code 2.1 plus GPT-6.3 Astra", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra"]);
+test("December 16 refresh preserves the December 2 baseline and adds the December model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 195);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 195);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-11"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-12"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 196);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 196);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-14"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-16"), "no row is later than the research cutoff");
 });
 
 test("December 10 MAI Code 2.1 preserves official registry provenance and exact metric separation", () => {
@@ -158,6 +159,31 @@ test("December 11 GPT-6.3 Astra preserves maker provenance, Intelligence Index p
   assert.match(astra.notes, /Intelligence Index 64 at max/i);
   assert.match(astra.notes, /Easy Benchmarks model page returns Model Not Found/i);
   assert.match(astra.notes, /Terminal-Bench, FrontierCode, Vals.*not the requested Coding Index/i);
+});
+
+test("December 14 DeepSeek V4.1 Flash 1214 preserves substantive-update scope, registry provenance, and exact metric separation", () => {
+  const deepseek = RELEASES.find((release) => release.model === "DeepSeek V4.1 Flash 1214");
+
+  assert.ok(deepseek);
+  assert.equal(deepseek.provider, "DeepSeek");
+  assert.equal(deepseek.group, "Chinese+Other");
+  assert.equal(deepseek.releaseDate, "2026-12-14");
+  assert.equal(deepseek.releaseCategory, "base");
+  assert.equal(deepseek.sourceType, "official");
+  assert.deepEqual(deepseek.focus, ["agentic", "programming"]);
+  assert.equal(deepseek.sourceUrl, "https://api-docs.deepseek.com/news/news261214/");
+  assert.deepEqual(deepseek.aliases, ["DeepSeek-V4.1-Flash-1214", "deepseek-v4-1-flash-1214"]);
+  assert.equal(deepseek.codingIndex, null);
+  assert.equal(deepseek.scoreSourceUrl, undefined);
+  assert.equal(deepseek.intelligenceIndex, 41);
+  assert.equal(deepseek.intelligenceIndexConfiguration, "max");
+  assert.equal(deepseek.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/deepseek-v4-1-flash");
+  assert.match(deepseek.notes, /official `news261214` release notice.*parallel tool calls.*coding.*long-horizon/i);
+  assert.match(deepseek.notes, /createdAt marker of 2026-12-12T15:40:56Z/i);
+  assert.match(deepseek.notes, /substantive model update rather than a pure snapshot or API alias/i);
+  assert.match(deepseek.notes, /Intelligence Index 41 at max/i);
+  assert.match(deepseek.notes, /no dashboard Coding Index field/i);
+  assert.match(deepseek.notes, /Easy Benchmarks returns Model Not Found/i);
 });
 
 test("December 8 Muse Ember 1.1 preserves official provenance and exact metric separation", () => {

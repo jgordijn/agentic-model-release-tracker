@@ -17,6 +17,9 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // the 2026-12-12 refresh adds OpenAI's December 11 GPT-6.3 Astra release.
 // The 2026-12-13 audit backfills GPT-6.3 Astra's exact AA Intelligence Index
 // value at max; no exact historical Coding Index field was available.
+// The 2026-12-16 refresh adds DeepSeek's December 14 V4.1 Flash 1214
+// substantive model update with separate weights/card; its exact historical
+// Coding Index field was unavailable.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -31,6 +34,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "JT-4.1 Flash 236B A21B": [19, "default", "https://artificialanalysis.ai/models/jt-4-1-flash-236b-a21b"],
   "DeepSeek V4.1 Flash": [39, "max", "https://artificialanalysis.ai/models/deepseek-v4-1-flash"],
   "DeepSeek V4.1 Flash 1017": [45, "max", "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017"],
+  "DeepSeek V4.1 Flash 1214": [41, "max", "https://artificialanalysis.ai/models/deepseek-v4-1-flash"],
   "Devstral 2": [9, "default", "https://artificialanalysis.ai/models/devstral-2"],
   "GLM-5.3": [45, "max", "https://artificialanalysis.ai/models/glm-5-3"],
   "GLM-5.3-Flash": [42, "default", "https://artificialanalysis.ai/models/glm-5-3-flash"],
@@ -2248,6 +2252,17 @@ export const RELEASES = [
     sourceUrl: "https://openai.com/index/introducing-gpt-6-3-astra/",
     aliases: ["gpt-6.3-astra"],
     notes: "OpenAI's official December 11, 2026 announcement introduces GPT-6.3 Astra as a flagship model for coding, software engineering, and long-running agentic work; the official API catalog confirms the exact model ID `gpt-6.3-astra` and describes it as a flagship model for complex reasoning and coding. The Artificial Analysis model page independently identifies the model as released December 11, 2026 and reports Intelligence Index 64 at max, but exposes no exact Artificial Analysis Coding Index field; the exact Easy Benchmarks model page returns Model Not Found. OpenAI's Terminal-Bench, FrontierCode, Vals, and other maker or third-party scores are not the requested Coding Index, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-13.",
+  }),
+  release({
+    model: "DeepSeek V4.1 Flash 1214",
+    provider: "DeepSeek",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-14",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://api-docs.deepseek.com/news/news261214/",
+    aliases: ["DeepSeek-V4.1-Flash-1214", "deepseek-v4-1-flash-1214"],
+    notes: "DeepSeek's official `news261214` release notice makes DeepSeek-V4.1-Flash-1214 live across the website, app, and API and describes stronger agentic capabilities, parallel tool calls, shorter end-to-end task time, computer use, coding, and long-horizon work. The dedicated official Hugging Face model card and ModelScope record expose separate 1214 weights/configuration and a public registry createdAt marker of 2026-12-12T15:40:56Z, before the maker notice; the maker notice date controls this row's 2026-12-14 releaseDate. It is treated as a substantive model update rather than a pure snapshot or API alias, matching the existing DeepSeek V4.1 Flash 1017 precedent; the dated suffix is retained as the named release identity. Artificial Analysis's exact model page https://artificialanalysis.ai/models/deepseek-v4-1-flash reports Intelligence Index 41 at max, stored separately. The exact Artificial Analysis page exposes no dashboard Coding Index field, Easy Benchmarks returns Model Not Found for https://easy-benchmarks.com/models/deepseek-v4-1-flash, and DeepSeek's DeepSWE, Terminal-Bench, OSWorld, and other maker/model-card metrics are not the requested Coding Index, so codingIndex remains null. Direct maker/registry/AA audit retrieved 2026-12-16.",
   }),
 ];
 

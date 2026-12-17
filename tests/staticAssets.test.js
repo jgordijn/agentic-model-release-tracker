@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 16 refresh cache key", async () => {
+test("HTML and module imports use the December 17 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261216a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261216a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261216a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261217a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261217a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261217a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261216a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261213a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261212a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261211a/);
@@ -87,7 +88,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   const source = await readFile(new URL("../scripts/provider-release-sources.json", import.meta.url), "utf8");
   const config = JSON.parse(source);
 
-  for (const providerName of ["Meta", "Tencent", "Apodex", "IFM", "OpenBMB", "Agnes AI", "InclusionAI", "China Mobile", "Nanbeige"]) {
+  for (const providerName of ["Meta", "Tencent", "Apodex", "IFM", "OpenBMB", "Agnes AI", "InclusionAI", "China Mobile", "Nanbeige", "ByteDance Seed"]) {
     const provider = config.providers.find((entry) => entry.name === providerName);
 
     assert.ok(provider, providerName);
@@ -124,6 +125,12 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   const google = config.providers.find((entry) => entry.name === "Google");
   assert.ok(google.primarySources.includes("https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"));
   assert.ok(google.searchQueries.some((query) => query.includes("Gemini 4 Neon") && query.includes("{since}")));
+
+  const byteDance = config.providers.find((entry) => entry.name === "ByteDance Seed");
+  assert.ok(byteDance.primarySources.includes("https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement"));
+  assert.ok(byteDance.primarySources.includes("https://ark.volcengine.com/region:cn-beijing/docs/model-list"));
+  assert.ok(byteDance.searchQueries.some((query) => query.includes("Seed 2.2 Turbo") && query.includes("{since}")));
+  assert.ok(byteDance.searchQueries.some((query) => query.includes("coze-2-2-turbo-261215") && query.includes("{since}")));
 
   const zai = config.providers.find((entry) => entry.name === "Z.ai");
   assert.ok(zai.primarySources.includes("https://docs.z.ai/guides/llm/glm-5.4"));
@@ -356,7 +363,7 @@ test("provider checklist config covers every explicit missing lab", async () => 
 
   const output = execFileSync(process.execPath, [checkerPath.pathname, "--markdown"], { encoding: "utf8" });
   const names = [...config.providers, ...missingLabs].map((entry) => entry.name);
-  assert.equal(config.providers.length, 31);
+  assert.equal(config.providers.length, 32);
   assert.equal(missingLabs.length, 2);
   for (const name of names) assert.ok(output.includes(`## ${name}\n`), `checker output includes ${name}`);
   assert.equal((output.match(/^## (?!Explicitly missing labs$).+/gm) ?? []).length, names.length, "checker emits every provider exactly once");

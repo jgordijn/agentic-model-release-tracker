@@ -49,7 +49,7 @@ const missingNames = (config.missingLabs ?? []).map((entry) => entry.name);
 const releaseProviders = [...new Set(RELEASES.map((release) => release.provider))];
 for (const provider of releaseProviders) expect(configuredNames.includes(provider), `release provider is not configured: ${provider}`);
 expect(new Set([...configuredNames, ...missingNames]).size === configuredNames.length + missingNames.length, "provider names are duplicated");
-expect(configuredNames.length === 31, `expected 31 configured providers, got ${configuredNames.length}`);
+expect(configuredNames.length === 32, `expected 32 configured providers, got ${configuredNames.length}`);
 expect(missingNames.length === 2, `expected 2 missing labs, got ${missingNames.length}`);
 expect(JSON.stringify(missingNames) === JSON.stringify(IMPORTANT_MISSING_LABS), "missing lab list differs from dataset");
 for (const entry of [...config.providers, ...(config.missingLabs ?? [])]) {
@@ -72,6 +72,12 @@ for (const entry of [...config.providers, ...(config.missingLabs ?? [])]) {
   for (const url of entry.primarySources) urls.add(url);
 }
 const requiredUrls = [
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+  "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+  "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
+  "https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking",
   "https://api-docs.deepseek.com/news/news261214/",
   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
   "https://modelscope.cn/api/v1/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
@@ -126,7 +132,7 @@ const requiredUrls = [
 ];
 for (const url of requiredUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
-const MAX_URLS = 397;
+const MAX_URLS = 403;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
 
 const smokeResults = [];

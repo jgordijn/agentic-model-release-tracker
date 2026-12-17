@@ -97,18 +97,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 16 refresh preserves the December 2 baseline and adds the December model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214"]);
+test("December 17 refresh preserves the December 2 baseline and adds the December model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 196);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 196);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-14"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-16"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 201);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 201);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-16"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-17"), "no row is later than the research cutoff");
 });
 
 test("December 10 MAI Code 2.1 preserves official registry provenance and exact metric separation", () => {
@@ -184,6 +184,68 @@ test("December 14 DeepSeek V4.1 Flash 1214 preserves substantive-update scope, r
   assert.match(deepseek.notes, /Intelligence Index 41 at max/i);
   assert.match(deepseek.notes, /no dashboard Coding Index field/i);
   assert.match(deepseek.notes, /Easy Benchmarks returns Model Not Found/i);
+});
+
+test("December 15 and 16 specialized model rows preserve scope, maker provenance, and exact Coding Index unknowns", () => {
+  const expected = {
+    "Gemini Decision 2": {
+      provider: "Google",
+      releaseDate: "2026-12-15",
+      releaseCategory: "specialized-base",
+      focus: ["agentic"],
+      sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      aliases: ["gemini-decision-2"],
+    },
+    "Nemotron 3.5 Decision 8B": {
+      provider: "NVIDIA",
+      releaseDate: "2026-12-15",
+      releaseCategory: "specialized-base",
+      focus: ["agentic"],
+      sourceUrl: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      aliases: [
+        "NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "nvidia/nemotron-3.5-decision-8b",
+      ],
+    },
+    "Seed 2.2 Turbo": {
+      provider: "ByteDance Seed",
+      releaseDate: "2026-12-15",
+      releaseCategory: "base",
+      focus: ["agentic"],
+      sourceUrl: "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      aliases: ["doubao-seed-2-2-turbo-261215", "doubao-seed-2-2-turbo"],
+    },
+    "Coze 2.2 Turbo": {
+      provider: "ByteDance Seed",
+      releaseDate: "2026-12-15",
+      releaseCategory: "specialized-base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      aliases: ["coze-2-2-turbo-261215", "coze-2-2-turbo"],
+    },
+    "Gemini Titanium": {
+      provider: "Google",
+      releaseDate: "2026-12-16",
+      releaseCategory: "specialized-base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      aliases: ["gemini-titanium"],
+    },
+  };
+
+  for (const [model, fields] of Object.entries(expected)) {
+    const release = RELEASES.find((item) => item.model === model);
+    assert.ok(release, model);
+    assert.equal(release.sourceType, "official", model);
+    assert.equal(release.codingIndex, null, model);
+    assert.equal(release.scoreSourceUrl, undefined, model);
+    assert.equal(release.intelligenceIndex, null, model);
+    assert.equal(release.intelligenceIndexConfiguration, null, model);
+    assert.equal(release.intelligenceIndexSourceUrl, null, model);
+    for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
+    assert.match(release.notes, /no exact (?:Artificial Analysis )?Coding Index/i, model);
+  }
 });
 
 test("December 8 Muse Ember 1.1 preserves official provenance and exact metric separation", () => {

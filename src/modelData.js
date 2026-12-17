@@ -20,6 +20,10 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // The 2026-12-16 refresh adds DeepSeek's December 14 V4.1 Flash 1214
 // substantive model update with separate weights/card; its exact historical
 // Coding Index field was unavailable.
+// The 2026-12-17 refresh adds Google's Gemini Decision 2 and NVIDIA's
+// Nemotron 3.5 Decision 8B on December 15, ByteDance Seed 2.2 Turbo and
+// Coze 2.2 Turbo on December 15, and Google's Gemini Titanium on December 16;
+// none has an exact dashboard Coding Index value.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2263,6 +2267,69 @@ export const RELEASES = [
     sourceUrl: "https://api-docs.deepseek.com/news/news261214/",
     aliases: ["DeepSeek-V4.1-Flash-1214", "deepseek-v4-1-flash-1214"],
     notes: "DeepSeek's official `news261214` release notice makes DeepSeek-V4.1-Flash-1214 live across the website, app, and API and describes stronger agentic capabilities, parallel tool calls, shorter end-to-end task time, computer use, coding, and long-horizon work. The dedicated official Hugging Face model card and ModelScope record expose separate 1214 weights/configuration and a public registry createdAt marker of 2026-12-12T15:40:56Z, before the maker notice; the maker notice date controls this row's 2026-12-14 releaseDate. It is treated as a substantive model update rather than a pure snapshot or API alias, matching the existing DeepSeek V4.1 Flash 1017 precedent; the dated suffix is retained as the named release identity. Artificial Analysis's exact model page https://artificialanalysis.ai/models/deepseek-v4-1-flash reports Intelligence Index 41 at max, stored separately. The exact Artificial Analysis page exposes no dashboard Coding Index field, Easy Benchmarks returns Model Not Found for https://easy-benchmarks.com/models/deepseek-v4-1-flash, and DeepSeek's DeepSWE, Terminal-Bench, OSWorld, and other maker/model-card metrics are not the requested Coding Index, so codingIndex remains null. Direct maker/registry/AA audit retrieved 2026-12-16.",
+  }),
+  release({
+    model: "Gemini Decision 2",
+    provider: "Google",
+    group: "Frontier labs",
+    releaseDate: "2026-12-15",
+    codingIndex: null,
+    focus: ["agentic"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+    aliases: ["gemini-decision-2"],
+    notes: "Google DeepMind's official December 15, 2026 announcement releases Gemini Decision 2 as a distinct specialized decision model through the Gemini Decisions API and Google AI Studio. It returns probability scores for long-context and multimodal decisions and is explicitly used for agentic routing, tool selection, escalation, and downstream tool calls, so it qualifies as an agentic specialized-base line rather than a product feature, partner integration, modality-only release, preview-only configuration, or API alias; the public-preview business channel is not its only availability path. Google's reported Artificial Analysis Decision Index 79 is not the dashboard's Coding Index and is not stored. The exact Artificial Analysis model page returned 404 and Easy Benchmarks returned Model Not Found; no exact Artificial Analysis Coding Index row was verifiable, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-17.",
+  }),
+  release({
+    model: "Nemotron 3.5 Decision 8B",
+    provider: "NVIDIA",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-15",
+    codingIndex: null,
+    focus: ["agentic"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    aliases: [
+      "NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "nvidia/nemotron-3.5-decision-8b",
+    ],
+    notes: "NVIDIA's official Hugging Face model card and API catalog date Nemotron 3.5 Decision 8B to December 15, 2026. The open, post-trainable decision model is a distinct specialized agent line for model/tool selection, proposed-action review, safety checks, triage, and escalation; BF16 is the canonical model and the NVFP4 checkpoint is a quantized deployment artifact, not a second row. The card's Artificial Analysis Decision Index 66 on an NVFP4 throughput configuration is not the dashboard's Coding Index. The exact Artificial Analysis model page returned 404 and Easy Benchmarks returned Model Not Found; no exact Artificial Analysis Coding Index row was verifiable, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-17.",
+  }),
+  release({
+    model: "Seed 2.2 Turbo",
+    provider: "ByteDance Seed",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-15",
+    codingIndex: null,
+    focus: ["agentic"],
+    sourceUrl: "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+    aliases: ["doubao-seed-2-2-turbo-261215", "doubao-seed-2-2-turbo"],
+    notes: "ByteDance's official Volcano Engine Ark release table marks `doubao-seed-2-2-turbo-261215` as a new Seed model for general agents, task planning, tool calling, research, data analysis, and long-document delivery; the official model list exposes GUI task processing and tool calling. The 202612 release section and the model ID's 261215 availability marker establish the 2026-12-15 maker availability date; no separate day-level publication timestamp was exposed. This is a distinct Seed family release, not the rolling `doubao-seed-evolving` update, the preview-only Seed World model, a lite/mini tier, quantization, or an alias. No exact Artificial Analysis Coding Index row was verifiable, so codingIndex remains null. Direct Ark/AA audit retrieved 2026-12-17.",
+  }),
+  release({
+    model: "Coze 2.2 Turbo",
+    provider: "ByteDance Seed",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-15",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+    aliases: ["coze-2-2-turbo-261215", "coze-2-2-turbo"],
+    notes: "ByteDance's official Volcano Engine Ark release table introduces `coze-2-2-turbo-261215` as the first Coze-series model, explicitly enhanced for enterprise Coding and Agent work across full-stack, game, and chip development; the official model list exposes GUI task processing and tool calling. The 202612 release section and the model ID's 261215 availability marker establish the 2026-12-15 maker availability date. It is a distinct named Coze model line, not a Seed alias, provider integration, preview-only configuration, quantization, or snapshot. No exact Artificial Analysis Coding Index row was verifiable, so codingIndex remains null. Direct Ark/AA audit retrieved 2026-12-17.",
+  }),
+  release({
+    model: "Gemini Titanium",
+    provider: "Google",
+    group: "Frontier labs",
+    releaseDate: "2026-12-16",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    aliases: ["gemini-titanium"],
+    notes: "Google DeepMind's official December 16, 2026 announcement introduces Gemini Titanium as a distinct frontier cybersecurity model for authorized vulnerability discovery, code auditing, patching, penetration testing, and multi-step defensive agents. It is a specialized programming/agentic model line available to approved Fairwind Beacon partners, not a product feature, partner integration, modality-only release, or preview-only configuration; its restricted access is a governance tier for the model. The announcement's security evaluation claims are maker-reported and no exact Artificial Analysis Coding Index row was exposed. The exact Artificial Analysis model page returned 404 and Easy Benchmarks returned Model Not Found, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-17.",
   }),
 ];
 

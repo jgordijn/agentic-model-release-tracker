@@ -97,18 +97,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 17 refresh preserves the December 2 baseline and adds the December model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium"]);
+test("December 19 refresh preserves the December 2 baseline and adds the December model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 201);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 201);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-16"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-17"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 203);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 203);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-18"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-19"), "no row is later than the research cutoff");
 });
 
 test("December 10 MAI Code 2.1 preserves official registry provenance and exact metric separation", () => {
@@ -245,6 +245,41 @@ test("December 15 and 16 specialized model rows preserve scope, maker provenance
     assert.equal(release.intelligenceIndexSourceUrl, null, model);
     for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
     assert.match(release.notes, /no exact (?:Artificial Analysis )?Coding Index/i, model);
+  }
+});
+
+test("December 18 Gemini Helium and Muse Glimmer 1.5 preserve official scope and exact Coding Index unknowns", () => {
+  const expected = {
+    "Gemini Helium": {
+      provider: "Google",
+      releaseDate: "2026-12-18",
+      releaseCategory: "base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      aliases: ["gemini-helium"],
+    },
+    "Muse Glimmer 1.5": {
+      provider: "Meta",
+      releaseDate: "2026-12-18",
+      releaseCategory: "base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://research.meta.ai/blog/muse-glimmer-1-5",
+      aliases: ["Muse-Glimmer-1.5-30B", "muse-glimmer-1.5"],
+    },
+  };
+
+  for (const [model, fields] of Object.entries(expected)) {
+    const release = RELEASES.find((item) => item.model === model);
+    assert.ok(release, model);
+    assert.equal(release.sourceType, "official", model);
+    assert.equal(release.codingIndex, null, model);
+    assert.equal(release.scoreSourceUrl, undefined, model);
+    assert.equal(release.intelligenceIndex, null, model);
+    assert.equal(release.intelligenceIndexConfiguration, null, model);
+    assert.equal(release.intelligenceIndexSourceUrl, null, model);
+    for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
+    assert.match(release.notes, /no exact dashboard Coding Index field/i, model);
+    assert.match(release.notes, /Intelligence Index content/i, model);
   }
 });
 

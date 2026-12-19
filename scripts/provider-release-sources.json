@@ -38,12 +38,14 @@
       "primarySources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/",
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
         "https://blog.google/innovation-and-ai/technology/developers-tools/",
         "https://ai.google.dev/gemini-api/docs/models"
       ],
       "searchQueries": [
         "site:blog.google Google Gemini Gemma model release coding agentic after:{since}",
         "site:blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ Gemini 4 Neon model coding agentic after:{since}",
+        "site:blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ Gemini Helium model coding agentic after:{since}",
         "site:ai.google.dev/gemini-api/docs/models Gemini model after:{since}"
       ],
       "includeSignals": ["Gemini", "Gemma", "model", "coding", "agentic", "developer"],
@@ -59,6 +61,7 @@
         "https://research.meta.ai/blog/muse-wonder",
         "https://research.meta.ai/blog/muse-ember",
         "https://research.meta.ai/blog/muse-ember-1-1",
+        "https://research.meta.ai/blog/muse-glimmer-1-5",
         "https://developer.meta.com/ai/",
         "https://dev.meta.ai/models/muse-wonder",
         "https://dev.meta.ai/models/muse-spark-open",
@@ -70,6 +73,7 @@
         "site:research.meta.ai/blog Muse Wonder model release coding agentic after:{since}",
         "site:research.meta.ai/blog/muse-ember Muse Ember model release coding agentic after:{since}",
         "site:research.meta.ai/blog/muse-ember-1-1 Muse Ember 1.1 model release coding agentic after:{since}",
+        "site:research.meta.ai/blog/muse-glimmer-1-5 Muse Glimmer 1.5 model release coding agentic after:{since}",
         "site:developer.meta.com/ai Muse Wonder model coding agentic after:{since}",
         "site:dev.meta.ai/models/muse-wonder Muse Wonder model after:{since}",
         "site:dev.meta.ai/models/muse-spark-open Muse Spark Open model coding agentic after:{since}",

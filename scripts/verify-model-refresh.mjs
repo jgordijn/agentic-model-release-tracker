@@ -74,6 +74,10 @@ for (const entry of [...config.providers, ...(config.missingLabs ?? [])]) {
 const requiredUrls = [
   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "https://research.meta.ai/blog/muse-glimmer-1-5",
+  "https://artificialanalysis.ai/models/gemini-helium",
+  "https://artificialanalysis.ai/models/muse-glimmer-1-5",
   "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
   "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
   "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
@@ -132,7 +136,7 @@ const requiredUrls = [
 ];
 for (const url of requiredUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
-const MAX_URLS = 403;
+const MAX_URLS = 407;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
 
 const smokeResults = [];

@@ -24,6 +24,9 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // Nemotron 3.5 Decision 8B on December 15, ByteDance Seed 2.2 Turbo and
 // Coze 2.2 Turbo on December 15, and Google's Gemini Titanium on December 16;
 // none has an exact dashboard Coding Index value.
+// The 2026-12-19 refresh adds Google's Gemini Helium and Meta's Muse Glimmer
+// 1.5 after their December 18 maker releases; neither has an exact dashboard
+// Coding Index field.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2330,6 +2333,30 @@ export const RELEASES = [
     sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
     aliases: ["gemini-titanium"],
     notes: "Google DeepMind's official December 16, 2026 announcement introduces Gemini Titanium as a distinct frontier cybersecurity model for authorized vulnerability discovery, code auditing, patching, penetration testing, and multi-step defensive agents. It is a specialized programming/agentic model line available to approved Fairwind Beacon partners, not a product feature, partner integration, modality-only release, or preview-only configuration; its restricted access is a governance tier for the model. The announcement's security evaluation claims are maker-reported and no exact Artificial Analysis Coding Index row was exposed. The exact Artificial Analysis model page returned 404 and Easy Benchmarks returned Model Not Found, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-17.",
+  }),
+  release({
+    model: "Gemini Helium",
+    provider: "Google",
+    group: "Frontier labs",
+    releaseDate: "2026-12-18",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "base",
+    sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    aliases: ["gemini-helium"],
+    notes: "Google's official December 18, 2026 announcement introduces Gemini Helium as a distinct model for high-volume workloads, parallel subagents, complex everyday tasks, coding, debugging, multi-step engineering, and tool-heavy agentic workflows; the Gemini API and AI Studio pages confirm the stable `gemini-helium` model ID and availability. It is a base model line rather than a product feature, serving alias, preview-only configuration, or modality-only release. The exact Artificial Analysis Gemini Helium page was fetched and exposes Intelligence Index content but no exact dashboard Coding Index field; Google's internal coding claims and the Intelligence Index are not substitutes, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-19.",
+  }),
+  release({
+    model: "Muse Glimmer 1.5",
+    provider: "Meta",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-18",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "base",
+    sourceUrl: "https://research.meta.ai/blog/muse-glimmer-1-5",
+    aliases: ["Muse-Glimmer-1.5-30B", "muse-glimmer-1.5"],
+    notes: "Meta's official December 18, 2026 research release introduces Muse Glimmer 1.5 as a distinct 30B dense multimodal base model for local agentic and coding work, long-horizon tool use, and efficient single-GPU deployment. The full-precision HF checkpoint is the canonical line; INT4, NVFP4, GGUF, ExecuTorch, assistant, and DFlash-2 artifacts are packaging or companion artifacts, not separate releases. The exact Artificial Analysis Muse Glimmer 1.5 page was fetched and exposes Intelligence Index content but no exact dashboard Coding Index field; Meta's DeepSWE, FrontierCode, Terminal-Bench, and other model-card metrics are not substitutes, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-19.",
   }),
 ];
 

@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 17 refresh cache key", async () => {
+test("HTML and module imports use the December 19 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261217a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261217a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261217a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261219a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261219a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261219a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261217a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261216a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261213a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261212a/);
@@ -101,6 +102,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(meta.primarySources.includes("https://research.meta.ai/blog/muse-wonder"));
   assert.ok(meta.primarySources.includes("https://research.meta.ai/blog/muse-ember"));
   assert.ok(meta.primarySources.includes("https://research.meta.ai/blog/muse-ember-1-1"));
+  assert.ok(meta.primarySources.includes("https://research.meta.ai/blog/muse-glimmer-1-5"));
   assert.ok(meta.primarySources.includes("https://developer.meta.com/ai/"));
   assert.ok(meta.primarySources.includes("https://dev.meta.ai/models/muse-wonder"));
   assert.ok(meta.primarySources.includes("https://dev.meta.ai/models/muse-spark-open"));
@@ -108,6 +110,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(meta.searchQueries.some((query) => query.includes("Muse Wonder")));
   assert.ok(meta.searchQueries.some((query) => query.includes("Muse Spark Open")));
   assert.ok(meta.searchQueries.some((query) => query.includes("Muse Ember 1.1") && query.includes("{since}")));
+  assert.ok(meta.searchQueries.some((query) => query.includes("Muse Glimmer 1.5") && query.includes("{since}")));
   assert.ok(meta.searchQueries.some((query) => query.includes("Muse Ember")));
 
   const nanbeige = config.providers.find((entry) => entry.name === "Nanbeige");
@@ -124,7 +127,9 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
 
   const google = config.providers.find((entry) => entry.name === "Google");
   assert.ok(google.primarySources.includes("https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"));
+  assert.ok(google.primarySources.includes("https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"));
   assert.ok(google.searchQueries.some((query) => query.includes("Gemini 4 Neon") && query.includes("{since}")));
+  assert.ok(google.searchQueries.some((query) => query.includes("Gemini Helium") && query.includes("{since}")));
 
   const byteDance = config.providers.find((entry) => entry.name === "ByteDance Seed");
   assert.ok(byteDance.primarySources.includes("https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement"));

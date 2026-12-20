@@ -79,6 +79,8 @@ const requiredUrls = [
   "https://artificialanalysis.ai/models/gemini-helium",
   "https://artificialanalysis.ai/models/muse-glimmer-1-5",
   "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+  "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
   "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
   "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
   "https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking",
@@ -136,7 +138,7 @@ const requiredUrls = [
 ];
 for (const url of requiredUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
-const MAX_URLS = 407;
+const MAX_URLS = 409;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
 
 const smokeResults = [];

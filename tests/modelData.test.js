@@ -97,18 +97,46 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 19 refresh preserves the December 2 baseline and adds the December model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5"]);
+test("December 20 refresh preserves the December 2 baseline and adds the December model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 203);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 203);
+  assert.equal(RELEASES.length, 204);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 204);
   assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-18"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-19"), "no row is later than the research cutoff");
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-20"), "no row is later than the research cutoff");
+});
+
+test("December 18 Nemotron Cascade 3 preserves specialized-base scope and exact Coding Index unknown", () => {
+  const cascade = RELEASES.find((release) => release.model === "Nemotron-Labs Cascade-3-30B-A3B");
+
+  assert.ok(cascade);
+  assert.equal(cascade.provider, "NVIDIA");
+  assert.equal(cascade.group, "Chinese+Other");
+  assert.equal(cascade.releaseDate, "2026-12-18");
+  assert.equal(cascade.releaseCategory, "specialized-base");
+  assert.equal(cascade.sourceType, "official");
+  assert.deepEqual(cascade.focus, ["agentic", "programming"]);
+  assert.equal(cascade.sourceUrl, "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/");
+  assert.deepEqual(cascade.aliases, [
+    "Nemotron-Labs-Cascade-3-30B-A3B",
+    "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "nemotron-cascade-3",
+  ]);
+  assert.equal(cascade.codingIndex, null);
+  assert.equal(cascade.scoreSourceUrl, undefined);
+  assert.equal(cascade.intelligenceIndex, null);
+  assert.equal(cascade.intelligenceIndexConfiguration, null);
+  assert.equal(cascade.intelligenceIndexSourceUrl, null);
+  assert.match(cascade.notes, /official Nemotron research page is published December 18, 2026/i);
+  assert.match(cascade.notes, /open 30B MoE model with 3B activated parameters/i);
+  assert.match(cascade.notes, /exact Artificial Analysis candidate URLs.*returned 404/i);
+  assert.match(cascade.notes, /Easy Benchmarks' exact model page was reachable/i);
+  assert.match(cascade.notes, /no exact Artificial Analysis Coding Index score/i);
 });
 
 test("December 10 MAI Code 2.1 preserves official registry provenance and exact metric separation", () => {

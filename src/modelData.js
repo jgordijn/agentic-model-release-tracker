@@ -2358,6 +2358,18 @@ export const RELEASES = [
     aliases: ["Muse-Glimmer-1.5-30B", "muse-glimmer-1.5"],
     notes: "Meta's official December 18, 2026 research release introduces Muse Glimmer 1.5 as a distinct 30B dense multimodal base model for local agentic and coding work, long-horizon tool use, and efficient single-GPU deployment. The full-precision HF checkpoint is the canonical line; INT4, NVFP4, GGUF, ExecuTorch, assistant, and DFlash-2 artifacts are packaging or companion artifacts, not separate releases. The exact Artificial Analysis Muse Glimmer 1.5 page was fetched and exposes Intelligence Index content but no exact dashboard Coding Index field; Meta's DeepSWE, FrontierCode, Terminal-Bench, and other model-card metrics are not substitutes, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-19.",
   }),
+  release({
+    model: "Nemotron-Labs Cascade-3-30B-A3B",
+    provider: "NVIDIA",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-18",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+    aliases: ["Nemotron-Labs-Cascade-3-30B-A3B", "nvidia/Nemotron-Labs-Cascade-3-30B-A3B", "nemotron-cascade-3"],
+    notes: "NVIDIA's official Nemotron research page is published December 18, 2026 and introduces Nemotron-Labs Cascade-3 as an open 30B MoE model with 3B activated parameters for agentic coding across software engineering, terminal use, front-end coding, cybersecurity, and 3D creation. The official Hugging Face model card confirms the canonical `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` identity, tool use, one-million-token context, and distinct Cascade-3 post-training; the BF16 and quantized artifacts are formats of this family, not separate rows. The exact Artificial Analysis candidate URLs https://artificialanalysis.ai/models/nemotron-labs-cascade-3-30b-a3b and https://artificialanalysis.ai/models/nemotron-cascade-3-30b-a3b returned 404, and the fetched live AA leaderboard contained no Cascade-3 row. Easy Benchmarks' exact model page was reachable but did not expose a verifiable displayed Coding Index value in the retrieved page. No exact Artificial Analysis Coding Index score was therefore stored; NVIDIA's SWE-bench, Terminal-Bench, and other reported metrics are not substitutes. Direct maker/registry/AA audit retrieved 2026-12-20.",
+  }),
 ];
 
 export const DATA_SOURCES = [

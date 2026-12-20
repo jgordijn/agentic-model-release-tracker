@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 19 refresh cache key", async () => {
+test("HTML and module imports use the December 20 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261219a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261219a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261219a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261220a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261220a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261220a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261219a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261217a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261216a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261213a/);
@@ -177,10 +178,13 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(moonshot.searchQueries.some((query) => query.includes("Kimi K3.1 Pro")));
 
   const nvidia = config.providers.find((entry) => entry.name === "NVIDIA");
+  assert.ok(nvidia.primarySources.includes("https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"));
+  assert.ok(nvidia.primarySources.includes("https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"));
   assert.ok(nvidia.primarySources.includes("https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"));
   assert.ok(nvidia.primarySources.includes("https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"));
   assert.ok(nvidia.primarySources.includes("https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"));
   assert.ok(nvidia.searchQueries.some((query) => query.includes("Nemotron 3.5")));
+  assert.ok(nvidia.searchQueries.some((query) => query.includes("Nemotron Cascade 3") && query.includes("{since}")));
   assert.ok(nvidia.searchQueries.some((query) => query.includes("Dory1.0-4B")));
 
   const tencent = config.providers.find((entry) => entry.name === "Tencent");

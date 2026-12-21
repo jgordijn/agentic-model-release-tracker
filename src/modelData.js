@@ -27,6 +27,9 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // The 2026-12-19 refresh adds Google's Gemini Helium and Meta's Muse Glimmer
 // 1.5 after their December 18 maker releases; neither has an exact dashboard
 // Coding Index field.
+// The 2026-12-21 audit adds exact current Artificial Analysis Intelligence Index
+// provenance for those two existing rows: Gemini Helium uses the repository's
+// established Gemini high-effort convention, while Muse Glimmer 1.5 uses xhigh.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -58,6 +61,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Gemini 4 Carbon": [59, "high", "https://artificialanalysis.ai/models/gemini-4-carbon"],
   "Gemini 4 Hydrogen": [51, "high", "https://artificialanalysis.ai/models/gemini-4-hydrogen-high"],
   "Gemini 4 Neon": [60, "high", "https://artificialanalysis.ai/models/gemini-4-neon"],
+  "Gemini Helium": [50, "high", "https://artificialanalysis.ai/models/gemini-helium"],
   "GPT-6 Luna": [37, "max", "https://artificialanalysis.ai/models/gpt-6-luna"],
   "GPT-6 Sol": [48, "max", "https://artificialanalysis.ai/models/gpt-6-sol"],
   "Gemini 3.8 Flash": [41, "high", "https://artificialanalysis.ai/models/gemini-3-8-flash"],
@@ -91,6 +95,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Muse Wonder Full": [56, "max", "https://artificialanalysis.ai/models/muse-wonder-full"],
   "Muse Ember": [36, "max", "https://artificialanalysis.ai/models/muse-ember"],
   "Muse Ember 1.1": [41, "max", "https://artificialanalysis.ai/models/muse-ember-1-1"],
+  "Muse Glimmer 1.5": [31, "xhigh", "https://artificialanalysis.ai/models/muse-glimmer-1-5"],
   "Muse Spark 1.3": [48, "max", "https://artificialanalysis.ai/models/muse-spark-1-3"],
   "Muse Spark Open": [39, "xhigh", "https://artificialanalysis.ai/models/muse-spark-open"],
   "Mercury 2.5": [12, "default", "https://artificialanalysis.ai/models/mercury-2-5"],
@@ -2344,7 +2349,7 @@ export const RELEASES = [
     releaseCategory: "base",
     sourceUrl: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
     aliases: ["gemini-helium"],
-    notes: "Google's official December 18, 2026 announcement introduces Gemini Helium as a distinct model for high-volume workloads, parallel subagents, complex everyday tasks, coding, debugging, multi-step engineering, and tool-heavy agentic workflows; the Gemini API and AI Studio pages confirm the stable `gemini-helium` model ID and availability. It is a base model line rather than a product feature, serving alias, preview-only configuration, or modality-only release. The exact Artificial Analysis Gemini Helium page was fetched and exposes Intelligence Index content but no exact dashboard Coding Index field; Google's internal coding claims and the Intelligence Index are not substitutes, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-19.",
+    notes: "Google's official December 18, 2026 announcement introduces Gemini Helium as a distinct model for high-volume workloads, parallel subagents, complex everyday tasks, coding, debugging, multi-step engineering, and tool-heavy agentic workflows; the Gemini API and AI Studio pages confirm the stable `gemini-helium` model ID and availability. It is a base model line rather than a product feature, serving alias, preview-only configuration, or modality-only release. The exact Artificial Analysis Gemini Helium page retrieved 2026-12-21 reports Intelligence Index 55 at xhigh and 50 at high; following the repository's established Gemini high-effort convention, `intelligenceIndex: 50` and `intelligenceIndexConfiguration: \"high\"` are stored separately from `codingIndex`, which remains null because no exact dashboard Coding Index field was exposed. Google's internal coding claims and the Intelligence Index are not substitutes for Coding Index.",
   }),
   release({
     model: "Muse Glimmer 1.5",
@@ -2356,7 +2361,7 @@ export const RELEASES = [
     releaseCategory: "base",
     sourceUrl: "https://research.meta.ai/blog/muse-glimmer-1-5",
     aliases: ["Muse-Glimmer-1.5-30B", "muse-glimmer-1.5"],
-    notes: "Meta's official December 18, 2026 research release introduces Muse Glimmer 1.5 as a distinct 30B dense multimodal base model for local agentic and coding work, long-horizon tool use, and efficient single-GPU deployment. The full-precision HF checkpoint is the canonical line; INT4, NVFP4, GGUF, ExecuTorch, assistant, and DFlash-2 artifacts are packaging or companion artifacts, not separate releases. The exact Artificial Analysis Muse Glimmer 1.5 page was fetched and exposes Intelligence Index content but no exact dashboard Coding Index field; Meta's DeepSWE, FrontierCode, Terminal-Bench, and other model-card metrics are not substitutes, so codingIndex remains null. Direct maker/AA audit retrieved 2026-12-19.",
+    notes: "Meta's official December 18, 2026 research release introduces Muse Glimmer 1.5 as a distinct 30B dense multimodal base model for local agentic and coding work, long-horizon tool use, and efficient single-GPU deployment. The full-precision HF checkpoint is the canonical line; INT4, NVFP4, GGUF, ExecuTorch, assistant, and DFlash-2 artifacts are packaging or companion artifacts, not separate releases. The exact Artificial Analysis Muse Glimmer 1.5 page retrieved 2026-12-21 reports Intelligence Index 31 at xhigh, stored separately as `intelligenceIndex: 31` with `intelligenceIndexConfiguration: \"xhigh\"`. Meta's maker page reports an older Intelligence Index v5.0.2 snapshot value of 34 at xhigh; this is snapshot drift, not a Coding Index value, so the current AA v5.1 page controls the stored Intelligence Index. No exact dashboard Coding Index field was exposed; Meta's DeepSWE, FrontierCode, Terminal-Bench, and other model-card metrics are not substitutes, so codingIndex remains null.",
   }),
   release({
     model: "Nemotron-Labs Cascade-3-30B-A3B",

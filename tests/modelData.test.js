@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 75);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 77);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -42,6 +42,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Gemini 4 Carbon": [59, "high"],
     "Gemini 4 Hydrogen": [51, "high"],
     "Gemini 4 Neon": [60, "high"],
+    "Gemini Helium": [50, "high"],
     "Qwen4 Max": [43, "default"],
     "Ling 3.1 Flash": [41, "default"],
     "Ling 3.1 Flash 1019": [29, "default"],
@@ -58,6 +59,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Claude Fable 5.2": [65, "max"],
     "Muse Ember": [36, "max"],
     "Muse Ember 1.1": [41, "max"],
+    "Muse Glimmer 1.5": [31, "xhigh"],
     "Step 5": [40, "default"],
     "Amazon Ergo": [38, "default"],
     "Nanbeige4.3-3B": [15, "default"],
@@ -108,7 +110,7 @@ test("December 20 refresh preserves the December 2 baseline and adds the Decembe
   assert.equal(RELEASES.length, 204);
   assert.equal(new Set(RELEASES.map((release) => release.model)).size, 204);
   assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-18"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-20"), "no row is later than the research cutoff");
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-21"), "no row is later than the research cutoff");
 });
 
 test("December 18 Nemotron Cascade 3 preserves specialized-base scope and exact Coding Index unknown", () => {
@@ -276,7 +278,7 @@ test("December 15 and 16 specialized model rows preserve scope, maker provenance
   }
 });
 
-test("December 18 Gemini Helium and Muse Glimmer 1.5 preserve official scope and exact Coding Index unknowns", () => {
+test("December 18 Gemini Helium and Muse Glimmer 1.5 preserve official scope and exact metric provenance", () => {
   const expected = {
     "Gemini Helium": {
       provider: "Google",
@@ -295,6 +297,10 @@ test("December 18 Gemini Helium and Muse Glimmer 1.5 preserve official scope and
       aliases: ["Muse-Glimmer-1.5-30B", "muse-glimmer-1.5"],
     },
   };
+  const expectedIntelligence = {
+    "Gemini Helium": [50, "high", "https://artificialanalysis.ai/models/gemini-helium"],
+    "Muse Glimmer 1.5": [31, "xhigh", "https://artificialanalysis.ai/models/muse-glimmer-1-5"],
+  };
 
   for (const [model, fields] of Object.entries(expected)) {
     const release = RELEASES.find((item) => item.model === model);
@@ -302,12 +308,13 @@ test("December 18 Gemini Helium and Muse Glimmer 1.5 preserve official scope and
     assert.equal(release.sourceType, "official", model);
     assert.equal(release.codingIndex, null, model);
     assert.equal(release.scoreSourceUrl, undefined, model);
-    assert.equal(release.intelligenceIndex, null, model);
-    assert.equal(release.intelligenceIndexConfiguration, null, model);
-    assert.equal(release.intelligenceIndexSourceUrl, null, model);
+    const [intelligenceIndex, intelligenceIndexConfiguration, intelligenceIndexSourceUrl] = expectedIntelligence[model];
+    assert.equal(release.intelligenceIndex, intelligenceIndex);
+    assert.equal(release.intelligenceIndexConfiguration, intelligenceIndexConfiguration);
+    assert.equal(release.intelligenceIndexSourceUrl, intelligenceIndexSourceUrl);
     for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
     assert.match(release.notes, /no exact dashboard Coding Index field/i, model);
-    assert.match(release.notes, /Intelligence Index content/i, model);
+    assert.match(release.notes, /Intelligence Index/i, model);
   }
 });
 

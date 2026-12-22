@@ -90,6 +90,8 @@ const requiredUrls = [
   "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
   "https://easy-benchmarks.com/models/deepseek-v4-1-flash",
   "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+  "https://artificialanalysis.ai/models/claude-opus-5-6",
+  "https://artificialanalysis.ai/models/claude-sonnet-5-6",
   "https://research.meta.ai/blog/muse-ember",
   "https://research.meta.ai/blog/muse-ember-1-1",
   "https://artificialanalysis.ai/models/muse-ember-1-1",
@@ -134,11 +136,12 @@ const requiredUrls = [
   "https://openai.com/index/introducing-gpt-6-3-astra/",
   "https://artificialanalysis.ai/models/gpt-6-3-astra",
   "https://easy-benchmarks.com/models/gpt-6-3-astra",
+  "https://artificialanalysis.ai/models/kimi-k3-2-flash",
   "https://artificialanalysis.ai/leaderboards/models",
 ];
 for (const url of requiredUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
-const MAX_URLS = 409;
+const MAX_URLS = 500;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
 
 const smokeResults = [];

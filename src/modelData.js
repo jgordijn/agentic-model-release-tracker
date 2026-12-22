@@ -30,6 +30,9 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // The 2026-12-21 audit adds exact current Artificial Analysis Intelligence Index
 // provenance for those two existing rows: Gemini Helium uses the repository's
 // established Gemini high-effort convention, while Muse Glimmer 1.5 uses xhigh.
+// The 2026-12-22 refresh adds Anthropic's Claude Opus 5.6 and Claude Sonnet 5.6,
+// OpenAI's GPT-6.2 Cyber, and Moonshot's Kimi K3.2 Flash; none has an exact
+// dashboard Coding Index field.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -39,8 +42,10 @@ export const AA_INTELLIGENCE_SCORES = {
   "Claude Haiku 5.5": [43, "max", "https://artificialanalysis.ai/models/claude-haiku-5-5"],
   "Claude Opus 5": [51, "max", "https://artificialanalysis.ai/models/claude-opus-5"],
   "Claude Opus 5.5": [58, "max with fallback", "https://artificialanalysis.ai/models/claude-opus-5-5"],
+  "Claude Opus 5.6": [65, "max with fallback", "https://artificialanalysis.ai/models/claude-opus-5-6"],
   "Claude Sonnet 5": [38, "max", "https://artificialanalysis.ai/models/claude-sonnet-5"],
   "Claude Sonnet 5.5": [56, "max with fallback", "https://artificialanalysis.ai/models/claude-sonnet-5-5"],
+  "Claude Sonnet 5.6": [59, "max with fallback", "https://artificialanalysis.ai/models/claude-sonnet-5-6"],
   "JT-4.1 Flash 236B A21B": [19, "default", "https://artificialanalysis.ai/models/jt-4-1-flash-236b-a21b"],
   "DeepSeek V4.1 Flash": [39, "max", "https://artificialanalysis.ai/models/deepseek-v4-1-flash"],
   "DeepSeek V4.1 Flash 1017": [45, "max", "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017"],
@@ -74,6 +79,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Kimi K2.7 Code": [26, "default", "https://artificialanalysis.ai/models/kimi-k2-7-code"],
   "Kimi K3": [44, "max", "https://artificialanalysis.ai/models/kimi-k3"],
   "Kimi K3.1 Pro": [55, "max", "https://artificialanalysis.ai/models/kimi-k3-1-pro"],
+  "Kimi K3.2 Flash": [43, "max", "https://artificialanalysis.ai/models/kimi-k3-2-flash"],
   "Inkling": [25, "xhigh", "https://artificialanalysis.ai/models/inkling"],
   "Inkling 2 Small": [31, "default", "https://artificialanalysis.ai/models/inkling-2-small"],
   "LongCat 2.0": [19, "default", "https://artificialanalysis.ai/models/longcat-2-0"],
@@ -2374,6 +2380,51 @@ export const RELEASES = [
     sourceUrl: "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
     aliases: ["Nemotron-Labs-Cascade-3-30B-A3B", "nvidia/Nemotron-Labs-Cascade-3-30B-A3B", "nemotron-cascade-3"],
     notes: "NVIDIA's official Nemotron research page is published December 18, 2026 and introduces Nemotron-Labs Cascade-3 as an open 30B MoE model with 3B activated parameters for agentic coding across software engineering, terminal use, front-end coding, cybersecurity, and 3D creation. The official Hugging Face model card confirms the canonical `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` identity, tool use, one-million-token context, and distinct Cascade-3 post-training; the BF16 and quantized artifacts are formats of this family, not separate rows. The exact Artificial Analysis candidate URLs https://artificialanalysis.ai/models/nemotron-labs-cascade-3-30b-a3b and https://artificialanalysis.ai/models/nemotron-cascade-3-30b-a3b returned 404, and the fetched live AA leaderboard contained no Cascade-3 row. Easy Benchmarks' exact model page was reachable but did not expose a verifiable displayed Coding Index value in the retrieved page. No exact Artificial Analysis Coding Index score was therefore stored; NVIDIA's SWE-bench, Terminal-Bench, and other reported metrics are not substitutes. Direct maker/registry/AA audit retrieved 2026-12-20.",
+  }),
+  release({
+    model: "Claude Opus 5.6",
+    provider: "Anthropic",
+    group: "Frontier labs",
+    releaseDate: "2026-12-21",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    aliases: ["claude-opus-5-6"],
+    notes: "Anthropic's official December 21, 2026 announcement introduces Claude Opus 5.6 as a distinct generally available model for complex coding, analysis, visual work, and long-running agentic workflows; the announcement says it is available today across the Claude Platform, cloud platforms, and Claude apps. It is a base model line rather than a product feature, partner integration, preview-only configuration, or serving alias. The exact Artificial Analysis model page https://artificialanalysis.ai/models/claude-opus-5-6 was fetched on 2026-12-22 and reports Intelligence Index 65 at Max, Default Fallback; following the repository's existing Anthropic `max with fallback` convention, that separate metric is stored as `intelligenceIndex: 65` and is not a Coding Index value. The page exposes no exact dashboard Coding Index field; Anthropic's FrontierCode and Terminal-Bench results are not substitutes, so codingIndex remains null. No sibling score was copied to the separately named Sonnet row.",
+  }),
+  release({
+    model: "Claude Sonnet 5.6",
+    provider: "Anthropic",
+    group: "Frontier labs",
+    releaseDate: "2026-12-21",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    aliases: ["claude-sonnet-5-6"],
+    notes: "Anthropic's official December 21, 2026 announcement introduces Claude Sonnet 5.6 as a distinct generally available model for coding, analysis, visual work, and high-volume agentic workflows; the announcement says it is available today across the Claude Platform, cloud platforms, and Claude apps. It is a base model line rather than a product feature, partner integration, preview-only configuration, or serving alias. The exact Artificial Analysis model page https://artificialanalysis.ai/models/claude-sonnet-5-6 was fetched on 2026-12-22 and reports Intelligence Index 59 at Max, Default Fallback; following the repository's existing Anthropic `max with fallback` convention, that separate metric is stored as `intelligenceIndex: 59` and is not a Coding Index value. The page exposes no exact dashboard Coding Index field; Anthropic's FrontierCode and Terminal-Bench results are not substitutes, so codingIndex remains null. No sibling score was copied from the separately named Opus row.",
+  }),
+  release({
+    model: "GPT-6.2 Cyber",
+    provider: "OpenAI",
+    group: "Frontier labs",
+    releaseDate: "2026-12-21",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://openai.com/index/introducing-gpt-6-2-cyber/",
+    aliases: ["gpt-6.2-cyber"],
+    notes: "OpenAI's official December 21, 2026 announcement introduces GPT-6.2 Cyber as a distinct specialized model for exploit discovery, software and firmware analysis, patch development, and authorized cybersecurity research with strong coding and long-running agentic work. It is available to select Daybreak Red customers; that restricted-access governance tier is not described as a preview-only configuration and is treated consistently with the dashboard's existing restricted specialized-model rows. The model is not a product feature, partner integration, modality-only release, API alias, or quantization. The exact Artificial Analysis candidate page https://artificialanalysis.ai/models/gpt-6-2-cyber returned 404 and the fetched AA leaderboard contained no exact row; OpenAI's ExploitBench, ExploitGym, and other security results are not the dashboard's Coding Index, so no exact dashboard Coding Index field was verifiable and codingIndex remains null. Direct maker/AA audit retrieved 2026-12-22.",
+  }),
+  release({
+    model: "Kimi K3.2 Flash",
+    provider: "Moonshot.ai",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-22",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://www.kimi.ai/blog/kimi-k3-2-flash",
+    aliases: ["kimi-k3.2-flash", "kimi-k3-2-flash"],
+    notes: "Moonshot's official Kimi research article is dated December 22, 2026 and introduces Kimi K3.2 Flash as its first Flash model for everyday work, with one-million-token context, native image/video input, coding, reasoning, and agentic tasks. It is available in Kimi Work, Kimi Code, Kimi.ai, and the Kimi app; API access and open weights are announced for the coming weeks. The named Flash model is a distinct base line under the repository's existing policy, not a mini/nano/lite tier, preview-only configuration, modality-only release, serving alias, or product feature. The exact Artificial Analysis page https://artificialanalysis.ai/models/kimi-k3-2-flash was fetched on 2026-12-22 and reports Intelligence Index 43 at max, stored separately as `intelligenceIndex: 43` / `max`; its FAQ says December 21, 2026, but the maker's explicit `datePublished: 2026-12-22` and availability statement control the dashboard release date under maker-source precedence. The page exposes no exact dashboard Coding Index field; Kimi's coding and agentic claims are not substitutes, so codingIndex remains null.",
   }),
 ];
 

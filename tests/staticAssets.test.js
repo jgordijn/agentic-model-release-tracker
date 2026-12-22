@@ -31,14 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 21 refresh cache key", async () => {
+test("HTML and module imports use the December 22 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261221a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261221a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261221a"/);
-  assert.doesNotMatch(`${html}\n${app}`, /20261220a/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261222a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261222a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261222a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261221a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261219a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261217a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261216a/);
@@ -125,7 +125,13 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
 
   const anthropic = config.providers.find((entry) => entry.name === "Anthropic");
   assert.ok(anthropic.primarySources.includes("https://www.anthropic.com/claude-fable-and-mythos-5-2"));
+  assert.ok(anthropic.primarySources.includes("https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"));
   assert.ok(anthropic.searchQueries.some((query) => query.includes("Claude Fable 5.2")));
+  assert.ok(anthropic.searchQueries.some((query) => query.includes("Claude Opus 5.6") && query.includes("Claude Sonnet 5.6") && query.includes("{since}")));
+
+  const openai = config.providers.find((entry) => entry.name === "OpenAI");
+  assert.ok(openai.primarySources.includes("https://openai.com/index/introducing-gpt-6-2-cyber/"));
+  assert.ok(openai.searchQueries.some((query) => query.includes("GPT-6.2 Cyber") && query.includes("{since}")));
 
   const google = config.providers.find((entry) => entry.name === "Google");
   assert.ok(google.primarySources.includes("https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"));
@@ -174,9 +180,11 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   const moonshot = config.providers.find((entry) => entry.name === "Moonshot.ai");
   assert.ok(moonshot.primarySources.includes("https://www.kimi.ai/blog/"));
   assert.ok(moonshot.primarySources.includes("https://www.kimi.ai/blog/kimi-k3-1-pro"));
+  assert.ok(moonshot.primarySources.includes("https://www.kimi.ai/blog/kimi-k3-2-flash"));
   assert.ok(moonshot.primarySources.includes("https://platform.kimi.ai/docs/models"));
   assert.ok(moonshot.primarySources.includes("https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart"));
   assert.ok(moonshot.searchQueries.some((query) => query.includes("Kimi K3.1 Pro")));
+  assert.ok(moonshot.searchQueries.some((query) => query.includes("Kimi K3.2 Flash") && query.includes("{since}")));
 
   const nvidia = config.providers.find((entry) => entry.name === "NVIDIA");
   assert.ok(nvidia.primarySources.includes("https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"));

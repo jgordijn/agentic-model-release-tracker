@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 77);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 80);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -31,10 +31,13 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
   const expected = {
     "GPT-6 Sol": [48, "max"],
     "Kimi K3.1 Pro": [55, "max"],
+    "Kimi K3.2 Flash": [43, "max"],
     "GPT-6 Luna": [37, "max"],
     "GPT-6 Astra": [53, "max"],
     "GPT-6.3 Astra": [64, "max"],
     "Claude Opus 5.5": [58, "max with fallback"],
+    "Claude Opus 5.6": [65, "max with fallback"],
+    "Claude Sonnet 5.6": [59, "max with fallback"],
     "Grok 4.7": [46, "xhigh"],
     "DeepSeek V4.1 Flash 1214": [41, "max"],
     "MiniCPM5-2B": [12, "default"],
@@ -99,18 +102,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 20 refresh preserves the December 2 baseline and adds the December model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B"]);
+test("December 22 refresh preserves the December 2 baseline and adds the December model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 204);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 204);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-18"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-21"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 208);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 208);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-22"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-22"), "no row is later than the research cutoff");
 });
 
 test("December 18 Nemotron Cascade 3 preserves specialized-base scope and exact Coding Index unknown", () => {
@@ -316,6 +319,71 @@ test("December 18 Gemini Helium and Muse Glimmer 1.5 preserve official scope and
     assert.match(release.notes, /no exact dashboard Coding Index field/i, model);
     assert.match(release.notes, /Intelligence Index/i, model);
   }
+});
+
+test("December 21 and 22 rows preserve official scope and exact Coding Index unknowns", () => {
+  const expected = {
+    "Claude Opus 5.6": {
+      provider: "Anthropic",
+      group: "Frontier labs",
+      releaseDate: "2026-12-21",
+      releaseCategory: "base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      aliases: ["claude-opus-5-6"],
+    },
+    "Claude Sonnet 5.6": {
+      provider: "Anthropic",
+      group: "Frontier labs",
+      releaseDate: "2026-12-21",
+      releaseCategory: "base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      aliases: ["claude-sonnet-5-6"],
+    },
+    "GPT-6.2 Cyber": {
+      provider: "OpenAI",
+      group: "Frontier labs",
+      releaseDate: "2026-12-21",
+      releaseCategory: "specialized-base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      aliases: ["gpt-6.2-cyber"],
+    },
+    "Kimi K3.2 Flash": {
+      provider: "Moonshot.ai",
+      group: "Chinese+Other",
+      releaseDate: "2026-12-22",
+      releaseCategory: "base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      aliases: ["kimi-k3.2-flash", "kimi-k3-2-flash"],
+    },
+  };
+  const expectedIntelligence = {
+    "Claude Opus 5.6": [65, "max with fallback", "https://artificialanalysis.ai/models/claude-opus-5-6"],
+    "Claude Sonnet 5.6": [59, "max with fallback", "https://artificialanalysis.ai/models/claude-sonnet-5-6"],
+    "GPT-6.2 Cyber": [null, null, null],
+    "Kimi K3.2 Flash": [43, "max", "https://artificialanalysis.ai/models/kimi-k3-2-flash"],
+  };
+
+  for (const [model, fields] of Object.entries(expected)) {
+    const release = RELEASES.find((item) => item.model === model);
+    assert.ok(release, model);
+    assert.equal(release.sourceType, "official", model);
+    assert.equal(release.codingIndex, null, model);
+    assert.equal(release.scoreSourceUrl, undefined, model);
+    const [intelligenceIndex, intelligenceIndexConfiguration, intelligenceIndexSourceUrl] = expectedIntelligence[model];
+    assert.equal(release.intelligenceIndex, intelligenceIndex, model);
+    assert.equal(release.intelligenceIndexConfiguration, intelligenceIndexConfiguration, model);
+    assert.equal(release.intelligenceIndexSourceUrl, intelligenceIndexSourceUrl, model);
+    for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
+    assert.match(release.notes, /no exact (?:dashboard|Artificial Analysis) Coding Index field/i, model);
+    assert.match(release.notes, /not substitutes|not a substitute|not the dashboard's Coding Index/i, model);
+  }
+
+  assert.match(RELEASES.find((release) => release.model === "GPT-6.2 Cyber").notes, /select Daybreak Red customers/i);
+  assert.match(RELEASES.find((release) => release.model === "Kimi K3.2 Flash").notes, /date.*December 22, 2026|December 22, 2026.*article/i);
 });
 
 test("December 8 Muse Ember 1.1 preserves official provenance and exact metric separation", () => {

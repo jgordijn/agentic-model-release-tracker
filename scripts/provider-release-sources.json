@@ -7,11 +7,13 @@
       "primarySources": [
         "https://openai.com/news/",
         "https://openai.com/index/",
-        "https://platform.openai.com/docs/models"
+        "https://platform.openai.com/docs/models",
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
       ],
       "searchQueries": [
         "site:openai.com/index OpenAI model release coding agentic after:{since}",
-        "site:platform.openai.com/docs/models OpenAI GPT Codex model after:{since}"
+        "site:platform.openai.com/docs/models OpenAI GPT Codex model after:{since}",
+        "site:openai.com/index/introducing-gpt-6-2-cyber GPT-6.2 Cyber coding agentic after:{since}"
       ],
       "includeSignals": ["GPT", "Codex", "model", "coding", "agentic", "tool use"],
       "excludeSignals": ["partnership", "customer story", "report"]
@@ -22,12 +24,14 @@
       "primarySources": [
         "https://www.anthropic.com/news",
         "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-        "https://docs.anthropic.com/en/docs/about-claude/models"
+        "https://docs.anthropic.com/en/docs/about-claude/models",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
       ],
       "searchQueries": [
         "site:anthropic.com/news Anthropic Claude model release coding agentic after:{since}",
         "site:anthropic.com/claude-fable-and-mythos-5-2 Claude Fable 5.2 model after:{since}",
-        "site:docs.anthropic.com Claude models release after:{since}"
+        "site:docs.anthropic.com Claude models release after:{since}",
+        "site:anthropic.com/claude-opus-5-6-and-sonnet-5-6 Claude Opus 5.6 Claude Sonnet 5.6 coding agentic after:{since}"
       ],
       "includeSignals": ["Claude", "model", "coding", "agentic", "computer use", "software engineering"],
       "excludeSignals": ["partnership", "customer", "policy"]
@@ -265,6 +269,7 @@
         "https://x.com/Kimi_Moonshot",
         "https://www.kimi.ai/blog/",
         "https://www.kimi.ai/blog/kimi-k3-1-pro",
+        "https://www.kimi.ai/blog/kimi-k3-2-flash",
         "https://platform.kimi.ai/docs/models",
         "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart"
       ],
@@ -273,6 +278,7 @@
         "site:platform.moonshot.ai Kimi model release after:{since}",
         "site:x.com/Kimi_Moonshot Kimi latest coding model released after:{since}",
         "site:kimi.ai/blog Kimi K3.1 Pro model coding agentic after:{since}",
+        "site:kimi.ai/blog/kimi-k3-2-flash Kimi K3.2 Flash coding agentic after:{since}",
         "site:platform.kimi.ai/docs Kimi K3.1 Pro model coding agentic after:{since}"
       ],
       "includeSignals": ["Kimi", "K2", "Code", "model", "agentic", "coding"],

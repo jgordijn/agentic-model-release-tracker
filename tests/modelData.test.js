@@ -102,18 +102,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 22 refresh preserves the December 2 baseline and adds the December model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash"]);
+test("December 24 refresh preserves the December 2 baseline and adds the current model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 208);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 208);
+  assert.equal(RELEASES.length, 211);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 211);
   assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-22"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-22"), "no row is later than the research cutoff");
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-24"), "no row is later than the research cutoff");
 });
 
 test("December 18 Nemotron Cascade 3 preserves specialized-base scope and exact Coding Index unknown", () => {
@@ -2052,4 +2052,52 @@ test("December 10 Nanbeige4.3-3B preserves official scope, registry-date fallbac
   assert.match(nanbeige.notes, /no dashboard Coding Index field/i);
   assert.match(nanbeige.notes, /Easy Benchmarks returns Model Not Found/i);
   assert.match(nanbeige.notes, /FP8, INT8, INT4, GGUF, and DFlash2.*not separate rows/i);
+});
+
+test("December 24 rows preserve official scope, aliases, and exact Coding Index unknowns", () => {
+  const expected = {
+    "Tencent Hy4.1 Flash": {
+      provider: "Tencent",
+      releaseDate: "2026-12-22",
+      releaseCategory: "base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://huggingface.co/tencent/Hy4.1-flash",
+      aliases: ["Hy4.1 flash", "hy4.1-flash", "tencent/Hy4.1-flash", "Tencent-Hunyuan/Hy4.1-flash", "Hy4.1 flash-INT4"],
+    },
+    "Agent-Venus": {
+      provider: "InclusionAI",
+      releaseDate: "2026-12-22",
+      releaseCategory: "specialized-base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://www.inclusion-ai.org/Agent-Venus/",
+      aliases: ["Agent-Venus-125BA6B", "Agent-Venus-35BA3B", "inclusionAI/Agent-Venus-125BA6B", "inclusionAI/Agent-Venus-35BA3B"],
+    },
+    "Dory 2.0 4B": {
+      provider: "NVIDIA",
+      releaseDate: "2026-12-22",
+      releaseCategory: "base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      aliases: ["Dory2.0-4B", "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16", "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16", "NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4", "NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"],
+    },
+  };
+
+  for (const [model, fields] of Object.entries(expected)) {
+    const release = RELEASES.find((item) => item.model === model);
+    assert.ok(release, model);
+    assert.equal(release.sourceType, "official", model);
+    assert.equal(release.codingIndex, null, model);
+    assert.equal(release.scoreSourceUrl, undefined, model);
+    assert.equal(release.intelligenceIndex, null, model);
+    assert.equal(release.intelligenceIndexConfiguration, null, model);
+    assert.equal(release.intelligenceIndexSourceUrl, null, model);
+    for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
+    assert.match(release.notes, /Coding Index/i, model);
+    assert.match(release.notes, /returned 404/i, model);
+    assert.match(release.notes, /Model Not Found/i, model);
+  }
+
+  assert.match(RELEASES.find((release) => release.model === "Tencent Hy4.1 Flash").notes, /created on 2026-12-22T12:27:47Z/i);
+  assert.match(RELEASES.find((release) => release.model === "Agent-Venus").notes, /created on 2026-12-22T08:24:08Z and 2026-12-22T08:24:24Z/i);
+  assert.match(RELEASES.find((release) => release.model === "Dory 2.0 4B").notes, /explicitly dates Dory2\.0 4B to December 22, 2026/i);
 });

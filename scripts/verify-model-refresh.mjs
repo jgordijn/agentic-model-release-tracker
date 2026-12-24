@@ -137,9 +137,25 @@ const requiredUrls = [
   "https://artificialanalysis.ai/models/gpt-6-3-astra",
   "https://easy-benchmarks.com/models/gpt-6-3-astra",
   "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+  "https://huggingface.co/tencent/Hy4.1-flash",
+  "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+  "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+  "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+  "https://research.nvidia.com/labs/nemotron/dory2.0/",
   "https://artificialanalysis.ai/leaderboards/models",
 ];
-for (const url of requiredUrls) urls.add(url);
+const benchmarkAuditUrls = [
+  "https://artificialanalysis.ai/models/tencent-hy4-1-flash",
+  "https://easy-benchmarks.com/models/hy4-1-flash",
+  "https://artificialanalysis.ai/models/agent-venus-125ba6b",
+  "https://artificialanalysis.ai/models/agent-venus-35ba3b",
+  "https://easy-benchmarks.com/models/agent-venus-125ba6b",
+  "https://easy-benchmarks.com/models/agent-venus-35ba3b",
+  "https://artificialanalysis.ai/models/dory-2-0-4b",
+  "https://easy-benchmarks.com/models/dory-2-0-4b",
+];
+for (const required of requiredUrls) urls.add(required);
+for (const url of benchmarkAuditUrls) urls.add(url);
 const urlList = [...urls].filter(httpUrl).sort();
 const MAX_URLS = 500;
 expect(urlList.length <= MAX_URLS, `URL smoke budget exceeded: ${urlList.length} > ${MAX_URLS}`);
@@ -189,6 +205,7 @@ console.log(JSON.stringify({
   configuredProviders: configuredNames.length,
   missingLabs: missingNames.length,
   checklistHeadings: headings.length,
+  benchmarkAuditUrls: benchmarkAuditUrls.length,
   urlUnion: urlList.length,
   httpSmoke: runHttp ? { checked: smokeResults.length, ok: smokeOk.length, non2xx: smokeNon2xx.length, failures: smokeNon2xx } : null,
   invariantErrors: errors,

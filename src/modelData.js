@@ -33,6 +33,8 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // The 2026-12-22 refresh adds Anthropic's Claude Opus 5.6 and Claude Sonnet 5.6,
 // OpenAI's GPT-6.2 Cyber, and Moonshot's Kimi K3.2 Flash; none has an exact
 // dashboard Coding Index field.
+// The 2026-12-24 refresh adds Tencent's Hy4.1 Flash, InclusionAI's Agent-Venus
+// family, and NVIDIA's Dory 2.0 4B; none has an exact dashboard Coding Index field.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2425,6 +2427,40 @@ export const RELEASES = [
     sourceUrl: "https://www.kimi.ai/blog/kimi-k3-2-flash",
     aliases: ["kimi-k3.2-flash", "kimi-k3-2-flash"],
     notes: "Moonshot's official Kimi research article is dated December 22, 2026 and introduces Kimi K3.2 Flash as its first Flash model for everyday work, with one-million-token context, native image/video input, coding, reasoning, and agentic tasks. It is available in Kimi Work, Kimi Code, Kimi.ai, and the Kimi app; API access and open weights are announced for the coming weeks. The named Flash model is a distinct base line under the repository's existing policy, not a mini/nano/lite tier, preview-only configuration, modality-only release, serving alias, or product feature. The exact Artificial Analysis page https://artificialanalysis.ai/models/kimi-k3-2-flash was fetched on 2026-12-22 and reports Intelligence Index 43 at max, stored separately as `intelligenceIndex: 43` / `max`; its FAQ says December 21, 2026, but the maker's explicit `datePublished: 2026-12-22` and availability statement control the dashboard release date under maker-source precedence. The page exposes no exact dashboard Coding Index field; Kimi's coding and agentic claims are not substitutes, so codingIndex remains null.",
+  }),
+  release({
+    model: "Tencent Hy4.1 Flash",
+    provider: "Tencent",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-22",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://huggingface.co/tencent/Hy4.1-flash",
+    aliases: ["Hy4.1 flash", "hy4.1-flash", "tencent/Hy4.1-flash", "Tencent-Hunyuan/Hy4.1-flash", "Hy4.1 flash-INT4"],
+    notes: "Tencent Hy's official Hy4.1 flash model card describes a distinct 220B-total/12B-active multimodal model with one-million-token context, tool-capable agent workflows, frontend development, and computer use. Hy4.1 Flash introduces hybrid attention, LatentMoE, and Engram changes compared with Hy4, so it is a substantive new base-model line rather than a snapshot or serving alias. The BF16 canonical card was created on 2026-12-22T12:27:47Z and the official ModelScope/GitHub cards expose the same family; the registry marker is used as the public-availability fallback because no separately dated maker announcement was extractable. The INT4 artifact is packaging, not a separate row. Exact Artificial Analysis candidate URLs returned 404, the fetched live leaderboard contained no Hy4.1 Flash alias, and Easy Benchmarks returned Model Not Found; no exact Artificial Analysis Coding Index or Intelligence Index value was therefore stored, and Tencent's maker benchmarks are not substitutes.",
+  }),
+  release({
+    model: "Agent-Venus",
+    provider: "InclusionAI",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-22",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://www.inclusion-ai.org/Agent-Venus/",
+    aliases: ["Agent-Venus-125BA6B", "Agent-Venus-35BA3B", "inclusionAI/Agent-Venus-125BA6B", "inclusionAI/Agent-Venus-35BA3B"],
+    notes: "InclusionAI's official Agent-Venus project page, GitHub repository, and Hugging Face model cards introduce an open-weight family of multimodal MoE agents for tool use, terminal coding, files, browser/search, and computer use. The two named checkpoints (125BA6B and 35BA3B) are distinct post-trained variants on Qwen3.8-Flash-Next and Qwen4-35B-A3B; the dashboard collapses them into one specialized-base family row under its size/family policy because no independent exact Artificial Analysis Coding Index row exists. The official HF cards were created on 2026-12-22T08:24:08Z and 2026-12-22T08:24:24Z; the project paper was published December 23, so the earliest public model-card availability marker controls the releaseDate. Exact Artificial Analysis candidate pages returned 404, the live leaderboard contained no Agent-Venus alias, and Easy Benchmarks returned Model Not Found. The model's Terminal-Bench, OSWorld, safety, and other reported metrics are not the requested Artificial Analysis Coding Index, so codingIndex remains null.",
+  }),
+  release({
+    model: "Dory 2.0 4B",
+    provider: "NVIDIA",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-22",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+    aliases: ["Dory2.0-4B", "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16", "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16", "NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4", "NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"],
+    notes: "NVIDIA's official BF16 model card explicitly dates Dory2.0 4B to December 22, 2026 and describes a distinct looped hybrid GDP/attention language model for reasoning, coding, and agentic work, succeeding Dory1.0 with architectural and post-training changes. BF16 is the canonical model line; NVFP4 and GGUF are deployment formats, and one-to-four inference loops are configurations of the same checkpoint rather than separate releases. Exact Artificial Analysis candidate URLs returned 404, the fetched live leaderboard contained no Dory2.0 alias, and Easy Benchmarks returned Model Not Found. NVIDIA's SWE-bench, Terminal-Bench, SciCode, and other maker-reported metrics are not Artificial Analysis Coding Index values, so codingIndex remains null.",
   }),
 ];
 

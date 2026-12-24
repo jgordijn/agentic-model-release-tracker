@@ -31,13 +31,13 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 22 refresh cache key", async () => {
+test("HTML and module imports use the December 24 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261222a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261222a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261222a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261224a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261224a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261224a"/);
   assert.doesNotMatch(`${html}\n${app}`, /20261221a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261219a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261217a/);
@@ -192,9 +192,12 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(nvidia.primarySources.includes("https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16"));
   assert.ok(nvidia.primarySources.includes("https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"));
   assert.ok(nvidia.primarySources.includes("https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"));
+  assert.ok(nvidia.primarySources.includes("https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"));
+  assert.ok(nvidia.primarySources.includes("https://research.nvidia.com/labs/nemotron/dory2.0/"));
   assert.ok(nvidia.searchQueries.some((query) => query.includes("Nemotron 3.5")));
   assert.ok(nvidia.searchQueries.some((query) => query.includes("Nemotron Cascade 3") && query.includes("{since}")));
   assert.ok(nvidia.searchQueries.some((query) => query.includes("Dory1.0-4B")));
+  assert.ok(nvidia.searchQueries.some((query) => query.includes("Dory2.0") && query.includes("{since}")));
 
   const tencent = config.providers.find((entry) => entry.name === "Tencent");
   assert.ok(tencent.primarySources.includes("https://huggingface.co/tencent/Hy-Memory-30B-A3B"));
@@ -202,10 +205,14 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(tencent.primarySources.includes("https://huggingface.co/tencent/Hy4-flash"));
   assert.ok(tencent.primarySources.includes("https://github.com/Tencent-Hunyuan/Hy4-flash"));
   assert.ok(tencent.primarySources.includes("https://modelscope.cn/models/Tencent-Hunyuan/Hy4-flash"));
+  assert.ok(tencent.primarySources.includes("https://huggingface.co/tencent/Hy4.1-flash"));
+  assert.ok(tencent.primarySources.includes("https://github.com/Tencent-Hunyuan/Hy4.1-flash"));
+  assert.ok(tencent.primarySources.includes("https://modelscope.cn/models/Tencent-Hunyuan/Hy4.1-flash"));
   assert.ok(tencent.primarySources.includes("https://cloud.tencent.com/product/hunyuan"));
   assert.ok(tencent.primarySources.includes("https://cloud.tencent.com/document/product/1823/130051"));
   assert.ok(tencent.searchQueries.some((query) => query.includes("Hy-Memory")));
   assert.ok(tencent.searchQueries.some((query) => query.includes("Hy4-flash")));
+  assert.ok(tencent.searchQueries.some((query) => query.includes("Hy4.1-flash") && query.includes("{since}")));
   assert.ok(tencent.searchQueries.some((query) => query.includes("Tencent Hy4")));
 
   const chinaMobile = config.providers.find((entry) => entry.name === "China Mobile");
@@ -335,6 +342,10 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(inclusion.primarySources.includes("https://www.modelscope.cn/models/inclusionAI/Ling-3.2-air"));
   assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/LBS-27B"));
   assert.ok(inclusion.primarySources.includes("https://github.com/inclusionAI/UI-Venus/tree/LBS"));
+  assert.ok(inclusion.primarySources.includes("https://www.inclusion-ai.org/Agent-Venus/"));
+  assert.ok(inclusion.primarySources.includes("https://github.com/inclusionAI/Agent-Venus"));
+  assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"));
+  assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"));
   assert.ok(inclusion.primarySources.includes("https://www.inclusion-ai.org/LLaDA-UI/"));
   assert.ok(inclusion.primarySources.includes("https://x.com/AntLingAGI"));
   assert.ok(inclusion.searchQueries.every((query) => query.includes("{since}")));
@@ -347,6 +358,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(inclusion.searchQueries.some((query) => query.includes("developer.ant-ling.com/en/docs/getting-started/quickstart") && query.includes("Ling-3.2-flash")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("modelscope.cn/models/inclusionAI/LingSante-3.1-flash")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("UI-Venus/tree/LBS")));
+  assert.ok(inclusion.searchQueries.some((query) => query.includes("Agent-Venus") && query.includes("{since}")));
   for (const signal of ["InclusionAI", "Ling", "Ring", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding"]) {
     assert.ok(inclusion.includeSignals.includes(signal), signal);
   }

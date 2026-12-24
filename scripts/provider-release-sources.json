@@ -209,6 +209,9 @@
         "https://huggingface.co/tencent/Hy4-flash",
         "https://github.com/Tencent-Hunyuan/Hy4-flash",
         "https://modelscope.cn/models/Tencent-Hunyuan/Hy4-flash",
+        "https://huggingface.co/tencent/Hy4.1-flash",
+        "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+        "https://modelscope.cn/models/Tencent-Hunyuan/Hy4.1-flash",
         "https://cloud.tencent.com/product/hunyuan",
         "https://cloud.tencent.com/document/product/1823/130051"
       ],
@@ -220,6 +223,8 @@
         "site:github.com/Tencent-Hunyuan/Hy-Memory Hy-Memory model memory coding agentic after:{since}",
         "site:huggingface.co/tencent/Hy4-flash Hy4 flash model coding agentic after:{since}",
         "site:github.com/Tencent-Hunyuan/Hy4-flash Hy4 flash model coding agentic after:{since}",
+        "site:huggingface.co/tencent/Hy4.1-flash Hy4.1 flash model coding agentic after:{since}",
+        "site:github.com/Tencent-Hunyuan/Hy4.1-flash Hy4.1 flash model coding agentic after:{since}",
         "site:cloud.tencent.com/product/hunyuan Tencent Hy4 model coding agentic after:{since}",
         "site:cloud.tencent.com/document/product/1823/130051 Tencent Hy4 model coding agentic after:{since}"
       ],
@@ -343,7 +348,9 @@
         "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
         "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
         "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
-        "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+        "https://research.nvidia.com/labs/nemotron/dory2.0/"
       ],
       "searchQueries": [
         "site:build.nvidia.com/nvidia NVIDIA Nemotron model agentic coding after:{since}",
@@ -351,7 +358,9 @@
         "site:research.nvidia.com/labs/nemotron/nemotron-cascade-3 Nemotron Cascade 3 agentic coding after:{since}",
         "site:huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B Nemotron Cascade 3 coding agentic after:{since}",
         "site:huggingface.co/nvidia \"Nemotron 3.5\" model coding agentic after:{since}",
-        "site:huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 Dory model coding agentic after:{since}"
+        "site:huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 Dory model coding agentic after:{since}",
+        "site:huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 Dory2.0 model coding agentic after:{since}",
+        "site:research.nvidia.com/labs/nemotron/dory2.0 Dory2.0 4B model coding agentic after:{since}"
       ],
       "includeSignals": ["NVIDIA", "Nemotron", "model", "agentic", "tool use", "coding", "SWE-Bench"],
       "excludeSignals": ["GPU", "platform only", "customer story"]
@@ -423,7 +432,11 @@
         "https://www.modelscope.cn/models/inclusionAI/LingSante-3.1-flash",
         "https://www.modelscope.cn/models/inclusionAI/Ling-3.2-air",
         "https://huggingface.co/inclusionAI/LBS-27B",
-        "https://github.com/inclusionAI/UI-Venus/tree/LBS"
+        "https://github.com/inclusionAI/UI-Venus/tree/LBS",
+        "https://www.inclusion-ai.org/Agent-Venus/",
+        "https://github.com/inclusionAI/Agent-Venus",
+        "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+        "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
       ],
       "searchQueries": [
         "site:huggingface.co/inclusionAI InclusionAI Ling Ring model agentic coding after:{since}",
@@ -440,7 +453,10 @@
         "site:developer.ant-ling.com/en/docs/getting-started/changelog Ling-3.2-flash model release after:{since}",
         "site:developer.ant-ling.com/en/docs/models/ling Ling-3.2-flash agentic coding after:{since}",
         "site:developer.ant-ling.com/en/docs/getting-started/quickstart Ling-3.2-flash API model after:{since}",
-        "site:github.com/inclusionAI/UI-Venus/tree/LBS LBS model agentic vision GUI grounding after:{since}"
+        "site:github.com/inclusionAI/UI-Venus/tree/LBS LBS model agentic vision GUI grounding after:{since}",
+        "site:inclusion-ai.org/Agent-Venus Agent-Venus model agentic coding after:{since}",
+        "site:github.com/inclusionAI/Agent-Venus Agent-Venus terminal coding tool use after:{since}",
+        "site:huggingface.co/inclusionAI/Agent-Venus-125BA6B Agent-Venus model coding agentic after:{since}"
       ],
       "includeSignals": ["InclusionAI", "Ling", "Ring", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding"],
       "excludeSignals": ["quantization", "base checkpoint", "fine-tune", "tiny", "lite", "preview-only", "image-only", "audio-only"]

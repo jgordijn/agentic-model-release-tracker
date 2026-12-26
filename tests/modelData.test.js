@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 80);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 81);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -68,6 +68,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "Nanbeige4.3-3B": [15, "default"],
     "MiniMax M4": [47, "max"],
     "JT-4.1 Flash 236B A21B": [19, "default"],
+    "Ling 3.3 Flash": [41, "default"],
   };
   for (const [model, [score, configuration]] of Object.entries(expected)) {
     const release = RELEASES.find((item) => item.model === model);
@@ -102,18 +103,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 24 refresh preserves the December 2 baseline and adds the current model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B"]);
+test("December 26 refresh preserves the December 2 baseline and adds the current model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash"]);
   const correctionModels = new Set(["Ling 3.2 Flash"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 211);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 211);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-22"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-24"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 214);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 214);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-24"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-26"), "no row is later than the research cutoff");
 });
 
 test("December 18 Nemotron Cascade 3 preserves specialized-base scope and exact Coding Index unknown", () => {
@@ -2100,4 +2101,78 @@ test("December 24 rows preserve official scope, aliases, and exact Coding Index 
   assert.match(RELEASES.find((release) => release.model === "Tencent Hy4.1 Flash").notes, /created on 2026-12-22T12:27:47Z/i);
   assert.match(RELEASES.find((release) => release.model === "Agent-Venus").notes, /created on 2026-12-22T08:24:08Z and 2026-12-22T08:24:24Z/i);
   assert.match(RELEASES.find((release) => release.model === "Dory 2.0 4B").notes, /explicitly dates Dory2\.0 4B to December 22, 2026/i);
+});
+
+test("December 26 InclusionAI refresh preserves Uni-Merge family scope and Ling 3.3 metric separation", () => {
+  const expected = {
+    "Uni-Merge Qwen3.5 General 10-in-1": {
+      releaseDate: "2026-12-22",
+      releaseCategory: "specialized-base",
+      aliases: [
+        "Uni-Merge-Qwen3.5-9B-General-10in1",
+        "Uni-Merge-Qwen3.5-4B-General-10in1",
+        "Uni-Merge-Qwen3.5-2B-General-10in1",
+        "Uni-Merge-Qwen3.5-0.8B-General-10in1",
+        "inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
+        "inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
+        "inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
+        "inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
+      ],
+      sourceUrl: "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
+    },
+    "Uni-Merge Qwen3.5 Domain-Mix 16-in-1": {
+      releaseDate: "2026-12-23",
+      releaseCategory: "specialized-base",
+      aliases: [
+        "Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+        "Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+        "Uni-Merge-Qwen3.5-2B-DomainMix-16in1",
+        "Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+        "inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+        "inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+        "inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1",
+        "inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+      ],
+      sourceUrl: "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+    },
+  };
+
+  for (const [model, fields] of Object.entries(expected)) {
+    const release = RELEASES.find((item) => item.model === model);
+    assert.ok(release, model);
+    assert.equal(release.provider, "InclusionAI", model);
+    assert.equal(release.group, "Chinese+Other", model);
+    assert.equal(release.sourceType, "official", model);
+    assert.deepEqual(release.focus, ["agentic", "programming"], model);
+    assert.equal(release.codingIndex, null, model);
+    assert.equal(release.scoreSourceUrl, undefined, model);
+    assert.equal(release.intelligenceIndex, null, model);
+    assert.equal(release.intelligenceIndexConfiguration, null, model);
+    assert.equal(release.intelligenceIndexSourceUrl, null, model);
+    for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
+    assert.match(release.notes, /distinct downloadable BF16 merged model weights/i, model);
+    assert.match(release.notes, /code\/SWE|LiveCodeBench/i, model);
+    assert.match(release.notes, /returned 404/i, model);
+    assert.match(release.notes, /Model Not Found/i, model);
+  }
+
+  const ling = RELEASES.find((release) => release.model === "Ling 3.3 Flash");
+  assert.ok(ling);
+  assert.equal(ling.provider, "InclusionAI");
+  assert.equal(ling.releaseDate, "2026-12-24");
+  assert.equal(ling.releaseCategory, "base");
+  assert.equal(ling.sourceType, "official");
+  assert.deepEqual(ling.focus, ["agentic", "programming"]);
+  assert.deepEqual(ling.aliases, ["Ling-3.3-flash", "ling-3-3-flash", "inclusionAI/Ling-3.3-flash"]);
+  assert.equal(ling.codingIndex, null);
+  assert.equal(ling.scoreSourceUrl, undefined);
+  assert.equal(ling.intelligenceIndex, 41);
+  assert.equal(ling.intelligenceIndexConfiguration, "default");
+  assert.equal(ling.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/ling-3-3-flash");
+  assert.equal(ling.sourceUrl, "https://huggingface.co/inclusionAI/Ling-3.3-flash");
+  assert.equal(ling.group, "Chinese+Other");
+  assert.match(ling.notes, /created at 2026-12-24T06:30:25Z/i);
+  assert.match(ling.notes, /Intelligence Index 41.*default\/no-suffix/i);
+  assert.match(ling.notes, /no exact dashboard Coding Index field/i);
+  assert.match(ling.notes, /Easy Benchmarks returned Model Not Found/i);
 });

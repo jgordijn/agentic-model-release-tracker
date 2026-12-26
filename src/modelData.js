@@ -35,6 +35,10 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // dashboard Coding Index field.
 // The 2026-12-24 refresh adds Tencent's Hy4.1 Flash, InclusionAI's Agent-Venus
 // family, and NVIDIA's Dory 2.0 4B; none has an exact dashboard Coding Index field.
+// The 2026-12-26 refresh adds InclusionAI's General-10in1 and Domain-Mix
+// Uni-Merge Qwen3.5 model families plus Ling 3.3 Flash; none has an exact
+// dashboard Coding Index field. Ling 3.3 Flash has the exact AA Intelligence
+// Index v5.1.1 value at the default configuration, stored separately.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -91,6 +95,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Ling 3.1 Flash 1019": [29, "default", "https://artificialanalysis.ai/models/ling-3-1-flash-1019"],
   "Ling-3.2-air": [23, "default", "https://artificialanalysis.ai/models/ling-3-2-air"],
   "Ling 3.2 Flash": [33, "default", "https://artificialanalysis.ai/models/ling-3-2-flash"],
+  "Ling 3.3 Flash": [41, "default", "https://artificialanalysis.ai/models/ling-3-3-flash"],
   "MiMo-V2.5-Pro": [26, "default", "https://artificialanalysis.ai/models/mimo-v2-5-pro"],
   "MiMo-V2.6-Pro": [46, "default", "https://artificialanalysis.ai/models/mimo-v2-6-pro"],
   "MiniCPM5-2B": [12, "default", "https://artificialanalysis.ai/models/minicpm5-2b"],
@@ -2461,6 +2466,60 @@ export const RELEASES = [
     sourceUrl: "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
     aliases: ["Dory2.0-4B", "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16", "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16", "NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4", "NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"],
     notes: "NVIDIA's official BF16 model card explicitly dates Dory2.0 4B to December 22, 2026 and describes a distinct looped hybrid GDP/attention language model for reasoning, coding, and agentic work, succeeding Dory1.0 with architectural and post-training changes. BF16 is the canonical model line; NVFP4 and GGUF are deployment formats, and one-to-four inference loops are configurations of the same checkpoint rather than separate releases. Exact Artificial Analysis candidate URLs returned 404, the fetched live leaderboard contained no Dory2.0 alias, and Easy Benchmarks returned Model Not Found. NVIDIA's SWE-bench, Terminal-Bench, SciCode, and other maker-reported metrics are not Artificial Analysis Coding Index values, so codingIndex remains null.",
+  }),
+  release({
+    model: "Uni-Merge Qwen3.5 General 10-in-1",
+    provider: "InclusionAI",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-22",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
+    aliases: [
+      "Uni-Merge-Qwen3.5-9B-General-10in1",
+      "Uni-Merge-Qwen3.5-4B-General-10in1",
+      "Uni-Merge-Qwen3.5-2B-General-10in1",
+      "Uni-Merge-Qwen3.5-0.8B-General-10in1",
+      "inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
+      "inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
+      "inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
+      "inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
+    ],
+    notes: "InclusionAI's official Uni-merge project, GitHub repository, and Hugging Face model cards released the General-10in1 series as distinct downloadable BF16 merged model weights built from Qwen3.5 base families and ten general specialists, including code/SWE specialists, tool-use/GUI specialists, reasoning, and LiveCodeBench evaluation. The four size checkpoints are collapsed into one named series row under the dashboard's family/size policy; this is a substantive merged model line, not a harness, provider integration, quantization, serving alias, or pure snapshot. The earliest official Hugging Face model-card creation marker is 2026-12-22T09:36:02Z. Direct Artificial Analysis candidate slugs returned 404 and the live leaderboard contained no Uni-Merge alias; Easy Benchmarks returned Model Not Found. LiveCodeBench, maker results, and FrontierCode are not the dashboard's exact Artificial Analysis Coding Index, so codingIndex remains null.",
+  }),
+  release({
+    model: "Uni-Merge Qwen3.5 Domain-Mix 16-in-1",
+    provider: "InclusionAI",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-23",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+    aliases: [
+      "Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+      "Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+      "Uni-Merge-Qwen3.5-2B-DomainMix-16in1",
+      "Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+      "inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+      "inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+      "inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1",
+      "inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+    ],
+    notes: "InclusionAI's official Uni-merge project, GitHub repository, and Hugging Face model cards released the Domain-Mix 16-in-1 series as distinct downloadable BF16 merged model weights built from Qwen3.5 base families and sixteen general/vertical specialists, including code/SWE, tool-use, GUI, multilingual, medical, and embodied specialists with LiveCodeBench coverage. The four size checkpoints are collapsed into one named series row under the dashboard's family/size policy; this is a substantive merged model line, not a harness, provider integration, quantization, serving alias, or pure snapshot. The earliest official Hugging Face model-card creation marker is 2026-12-23T01:45:04Z; the 0.8B card followed on December 24. Direct Artificial Analysis candidate slugs returned 404 and the live leaderboard contained no Uni-Merge alias; Easy Benchmarks returned Model Not Found. LiveCodeBench, maker results, and FrontierCode are not the dashboard's exact Artificial Analysis Coding Index, so codingIndex remains null.",
+  }),
+  release({
+    model: "Ling 3.3 Flash",
+    provider: "InclusionAI",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-24",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "base",
+    sourceUrl: "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    aliases: ["Ling-3.3-flash", "ling-3-3-flash", "inclusionAI/Ling-3.3-flash"],
+    notes: "InclusionAI's official Ling-3.3-flash model card introduces a distinct native multimodal 560B-total/25B-active Ling generation with a 1M-token context, stronger multi-step workflows, coding-related FrontierCode/ProgramBench/SWE-Marathon coverage, and tool-capable inference. It is a substantive base-model update at the same parameter scale as Ling-3.2-flash, not a quantization, draft/speculative model, serving alias, or product integration. The official Hugging Face card was created at 2026-12-24T06:30:25Z and the official ModelScope record independently created the same day; that public-availability marker controls the releaseDate. Artificial Analysis's exact model page https://artificialanalysis.ai/models/ling-3-3-flash reports Intelligence Index 41 at the default/no-suffix configuration, stored separately; it exposes no exact dashboard Coding Index field. Easy Benchmarks returned Model Not Found, and the card's LiveCodeBench, FrontierCode, Terminal-Bench, and other values are not the requested Artificial Analysis Coding Index, so codingIndex remains null.",
   }),
 ];
 

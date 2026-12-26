@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 24 refresh cache key", async () => {
+test("HTML and module imports use the December 26 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261224a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261224a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261224a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261226a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261226a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261226a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261224a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261221a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261219a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261217a/);
@@ -346,6 +347,21 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(inclusion.primarySources.includes("https://github.com/inclusionAI/Agent-Venus"));
   assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"));
   assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"));
+  assert.ok(inclusion.primarySources.includes("https://inclusion-ai.org/Uni-merge/"));
+  assert.ok(inclusion.primarySources.includes("https://github.com/inclusionAI/Uni-merge"));
+  assert.ok(inclusion.primarySources.includes("https://huggingface.co/collections/inclusionAI/uni-merge"));
+  assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1"));
+  assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1"));
+  for (const source of [
+    "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
+    "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
+    "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
+    "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+    "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1",
+    "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+  ]) assert.ok(inclusion.primarySources.includes(source), source);
+  assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Ling-3.3-flash"));
+  assert.ok(inclusion.primarySources.includes("https://modelscope.cn/models/inclusionAI/Ling-3.3-flash"));
   assert.ok(inclusion.primarySources.includes("https://www.inclusion-ai.org/LLaDA-UI/"));
   assert.ok(inclusion.primarySources.includes("https://x.com/AntLingAGI"));
   assert.ok(inclusion.searchQueries.every((query) => query.includes("{since}")));
@@ -359,10 +375,12 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(inclusion.searchQueries.some((query) => query.includes("modelscope.cn/models/inclusionAI/LingSante-3.1-flash")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("UI-Venus/tree/LBS")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("Agent-Venus") && query.includes("{since}")));
-  for (const signal of ["InclusionAI", "Ling", "Ring", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding"]) {
+  assert.ok(inclusion.searchQueries.some((query) => query.includes("Uni-Merge") && query.includes("{since}")));
+  assert.ok(inclusion.searchQueries.some((query) => query.includes("Ling 3.3 Flash") && query.includes("{since}")));
+  for (const signal of ["InclusionAI", "Ling", "Ring", "Uni-Merge", "Qwen3.5", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding", "model merging"]) {
     assert.ok(inclusion.includeSignals.includes(signal), signal);
   }
-  for (const signal of ["quantization", "base checkpoint", "fine-tune", "tiny", "lite", "preview-only", "image-only", "audio-only"]) {
+  for (const signal of ["quantization", "base checkpoint", "fine-tune", "tiny", "lite", "preview-only", "image-only", "audio-only", "draft model", "speculative decoding", "benchmark-only", "dataset-only"]) {
     assert.ok(inclusion.excludeSignals.includes(signal), signal);
   }
 });

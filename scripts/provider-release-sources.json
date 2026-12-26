@@ -436,7 +436,20 @@
         "https://www.inclusion-ai.org/Agent-Venus/",
         "https://github.com/inclusionAI/Agent-Venus",
         "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
-        "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+        "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+        "https://inclusion-ai.org/Uni-merge/",
+        "https://github.com/inclusionAI/Uni-merge",
+        "https://huggingface.co/collections/inclusionAI/uni-merge",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+        "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+        "https://modelscope.cn/models/inclusionAI/Ling-3.3-flash"
       ],
       "searchQueries": [
         "site:huggingface.co/inclusionAI InclusionAI Ling Ring model agentic coding after:{since}",
@@ -456,10 +469,16 @@
         "site:github.com/inclusionAI/UI-Venus/tree/LBS LBS model agentic vision GUI grounding after:{since}",
         "site:inclusion-ai.org/Agent-Venus Agent-Venus model agentic coding after:{since}",
         "site:github.com/inclusionAI/Agent-Venus Agent-Venus terminal coding tool use after:{since}",
-        "site:huggingface.co/inclusionAI/Agent-Venus-125BA6B Agent-Venus model coding agentic after:{since}"
+        "site:huggingface.co/inclusionAI/Agent-Venus-125BA6B Agent-Venus model coding agentic after:{since}",
+        "site:inclusion-ai.org/Uni-merge Uni-Merge Qwen3.5 model coding agentic after:{since}",
+        "site:github.com/inclusionAI/Uni-merge Uni-Merge model merging coding agentic after:{since}",
+        "site:huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1 Uni-Merge General 10-in-1 coding agentic after:{since}",
+        "site:huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1 Uni-Merge Domain-Mix 16-in-1 coding agentic after:{since}",
+        "site:huggingface.co/inclusionAI/Ling-3.3-flash Ling 3.3 Flash model coding agentic after:{since}",
+        "site:modelscope.cn/models/inclusionAI/Ling-3.3-flash Ling 3.3 Flash model after:{since}"
       ],
-      "includeSignals": ["InclusionAI", "Ling", "Ring", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding"],
-      "excludeSignals": ["quantization", "base checkpoint", "fine-tune", "tiny", "lite", "preview-only", "image-only", "audio-only"]
+      "includeSignals": ["InclusionAI", "Ling", "Ring", "Uni-Merge", "Qwen3.5", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding", "model merging"],
+      "excludeSignals": ["quantization", "base checkpoint", "fine-tune", "tiny", "lite", "preview-only", "image-only", "audio-only", "draft model", "speculative decoding", "benchmark-only", "dataset-only"]
     },
     {
       "name": "Inception",

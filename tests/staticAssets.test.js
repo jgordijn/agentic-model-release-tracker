@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 26 refresh cache key", async () => {
+test("HTML and module imports use the December 27 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261226a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261226a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261226a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261227a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261227a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261227a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261226a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261224a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261221a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261219a/);
@@ -338,6 +339,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(inclusion.primarySources.includes("https://www.ant-ling.com/en/"));
   assert.ok(inclusion.primarySources.includes("https://developer.ant-ling.com/en/docs/getting-started/changelog/"));
   assert.ok(inclusion.primarySources.includes("https://developer.ant-ling.com/en/docs/models/ling/"));
+  assert.ok(inclusion.primarySources.includes("https://developer.ant-ling.com/en/blogs/ling-3.3-flash"));
   assert.ok(inclusion.primarySources.includes("https://developer.ant-ling.com/en/docs/getting-started/quickstart/"));
   assert.ok(inclusion.primarySources.includes("https://www.modelscope.cn/models/inclusionAI/LingSante-3.1-flash"));
   assert.ok(inclusion.primarySources.includes("https://www.modelscope.cn/models/inclusionAI/Ling-3.2-air"));
@@ -377,6 +379,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(inclusion.searchQueries.some((query) => query.includes("Agent-Venus") && query.includes("{since}")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("Uni-Merge") && query.includes("{since}")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("Ling 3.3 Flash") && query.includes("{since}")));
+  assert.ok(inclusion.searchQueries.some((query) => query.includes("developer.ant-ling.com/en/blogs/ling-3.3-flash") && query.includes("{since}")));
   for (const signal of ["InclusionAI", "Ling", "Ring", "Uni-Merge", "Qwen3.5", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding", "model merging"]) {
     assert.ok(inclusion.includeSignals.includes(signal), signal);
   }

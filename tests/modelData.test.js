@@ -113,7 +113,7 @@ test("December 26 refresh preserves the December 2 baseline and adds the current
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
   assert.equal(RELEASES.length, 214);
   assert.equal(new Set(RELEASES.map((release) => release.model)).size, 214);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-24"));
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-26"));
   assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-26"), "no row is later than the research cutoff");
 });
 
@@ -2159,7 +2159,7 @@ test("December 26 InclusionAI refresh preserves Uni-Merge family scope and Ling 
   const ling = RELEASES.find((release) => release.model === "Ling 3.3 Flash");
   assert.ok(ling);
   assert.equal(ling.provider, "InclusionAI");
-  assert.equal(ling.releaseDate, "2026-12-24");
+  assert.equal(ling.releaseDate, "2026-12-26");
   assert.equal(ling.releaseCategory, "base");
   assert.equal(ling.sourceType, "official");
   assert.deepEqual(ling.focus, ["agentic", "programming"]);
@@ -2169,9 +2169,11 @@ test("December 26 InclusionAI refresh preserves Uni-Merge family scope and Ling 
   assert.equal(ling.intelligenceIndex, 41);
   assert.equal(ling.intelligenceIndexConfiguration, "default");
   assert.equal(ling.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/ling-3-3-flash");
-  assert.equal(ling.sourceUrl, "https://huggingface.co/inclusionAI/Ling-3.3-flash");
+  assert.equal(ling.sourceUrl, "https://developer.ant-ling.com/en/blogs/ling-3.3-flash");
   assert.equal(ling.group, "Chinese+Other");
-  assert.match(ling.notes, /created at 2026-12-24T06:30:25Z/i);
+  assert.match(ling.notes, /creation marker 2026-12-24T06:30:25Z/i);
+  assert.match(ling.notes, /official developer blog.*December 26, 2026/i);
+  assert.match(ling.notes, /supersedes the earlier registry-date decision/i);
   assert.match(ling.notes, /Intelligence Index 41.*default\/no-suffix/i);
   assert.match(ling.notes, /no exact dashboard Coding Index field/i);
   assert.match(ling.notes, /Easy Benchmarks returned Model Not Found/i);

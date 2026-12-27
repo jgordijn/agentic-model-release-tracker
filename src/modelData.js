@@ -39,6 +39,9 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // Uni-Merge Qwen3.5 model families plus Ling 3.3 Flash; none has an exact
 // dashboard Coding Index field. Ling 3.3 Flash has the exact AA Intelligence
 // Index v5.1.1 value at the default configuration, stored separately.
+// The 2026-12-27 audit corrects Ling 3.3 Flash's releaseDate to 2026-12-26
+// after the official Ant Ling release blog and changelog became available;
+// the earlier 2026-12-24 registry timestamp remains discovery evidence only.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2513,13 +2516,13 @@ export const RELEASES = [
     model: "Ling 3.3 Flash",
     provider: "InclusionAI",
     group: "Chinese+Other",
-    releaseDate: "2026-12-24",
+    releaseDate: "2026-12-26",
     codingIndex: null,
     focus: ["agentic", "programming"],
     releaseCategory: "base",
-    sourceUrl: "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+    sourceUrl: "https://developer.ant-ling.com/en/blogs/ling-3.3-flash",
     aliases: ["Ling-3.3-flash", "ling-3-3-flash", "inclusionAI/Ling-3.3-flash"],
-    notes: "InclusionAI's official Ling-3.3-flash model card introduces a distinct native multimodal 560B-total/25B-active Ling generation with a 1M-token context, stronger multi-step workflows, coding-related FrontierCode/ProgramBench/SWE-Marathon coverage, and tool-capable inference. It is a substantive base-model update at the same parameter scale as Ling-3.2-flash, not a quantization, draft/speculative model, serving alias, or product integration. The official Hugging Face card was created at 2026-12-24T06:30:25Z and the official ModelScope record independently created the same day; that public-availability marker controls the releaseDate. Artificial Analysis's exact model page https://artificialanalysis.ai/models/ling-3-3-flash reports Intelligence Index 41 at the default/no-suffix configuration, stored separately; it exposes no exact dashboard Coding Index field. Easy Benchmarks returned Model Not Found, and the card's LiveCodeBench, FrontierCode, Terminal-Bench, and other values are not the requested Artificial Analysis Coding Index, so codingIndex remains null.",
+    notes: "Correction to the 2026-12-26 registry-fallback decision: Ant Ling's official developer blog, dated December 26, 2026, explicitly says it is releasing Ling-3.3-flash as a distinct native multimodal 560B-total/25B-active Ling generation with a 1M-token context, stronger multi-step workflows, coding-related FrontierCode/ProgramBench/SWE-Marathon coverage, and tool-capable inference. The official Ant Ling changelog independently lists Ling-3.3-flash as released on December 26. The earlier official Hugging Face card creation marker 2026-12-24T06:30:25Z and same-day ModelScope record remain registry discovery evidence, but maker release evidence controls the corrected releaseDate. It is a substantive base-model update at the same parameter scale as Ling-3.2-flash, not a quantization, draft/speculative model, serving alias, or product integration. Artificial Analysis's exact model page https://artificialanalysis.ai/models/ling-3-3-flash reports Intelligence Index 41 at the default/no-suffix configuration, stored separately; it exposes no exact dashboard Coding Index field. Easy Benchmarks returned Model Not Found, and the maker's LiveCodeBench, FrontierCode, Terminal-Bench, and other values are not the requested Artificial Analysis Coding Index, so codingIndex remains null. This correction supersedes the earlier registry-date decision while preserving the original audit evidence.",
   }),
 ];
 

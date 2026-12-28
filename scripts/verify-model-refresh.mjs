@@ -96,6 +96,7 @@ const requiredUrls = [
   "https://research.meta.ai/blog/muse-ember-1-1",
   "https://artificialanalysis.ai/models/muse-ember-1-1",
   "https://www.agnes-ai.com/zh-Hans/docs/agnes-25-pro-theta",
+  "https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro",
   "https://artificialanalysis.ai/models/jt-4-1-flash-236b-a21b",
   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
   "https://artificialanalysis.ai/models/gemini-4-hydrogen-high",
@@ -159,6 +160,8 @@ const requiredUrls = [
   "https://artificialanalysis.ai/leaderboards/models",
 ];
 const benchmarkAuditUrls = [
+  "https://artificialanalysis.ai/models/agnes-3-0-pro",
+  "https://easy-benchmarks.com/models/agnes-3-0-pro",
   "https://artificialanalysis.ai/models/tencent-hy4-1-flash",
   "https://easy-benchmarks.com/models/hy4-1-flash",
   "https://artificialanalysis.ai/models/agent-venus-125ba6b",

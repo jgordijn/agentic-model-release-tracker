@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 27 refresh cache key", async () => {
+test("HTML and module imports use the December 28 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261227a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261227a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261227a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261228a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261228a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261228a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261227a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261226a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261224a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261221a/);
@@ -312,6 +313,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.deepEqual(agnes.primarySources, [
     "https://agnes-ai.com/",
     "https://www.agnes-ai.com/zh-Hans/docs/agnes-30-flash",
+    "https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro",
     "https://www.agnes-ai.com/zh-Hans/docs/agnes-25-pro-theta",
     "https://platform.agnes-ai.com",
     "https://github.com/AgnesAI-Labs",
@@ -320,6 +322,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
     "https://huggingface.co/Agnes-AI/Agnes-3.0-Qwen",
   ]);
   assert.ok(agnes.searchQueries.every((query) => query.includes("{since}")));
+  assert.ok(agnes.searchQueries.some((query) => query.includes("Agnes 3.0 Pro") && query.includes("{since}")));
   assert.ok(agnes.searchQueries.some((query) => query.includes("Agnes-3.0-Qwen")));
   assert.ok(agnes.searchQueries.some((query) => query.includes("Agnes 2.5 Pro Theta")));
   assert.ok(agnes.searchQueries.some((query) => query.includes("huggingface.co/Agnes-AI")));

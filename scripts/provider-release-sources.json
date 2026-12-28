@@ -394,6 +394,7 @@
       "primarySources": [
         "https://agnes-ai.com/",
         "https://www.agnes-ai.com/zh-Hans/docs/agnes-30-flash",
+        "https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro",
         "https://www.agnes-ai.com/zh-Hans/docs/agnes-25-pro-theta",
         "https://platform.agnes-ai.com",
         "https://github.com/AgnesAI-Labs",
@@ -403,6 +404,7 @@
       ],
       "searchQueries": [
         "site:agnes-ai.com Agnes model release coding agentic after:{since}",
+        "site:agnes-ai.com Agnes 3.0 Pro model coding agentic after:{since}",
         "site:agnes-ai.com Agnes 2.5 Pro Theta model coding agentic after:{since}",
         "site:platform.agnes-ai.com Agnes model agentic coding tool calling after:{since}",
         "site:github.com/AgnesAI-Labs Agnes model coding agent tool use after:{since}",

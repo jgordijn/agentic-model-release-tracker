@@ -105,16 +105,40 @@ test("release model names are unique", () => {
 
 test("December 26 refresh preserves the December 2 baseline and adds the current model rows", () => {
   const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash"]);
-  const correctionModels = new Set(["Ling 3.2 Flash"]);
+  const correctionModels = new Set(["Ling 3.2 Flash", "Agnes 3.0 Pro"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 214);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 214);
+  assert.equal(RELEASES.length, 215);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 215);
   assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-26"));
   assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-26"), "no row is later than the research cutoff");
+});
+
+test("December 28 correction adds Agnes 3.0 Pro with official provenance and exact metric unknowns", () => {
+  const agnes = RELEASES.find((release) => release.model === "Agnes 3.0 Pro");
+
+  assert.ok(agnes);
+  assert.equal(agnes.provider, "Agnes AI");
+  assert.equal(agnes.group, "Chinese+Other");
+  assert.equal(agnes.releaseDate, "2026-12-03");
+  assert.equal(agnes.releaseCategory, "base");
+  assert.equal(agnes.sourceType, "official");
+  assert.deepEqual(agnes.focus, ["agentic", "programming"]);
+  assert.equal(agnes.sourceUrl, "https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro");
+  assert.deepEqual(agnes.aliases, ["agnes-3.0-pro"]);
+  assert.equal(agnes.codingIndex, null);
+  assert.equal(agnes.scoreSourceUrl, undefined);
+  assert.equal(agnes.intelligenceIndex, null);
+  assert.equal(agnes.intelligenceIndexConfiguration, null);
+  assert.equal(agnes.intelligenceIndexSourceUrl, null);
+  assert.match(agnes.notes, /formally launched Pro model.*agent work.*scientific coding/i);
+  assert.match(agnes.notes, /dateModified.*2026-12-03T12:39:36[.]011Z/i);
+  assert.match(agnes.notes, /Artificial Analysis model URL.*returned 404/i);
+  assert.match(agnes.notes, /Easy Benchmarks returned Model Not Found/i);
+  assert.match(agnes.notes, /supersedes the prior no-add decision/i);
 });
 
 test("December 18 Nemotron Cascade 3 preserves specialized-base scope and exact Coding Index unknown", () => {
@@ -1650,7 +1674,7 @@ test("September 4 2026 InclusionAI release preserves backfilled agentic scope an
 
 test("Agnes AI is covered as a configured provider rather than an explicit missing lab", () => {
   assert.equal(IMPORTANT_MISSING_LABS.includes("Agnes AI"), false);
-  assert.equal(RELEASES.filter((release) => release.provider === "Agnes AI").length, 3);
+  assert.equal(RELEASES.filter((release) => release.provider === "Agnes AI").length, 4);
   assert.ok(RELEASES.some((release) => release.model === "Agnes 3.0 Qwen"));
 });
 

@@ -42,6 +42,9 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // The 2026-12-27 audit corrects Ling 3.3 Flash's releaseDate to 2026-12-26
 // after the official Ant Ling release blog and changelog became available;
 // the earlier 2026-12-24 registry timestamp remains discovery evidence only.
+// The 2026-12-28 correction backfills the omitted Agnes 3.0 Pro model using
+// its official documentation's 2026-12-03 availability marker; no exact
+// Artificial Analysis Coding Index or Intelligence Index value was available.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2214,6 +2217,17 @@ export const RELEASES = [
     sourceUrl: "https://docs.z.ai/guides/llm/glm-5.4",
     aliases: ["glm-5.4"],
     notes: "Z.ai's official GLM-5.4 documentation, last modified 2026-12-02T03:55:56.552Z, identifies GLM-5.4 as its latest flagship model built on the Loop Transformer architecture, available through the API and GLM Coding Plan with function calling, 1M context, software engineering, generalized coding, and long-horizon agentic capabilities. Artificial Analysis lists the exact GLM-5.4 (Max) catalog row with releaseDate 2026-12-02; that catalog date is corroborating release-date evidence because the maker documentation exposes a modification timestamp rather than a separate launch field. The fetched Artificial Analysis leaderboard/model evidence exposes Intelligence Index content but no exact Coding Index value, so codingIndex remains null; Z.ai's own coding and agentic benchmark claims are not substitutes."
+  }),
+  release({
+    model: "Agnes 3.0 Pro",
+    provider: "Agnes AI",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-03",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    sourceUrl: "https://www.agnes-ai.com/zh-Hans/docs/agnes-30-pro",
+    aliases: ["agnes-3.0-pro"],
+    notes: "Correction to the 2026-12-27 Agnes AI no-add decision: Agnes AI's official documentation page identifies `agnes-3.0-pro` as a formally launched Pro model for agent work, professional-document analysis, scientific coding, long-context reasoning, and tool-calling API workflows. The same official page's JSON-LD `dateModified` marker is 2026-12-03T12:39:36.011Z and is retained as the earliest maker documentation/availability marker because the page states that the model is officially online but exposes no separate publication timestamp. This is a distinct general-purpose base model line, not a preview-only configuration, mini/nano/lite tier, product feature, integration, or alias. The exact Artificial Analysis model URL https://artificialanalysis.ai/models/agnes-3-0-pro returned 404, the live leaderboard contained no Agnes 3.0 Pro row, and Easy Benchmarks returned Model Not Found; no exact Artificial Analysis Coding Index or Intelligence Index value is therefore stored. Agnes's Artificial Analysis Intelligence Index value for Agnes 2.5 Pro Theta and its image/video scores are not copied to this row. This dated correction supersedes the prior no-add decision while preserving the 2026-12-27 audit snapshot. Direct maker/benchmark audit retrieved 2026-12-28."
   }),
   release({
     model: "MiniCPM5-15B-A2.5B",

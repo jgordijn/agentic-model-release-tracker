@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 81);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 82);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -103,16 +103,16 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 26 refresh preserves the December 2 baseline and adds the current model rows", () => {
+test("December 29 refresh preserves the December 2 baseline and adds the current model rows", () => {
   const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash"]);
-  const correctionModels = new Set(["Ling 3.2 Flash", "Agnes 3.0 Pro"]);
+  const correctionModels = new Set(["Ling 3.2 Flash", "Agnes 3.0 Pro", "SubQ Savant 1.5"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 215);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 215);
+  assert.equal(RELEASES.length, 216);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 216);
   assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-26"));
   assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-26"), "no row is later than the research cutoff");
 });
@@ -139,6 +139,31 @@ test("December 28 correction adds Agnes 3.0 Pro with official provenance and exa
   assert.match(agnes.notes, /Artificial Analysis model URL.*returned 404/i);
   assert.match(agnes.notes, /Easy Benchmarks returned Model Not Found/i);
   assert.match(agnes.notes, /supersedes the prior no-add decision/i);
+});
+
+test("December 29 correction adds SubQ Savant 1.5 with official provenance and exact metric separation", () => {
+  const savant = RELEASES.find((release) => release.model === "SubQ Savant 1.5");
+
+  assert.ok(savant);
+  assert.equal(savant.provider, "Subquadratic");
+  assert.equal(savant.group, "Chinese+Other");
+  assert.equal(savant.releaseDate, "2026-12-21");
+  assert.equal(savant.releaseCategory, "base");
+  assert.equal(savant.sourceType, "official");
+  assert.deepEqual(savant.focus, ["agentic", "programming"]);
+  assert.equal(savant.sourceUrl, "https://subquadratic.ai/subq-savant-1-5");
+  assert.deepEqual(savant.aliases, ["subq-savant-1.5", "subq-savant-1-5"]);
+  assert.equal(savant.codingIndex, null);
+  assert.equal(savant.scoreSourceUrl, undefined);
+  assert.equal(savant.intelligenceIndex, 38);
+  assert.equal(savant.intelligenceIndexConfiguration, "high");
+  assert.equal(savant.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/subq-savant-1-5");
+  assert.match(savant.notes, /December 21, 2026.*stronger coding.*frontier-level tool calling.*long-horizon/i);
+  assert.match(savant.notes, /maker comparison table.*December 20, 2026.*snapshot drift/i);
+  assert.match(savant.notes, /rather than treated as a pure snapshot or serving alias/i);
+  assert.match(savant.notes, /AA Coding Agent Index.*not.*exact Artificial Analysis Coding Index/i);
+  assert.match(savant.notes, /Easy Benchmarks returned Model Not Found/i);
+  assert.match(savant.notes, /predates the 2026-12-26 refresh boundary/i);
 });
 
 test("December 18 Nemotron Cascade 3 preserves specialized-base scope and exact Coding Index unknown", () => {

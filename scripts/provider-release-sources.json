@@ -608,6 +608,23 @@
       "excludeSignals": ["quantization", "fine-tune", "image-only", "audio-only", "preview-only"]
     },
     {
+      "name": "Subquadratic",
+      "group": "Chinese+Other",
+      "primarySources": [
+        "https://subquadratic.ai/news",
+        "https://subquadratic.ai/subq-savant-1-5",
+        "https://subquadratic.ai/",
+        "https://docs.subq.ai/"
+      ],
+      "searchQueries": [
+        "site:subquadratic.ai/news SubQ Savant model release coding agentic after:{since}",
+        "site:subquadratic.ai/subq-savant-1-5 SubQ Savant 1.5 coding agentic after:{since}",
+        "site:subquadratic.ai Subquadratic model release tool calling long horizon after:{since}"
+      ],
+      "includeSignals": ["Subquadratic", "SubQ", "Savant", "model", "coding", "agentic", "tool calling", "long context"],
+      "excludeSignals": ["Snap", "decision-only", "preview-only", "quantization", "alias", "product-only"]
+    },
+    {
       "name": "Amazon",
       "group": "Chinese+Other",
       "primarySources": [

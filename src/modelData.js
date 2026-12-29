@@ -45,6 +45,10 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // The 2026-12-28 correction backfills the omitted Agnes 3.0 Pro model using
 // its official documentation's 2026-12-03 availability marker; no exact
 // Artificial Analysis Coding Index or Intelligence Index value was available.
+// The 2026-12-29 correction backfills SubQ Savant 1.5, released by
+// Subquadratic on 2026-12-21, and adds Subquadratic to the provider checklist;
+// its exact AA Intelligence Index is stored separately, while the maker's
+// AA Coding Agent Index is not substituted for the dashboard's Coding Index.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -124,6 +128,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Qwen4 Max": [43, "default", "https://artificialanalysis.ai/models/qwen4-max"],
   "Amazon Ergo": [38, "default", "https://artificialanalysis.ai/models/amazon-ergo"],
   "Step 5": [40, "default", "https://artificialanalysis.ai/models/step-5"],
+  "SubQ Savant 1.5": [38, "high", "https://artificialanalysis.ai/models/subq-savant-1-5"],
   "Nanbeige4.3-3B": [15, "default", "https://artificialanalysis.ai/models/nanbeige4-3-3b"],
   "Tencent Hy4": [35, "default", "https://artificialanalysis.ai/models/tencent-hy4"],
   "Trinity-Large-Thinking": [11, "default", "https://artificialanalysis.ai/models/trinity-large-thinking"],
@@ -2404,6 +2409,18 @@ export const RELEASES = [
     sourceUrl: "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
     aliases: ["Nemotron-Labs-Cascade-3-30B-A3B", "nvidia/Nemotron-Labs-Cascade-3-30B-A3B", "nemotron-cascade-3"],
     notes: "NVIDIA's official Nemotron research page is published December 18, 2026 and introduces Nemotron-Labs Cascade-3 as an open 30B MoE model with 3B activated parameters for agentic coding across software engineering, terminal use, front-end coding, cybersecurity, and 3D creation. The official Hugging Face model card confirms the canonical `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` identity, tool use, one-million-token context, and distinct Cascade-3 post-training; the BF16 and quantized artifacts are formats of this family, not separate rows. The exact Artificial Analysis candidate URLs https://artificialanalysis.ai/models/nemotron-labs-cascade-3-30b-a3b and https://artificialanalysis.ai/models/nemotron-cascade-3-30b-a3b returned 404, and the fetched live AA leaderboard contained no Cascade-3 row. Easy Benchmarks' exact model page was reachable but did not expose a verifiable displayed Coding Index value in the retrieved page. No exact Artificial Analysis Coding Index score was therefore stored; NVIDIA's SWE-bench, Terminal-Bench, and other reported metrics are not substitutes. Direct maker/registry/AA audit retrieved 2026-12-20.",
+  }),
+  release({
+    model: "SubQ Savant 1.5",
+    provider: "Subquadratic",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-21",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "base",
+    sourceUrl: "https://subquadratic.ai/subq-savant-1-5",
+    aliases: ["subq-savant-1.5", "subq-savant-1-5"],
+    notes: "Correction/backfill to the 2026-12-29 research baseline: Subquadratic's official December 21, 2026 product release introduces SubQ Savant 1.5 as a new checkpoint with stronger coding, frontier-level tool calling, lower latency, and long-horizon task completion while retaining a 4M-token context. The release describes substantive capability changes and availability through the first-party API and third-party gateways, so this named model line is tracked rather than treated as a pure snapshot or serving alias. The maker comparison table is dated as of December 20, 2026 and shows AA Intelligence Index 37; the live exact Artificial Analysis page reports 38 at the high configuration, so this is documented snapshot drift and the live value controls under the repository policy. Subquadratic's maker-reported 51.3 `AA Coding Agent Index` is not the dashboard's exact Artificial Analysis Coding Index and is not copied; Easy Benchmarks returned Model Not Found for the exact model page and no exact dashboard Coding Index field was exposed, so codingIndex remains null. This correction was discovered through the live Artificial Analysis release catalog and the official Subquadratic news surface; it predates the 2026-12-26 refresh boundary and therefore does not change the newest in-window release date.",
   }),
   release({
     model: "Claude Opus 5.6",

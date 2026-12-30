@@ -103,18 +103,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 29 refresh preserves the December 2 baseline and adds the current model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash"]);
+test("December 30 refresh preserves the December 2 baseline and adds the current model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash", "Uni-Merge Qwen4 General 10-in-1", "MiniCPM-o 5.5"]);
   const correctionModels = new Set(["Ling 3.2 Flash", "Agnes 3.0 Pro", "SubQ Savant 1.5"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 216);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 216);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-26"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-26"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 218);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 218);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-29"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-30"), "no row is later than the research cutoff");
 });
 
 test("December 28 correction adds Agnes 3.0 Pro with official provenance and exact metric unknowns", () => {
@@ -1605,7 +1605,7 @@ test("September 7 2026 OpenBMB release preserves scope, provenance, and exact AA
 
 test("OpenBMB is covered as a configured provider rather than an explicit missing lab", () => {
   assert.equal(IMPORTANT_MISSING_LABS.includes("OpenBMB"), false);
-  assert.equal(RELEASES.filter((release) => release.provider === "OpenBMB").length, 2);
+  assert.equal(RELEASES.filter((release) => release.provider === "OpenBMB").length, 3);
 });
 
 test("September 8 2026 Agnes AI release preserves scope, maker-date limitation, and unknown AA score", () => {
@@ -2226,4 +2226,58 @@ test("December 26 InclusionAI refresh preserves Uni-Merge family scope and Ling 
   assert.match(ling.notes, /Intelligence Index 41.*default\/no-suffix/i);
   assert.match(ling.notes, /no exact dashboard Coding Index field/i);
   assert.match(ling.notes, /Easy Benchmarks returned Model Not Found/i);
+});
+
+test("December 30 refresh adds MiniCPM-o 5.5 and Uni-Merge Qwen4 with official scope and unknown Coding Index", () => {
+  const expected = {
+    "Uni-Merge Qwen4 General 10-in-1": {
+      provider: "InclusionAI",
+      releaseDate: "2026-12-27",
+      releaseCategory: "specialized-base",
+      focus: ["agentic", "programming"],
+      sourceUrl: "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      aliases: [
+        "Uni-Merge-Qwen4-35B-A3B-General-10in1",
+        "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+        "UniMerge Qwen4-35B-A3B",
+        "Qwen4-35B-A3B-General-10in1",
+      ],
+    },
+    "MiniCPM-o 5.5": {
+      provider: "OpenBMB",
+      releaseDate: "2026-12-29",
+      releaseCategory: "specialized-base",
+      focus: ["agentic"],
+      sourceUrl: "https://github.com/OpenBMB/MiniCPM-o",
+      aliases: ["MiniCPM-o 5.5", "MiniCPM-o-5_5", "openbmb/MiniCPM-o-5_5"],
+    },
+  };
+
+  for (const [model, fields] of Object.entries(expected)) {
+    const release = RELEASES.find((item) => item.model === model);
+    assert.ok(release, model);
+    assert.equal(release.group, "Chinese+Other", model);
+    assert.equal(release.sourceType, "official", model);
+    assert.equal(release.codingIndex, null, model);
+    assert.equal(release.scoreSourceUrl, undefined, model);
+    assert.equal(release.intelligenceIndex, null, model);
+    assert.equal(release.intelligenceIndexConfiguration, null, model);
+    assert.equal(release.intelligenceIndexSourceUrl, null, model);
+    for (const [field, value] of Object.entries(fields)) assert.deepEqual(release[field], value, `${model}: ${field}`);
+    assert.match(release.notes, /no exact Artificial Analysis model row|no exact Artificial Analysis.*Coding Index|Coding Index row was verifiable/i, model);
+    assert.match(release.notes, /Model Not Found/i, model);
+  }
+
+  const qwen4 = RELEASES.find((release) => release.model === "Uni-Merge Qwen4 General 10-in-1");
+  const minicpm = RELEASES.find((release) => release.model === "MiniCPM-o 5.5");
+  assert.match(qwen4.notes, /three full and seven LoRA\/surgical specialists/i);
+  assert.match(qwen4.notes, /code\/SWE.*GUI\/computer use.*Agent-Venus/i);
+  assert.match(qwen4.notes, /createdAt marker is 2026-12-27T01:32:28Z/i);
+  assert.match(qwen4.notes, /base Qwen4 35B A3B row.*not copied/i);
+  assert.match(minicpm.notes, /open-source model\/weights release on 2026-12-29/i);
+  assert.match(minicpm.notes, /native full-duplex omni-modal agent model.*autonomous tool calling/i);
+  assert.match(minicpm.notes, /rather than a modality-only model/i);
+  assert.match(minicpm.notes, /direct candidate page returned 404/i);
+  assert.equal(RELEASES.some((release) => release.model === "LLaDA3.0-Live"), false, "speech-only LLaDA release remains excluded");
+  assert.equal(RELEASES.some((release) => release.model === "MiniCPM-o 5.5 DSpark"), false, "DSpark draft remains excluded");
 });

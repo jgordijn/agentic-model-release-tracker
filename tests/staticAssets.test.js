@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 29 refresh cache key", async () => {
+test("HTML and module imports use the December 30 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261229a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261229a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261229a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261230a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261230a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261230a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261229a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261228a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261227a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261226a/);
@@ -293,13 +294,19 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   }
 
   const openbmb = config.providers.find((entry) => entry.name === "OpenBMB");
+  assert.ok(openbmb);
   assert.equal(openbmb.group, "Chinese+Other");
   assert.deepEqual(openbmb.primarySources, [
     "https://huggingface.co/OpenBMB",
     "https://github.com/OpenBMB",
     "https://github.com/OpenBMB/MiniCPM",
     "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "https://github.com/OpenBMB/MiniCPM-o",
+    "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "https://www.modelscope.cn/models/OpenBMB/MiniCPM-o-5_5",
   ]);
+  assert.ok(openbmb.searchQueries.some((query) => query.includes("MiniCPM-o 5.5") && query.includes("{since}")));
+  assert.ok(openbmb.searchQueries.some((query) => query.includes("modelscope.cn/models/OpenBMB/MiniCPM-o-5_5") && query.includes("{since}")));
   assert.ok(openbmb.searchQueries.every((query) => query.includes("{since}")));
   assert.ok(openbmb.searchQueries.some((query) => query.includes("MiniCPM5-15B-A2.5B")));
   for (const signal of ["OpenBMB", "MiniCPM", "model", "coding", "agentic", "tool use", "on-device"]) {
@@ -358,6 +365,7 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(inclusion.primarySources.includes("https://huggingface.co/collections/inclusionAI/uni-merge"));
   assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1"));
   assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1"));
+  assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1"));
   for (const source of [
     "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
     "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
@@ -382,9 +390,10 @@ test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agn
   assert.ok(inclusion.searchQueries.some((query) => query.includes("UI-Venus/tree/LBS")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("Agent-Venus") && query.includes("{since}")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("Uni-Merge") && query.includes("{since}")));
+  assert.ok(inclusion.searchQueries.some((query) => query.includes("Uni-Merge-Qwen4-35B-A3B-General-10in1") && query.includes("{since}")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("Ling 3.3 Flash") && query.includes("{since}")));
   assert.ok(inclusion.searchQueries.some((query) => query.includes("developer.ant-ling.com/en/blogs/ling-3.3-flash") && query.includes("{since}")));
-  for (const signal of ["InclusionAI", "Ling", "Ring", "Uni-Merge", "Qwen3.5", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding", "model merging"]) {
+  for (const signal of ["InclusionAI", "Ling", "Ring", "Uni-Merge", "Qwen3.5", "Qwen4", "model", "agentic", "coding", "multimodal", "tool use", "GUI", "grounding", "model merging"]) {
     assert.ok(inclusion.includeSignals.includes(signal), signal);
   }
   for (const signal of ["quantization", "base checkpoint", "fine-tune", "tiny", "lite", "preview-only", "image-only", "audio-only", "draft model", "speculative decoding", "benchmark-only", "dataset-only"]) {

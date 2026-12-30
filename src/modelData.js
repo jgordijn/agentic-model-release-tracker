@@ -49,6 +49,10 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // Subquadratic on 2026-12-21, and adds Subquadratic to the provider checklist;
 // its exact AA Intelligence Index is stored separately, while the maker's
 // AA Coding Agent Index is not substituted for the dashboard's Coding Index.
+// The 2026-12-30 refresh adds OpenBMB's MiniCPM-o 5.5 after its December 29
+// open-source release and InclusionAI's Qwen4 Uni-Merge family after its
+// December 27 public model-card availability; neither has an exact dashboard
+// Coding Index field.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2554,6 +2558,35 @@ export const RELEASES = [
     sourceUrl: "https://developer.ant-ling.com/en/blogs/ling-3.3-flash",
     aliases: ["Ling-3.3-flash", "ling-3-3-flash", "inclusionAI/Ling-3.3-flash"],
     notes: "Correction to the 2026-12-26 registry-fallback decision: Ant Ling's official developer blog, dated December 26, 2026, explicitly says it is releasing Ling-3.3-flash as a distinct native multimodal 560B-total/25B-active Ling generation with a 1M-token context, stronger multi-step workflows, coding-related FrontierCode/ProgramBench/SWE-Marathon coverage, and tool-capable inference. The official Ant Ling changelog independently lists Ling-3.3-flash as released on December 26. The earlier official Hugging Face card creation marker 2026-12-24T06:30:25Z and same-day ModelScope record remain registry discovery evidence, but maker release evidence controls the corrected releaseDate. It is a substantive base-model update at the same parameter scale as Ling-3.2-flash, not a quantization, draft/speculative model, serving alias, or product integration. Artificial Analysis's exact model page https://artificialanalysis.ai/models/ling-3-3-flash reports Intelligence Index 41 at the default/no-suffix configuration, stored separately; it exposes no exact dashboard Coding Index field. Easy Benchmarks returned Model Not Found, and the maker's LiveCodeBench, FrontierCode, Terminal-Bench, and other values are not the requested Artificial Analysis Coding Index, so codingIndex remains null. This correction supersedes the earlier registry-date decision while preserving the original audit evidence.",
+  }),
+  release({
+    model: "Uni-Merge Qwen4 General 10-in-1",
+    provider: "InclusionAI",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-27",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+    aliases: [
+      "Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "UniMerge Qwen4-35B-A3B",
+      "Qwen4-35B-A3B-General-10in1",
+    ],
+    notes: "InclusionAI's official Uni-merge project and model card introduce the Qwen4-35B-A3B MoE 10-in-1 merged checkpoint, fusing three full and seven LoRA/surgical specialists including code/SWE, GUI/computer use, tool use, security, and Agent-Venus specialists. It is a distinct named merged specialized-base family, not the existing Qwen3.5 Uni-Merge series, a pure snapshot, harness, provider integration, quantization, or a size/tier sibling; only the 35B-A3B family line is represented. The official Hugging Face model-card createdAt marker is 2026-12-27T01:32:28Z and is used as the public-availability fallback because the project page and arXiv paper expose no earlier day-level model release date. No exact Artificial Analysis model row was verifiable (the direct candidate page returned 404); Easy Benchmarks returned Model Not Found on 2026-12-30. The base Qwen4 35B A3B row and its Intelligence Index or other metrics are not copied to the merged model, so codingIndex remains null.",
+  }),
+  release({
+    model: "MiniCPM-o 5.5",
+    provider: "OpenBMB",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-29",
+    codingIndex: null,
+    focus: ["agentic"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://github.com/OpenBMB/MiniCPM-o",
+    aliases: ["MiniCPM-o 5.5", "MiniCPM-o-5_5", "openbmb/MiniCPM-o-5_5"],
+    notes: "OpenBMB's official MiniCPM-o repository records the API launch on 2026-12-23 and the open-source model/weights release on 2026-12-29. The repository and official Hugging Face/ModelScope model cards describe a distinct 35B-A3B native full-duplex omni-modal agent model with autonomous tool calling, reasoning, and parallel long-horizon background-agent execution; it is tracked as a specialized agentic base line rather than a modality-only model, product feature, external harness, quantization, or DSpark draft. The integrated Codex and Claude Code background agents are external tools, not sibling model rows. No exact Artificial Analysis model page or Coding Index row was verifiable (the direct candidate page returned 404); Easy Benchmarks returned Model Not Found on 2026-12-30. Omni-StreamingEval, Full-Duplex-Bench, maker claims, and other non-Coding metrics are not the dashboard's Artificial Analysis Coding Index, so codingIndex remains null.",
   }),
 ];
 

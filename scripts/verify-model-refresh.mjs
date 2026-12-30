@@ -148,6 +148,7 @@ const requiredUrls = [
   "https://huggingface.co/collections/inclusionAI/uni-merge",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+  "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
@@ -156,6 +157,9 @@ const requiredUrls = [
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
   "https://huggingface.co/inclusionAI/Ling-3.3-flash",
   "https://modelscope.cn/models/inclusionAI/Ling-3.3-flash",
+  "https://github.com/OpenBMB/MiniCPM-o",
+  "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+  "https://www.modelscope.cn/models/OpenBMB/MiniCPM-o-5_5",
   "https://artificialanalysis.ai/models/ling-3-3-flash",
   "https://subquadratic.ai/subq-savant-1-5",
   "https://artificialanalysis.ai/models/subq-savant-1-5",
@@ -192,6 +196,10 @@ const benchmarkAuditUrls = [
   "https://easy-benchmarks.com/models/ling-3-3-flash",
   "https://artificialanalysis.ai/models/subq-savant-1-5",
   "https://easy-benchmarks.com/models/subq-savant-1-5",
+  "https://artificialanalysis.ai/models/minicpm-o-5-5",
+  "https://easy-benchmarks.com/models/minicpm-o-5-5",
+  "https://artificialanalysis.ai/models/uni-merge-qwen4-35b-a3b-general-10in1",
+  "https://easy-benchmarks.com/models/uni-merge-qwen4-35b-a3b-general-10in1",
 ];
 for (const required of requiredUrls) urls.add(required);
 for (const url of benchmarkAuditUrls) urls.add(url);

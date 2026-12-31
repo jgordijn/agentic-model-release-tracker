@@ -49,7 +49,7 @@ const missingNames = (config.missingLabs ?? []).map((entry) => entry.name);
 const releaseProviders = [...new Set(RELEASES.map((release) => release.provider))];
 for (const provider of releaseProviders) expect(configuredNames.includes(provider), `release provider is not configured: ${provider}`);
 expect(new Set([...configuredNames, ...missingNames]).size === configuredNames.length + missingNames.length, "provider names are duplicated");
-expect(configuredNames.length === 33, `expected 33 configured providers, got ${configuredNames.length}`);
+expect(configuredNames.length === 34, `expected 34 configured providers, got ${configuredNames.length}`);
 expect(missingNames.length === 2, `expected 2 missing labs, got ${missingNames.length}`);
 expect(JSON.stringify(missingNames) === JSON.stringify(IMPORTANT_MISSING_LABS), "missing lab list differs from dataset");
 for (const entry of [...config.providers, ...(config.missingLabs ?? [])]) {
@@ -164,6 +164,11 @@ const requiredUrls = [
   "https://subquadratic.ai/subq-savant-1-5",
   "https://artificialanalysis.ai/models/subq-savant-1-5",
   "https://easy-benchmarks.com/models/subq-savant-1-5",
+  "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+  "https://github.com/XingChen-AGI",
+  "https://www.teleai.com.cn/",
+  "https://artificialanalysis.ai/models/xing4-1-flash",
+  "https://easy-benchmarks.com/models/xing4-1-flash",
   "https://artificialanalysis.ai/leaderboards/models",
 ];
 const benchmarkAuditUrls = [
@@ -200,6 +205,8 @@ const benchmarkAuditUrls = [
   "https://easy-benchmarks.com/models/minicpm-o-5-5",
   "https://artificialanalysis.ai/models/uni-merge-qwen4-35b-a3b-general-10in1",
   "https://easy-benchmarks.com/models/uni-merge-qwen4-35b-a3b-general-10in1",
+  "https://artificialanalysis.ai/models/xing4-1-flash",
+  "https://easy-benchmarks.com/models/xing4-1-flash",
 ];
 for (const required of requiredUrls) urls.add(required);
 for (const url of benchmarkAuditUrls) urls.add(url);

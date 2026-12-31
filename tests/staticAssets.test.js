@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 30 refresh cache key", async () => {
+test("HTML and module imports use the December 31 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261230a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261230a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261230a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20261231a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20261231a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261231a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261230a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261229a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261228a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261227a/);
@@ -92,11 +93,11 @@ test("the dashboard lets users rank by Intelligence Index or historical Coding I
   assert.match(app, /codingMetricNote:/);
 });
 
-test("provider release checklist covers Meta, Tencent, Apodex, IFM, OpenBMB, Agnes AI, InclusionAI, Moonshot.ai, China Mobile, and Nanbeige primary sources", async () => {
+test("provider release checklist covers configured discovery sources including China Telecom AI", async () => {
   const source = await readFile(new URL("../scripts/provider-release-sources.json", import.meta.url), "utf8");
   const config = JSON.parse(source);
 
-  for (const providerName of ["Meta", "Tencent", "Apodex", "IFM", "OpenBMB", "Agnes AI", "InclusionAI", "China Mobile", "Nanbeige", "ByteDance Seed", "Subquadratic"]) {
+  for (const providerName of ["Meta", "Tencent", "Apodex", "IFM", "OpenBMB", "Agnes AI", "InclusionAI", "China Mobile", "Nanbeige", "ByteDance Seed", "Subquadratic", "China Telecom AI"]) {
     const provider = config.providers.find((entry) => entry.name === providerName);
 
     assert.ok(provider, providerName);
@@ -427,7 +428,7 @@ test("provider checklist config covers every explicit missing lab", async () => 
 
   const output = execFileSync(process.execPath, [checkerPath.pathname, "--markdown"], { encoding: "utf8" });
   const names = [...config.providers, ...missingLabs].map((entry) => entry.name);
-  assert.equal(config.providers.length, 33);
+  assert.equal(config.providers.length, 34);
   assert.equal(missingLabs.length, 2);
   for (const name of names) assert.ok(output.includes(`## ${name}\n`), `checker output includes ${name}`);
   assert.equal((output.match(/^## (?!Explicitly missing labs$).+/gm) ?? []).length, names.length, "checker emits every provider exactly once");

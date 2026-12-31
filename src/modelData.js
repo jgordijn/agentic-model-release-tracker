@@ -53,6 +53,10 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // open-source release and InclusionAI's Qwen4 Uni-Merge family after its
 // December 27 public model-card availability; neither has an exact dashboard
 // Coding Index field.
+// The 2026-12-31 refresh adds China Telecom AI's Xing4.1 Flash after its
+// December 30 official Hugging Face model-card availability; its exact
+// Artificial Analysis Coding Index is unavailable, while the separate AA
+// Intelligence Index value is stored at the exact model page.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -133,6 +137,7 @@ export const AA_INTELLIGENCE_SCORES = {
   "Amazon Ergo": [38, "default", "https://artificialanalysis.ai/models/amazon-ergo"],
   "Step 5": [40, "default", "https://artificialanalysis.ai/models/step-5"],
   "SubQ Savant 1.5": [38, "high", "https://artificialanalysis.ai/models/subq-savant-1-5"],
+  "Xing4.1 Flash": [33, "default", "https://artificialanalysis.ai/models/xing4-1-flash"],
   "Nanbeige4.3-3B": [15, "default", "https://artificialanalysis.ai/models/nanbeige4-3-3b"],
   "Tencent Hy4": [35, "default", "https://artificialanalysis.ai/models/tencent-hy4"],
   "Trinity-Large-Thinking": [11, "default", "https://artificialanalysis.ai/models/trinity-large-thinking"],
@@ -2586,7 +2591,19 @@ export const RELEASES = [
     releaseCategory: "specialized-base",
     sourceUrl: "https://github.com/OpenBMB/MiniCPM-o",
     aliases: ["MiniCPM-o 5.5", "MiniCPM-o-5_5", "openbmb/MiniCPM-o-5_5"],
-    notes: "OpenBMB's official MiniCPM-o repository records the API launch on 2026-12-23 and the open-source model/weights release on 2026-12-29. The repository and official Hugging Face/ModelScope model cards describe a distinct 35B-A3B native full-duplex omni-modal agent model with autonomous tool calling, reasoning, and parallel long-horizon background-agent execution; it is tracked as a specialized agentic base line rather than a modality-only model, product feature, external harness, quantization, or DSpark draft. The integrated Codex and Claude Code background agents are external tools, not sibling model rows. No exact Artificial Analysis model page or Coding Index row was verifiable (the direct candidate page returned 404); Easy Benchmarks returned Model Not Found on 2026-12-30. Omni-StreamingEval, Full-Duplex-Bench, maker claims, and other non-Coding metrics are not the dashboard's Artificial Analysis Coding Index, so codingIndex remains null.",
+    notes: "OpenBMB's official MiniCPM-o repository records the API launch on 2026-12-23 and the open-source model/weights release on 2026-12-29. The repository and official Hugging Face/ModelScope model cards describe a distinct 35B-A3B native full-duplex omni-modal agent model with autonomous tool calling, reasoning, and parallel long-horizon background-agent execution; it is tracked as a specialized agentic base line rather than a modality-only model, product feature, external harness, quantization, or DSpark draft. The integrated Codex and Claude Code background agents are external tools, not sibling model rows. No exact Artificial Analysis model page or Coding Index row was verifiable (the direct candidate page returned 404); Easy Benchmarks returned Model Not Found on 2026-12-30. Omni-StreamingEval, Full-Duplex-Bench, maker claims, and other non-Coding metrics are not the dashboard's Artificial Analysis Coding Index, so codingIndex remains null."
+  }),
+  release({
+    model: "Xing4.1 Flash",
+    provider: "China Telecom AI",
+    group: "Chinese+Other",
+    releaseDate: "2026-12-30",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "base",
+    sourceUrl: "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    aliases: ["Xing4.1-Flash", "Xing4.1-flash", "XingChen-AGI/Xing4.1-Flash"],
+    notes: "China Telecom Artificial Intelligence Technology's official Hugging Face model card introduces Xing4.1-Flash as a distinct 285B-total/17B-active sparse-MoE model for agentic coding and long-horizon complex agent tasks, with native 1M context, tool calling, and compatibility with Codex, OpenCode, Pi, Claude Code, and WorkBuddy. The model card documents substantive MLA + DSA + IndexShare architecture, coding/agent trajectory vocabulary, and Ascend 910C/MindSpore co-design; this is a new base-model iteration rather than the earlier Xing4.1-Preview, a preview-only configuration, quantization, snapshot, alias, or modality-only release. The official HF model API createdAt marker is 2026-12-30T07:27:12Z and is used as the public-availability fallback; its 2026-12-31 lastModified marker is not a release date. Artificial Analysis's exact model page independently says the model was released December 30, 2026 and reports Intelligence Index 33 for the single/default effort level, stored separately at https://artificialanalysis.ai/models/xing4-1-flash. No exact Artificial Analysis Coding Index field was exposed; Easy Benchmarks returned Model Not Found. The model card's Terminal-Bench, SWE-bench, AutomationBench, FrontierCode, and other values are not the dashboard's exact Coding Index, so codingIndex remains null. Direct official model-card/AA audit retrieved 2026-12-31."
   }),
 ];
 

@@ -15,7 +15,7 @@ test("every release stores a maker or benchmark source URL", () => {
 });
 
 test("Intelligence Index data is metric-specific, sourced, and null for unmatched families", () => {
-  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 82);
+  assert.equal(RELEASES.filter((release) => release.intelligenceIndex !== null).length, 83);
   for (const release of RELEASES) {
     assert.ok(Object.hasOwn(release, "intelligenceIndex"), release.model);
     if (release.intelligenceIndex === null) {
@@ -69,6 +69,7 @@ test("Intelligence Index data is metric-specific, sourced, and null for unmatche
     "MiniMax M4": [47, "max"],
     "JT-4.1 Flash 236B A21B": [19, "default"],
     "Ling 3.3 Flash": [41, "default"],
+    "Xing4.1 Flash": [33, "default"],
   };
   for (const [model, [score, configuration]] of Object.entries(expected)) {
     const release = RELEASES.find((item) => item.model === model);
@@ -103,18 +104,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("December 30 refresh preserves the December 2 baseline and adds the current model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash", "Uni-Merge Qwen4 General 10-in-1", "MiniCPM-o 5.5"]);
+test("December 31 refresh preserves the December 2 baseline and adds the current model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash", "Uni-Merge Qwen4 General 10-in-1", "MiniCPM-o 5.5", "Xing4.1 Flash"]);
   const correctionModels = new Set(["Ling 3.2 Flash", "Agnes 3.0 Pro", "SubQ Savant 1.5"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 218);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 218);
-  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-29"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-30"), "no row is later than the research cutoff");
+  assert.equal(RELEASES.length, 219);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 219);
+  assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-30"));
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2026-12-31"), "no row is later than the research cutoff");
 });
 
 test("December 28 correction adds Agnes 3.0 Pro with official provenance and exact metric unknowns", () => {
@@ -2280,4 +2281,30 @@ test("December 30 refresh adds MiniCPM-o 5.5 and Uni-Merge Qwen4 with official s
   assert.match(minicpm.notes, /direct candidate page returned 404/i);
   assert.equal(RELEASES.some((release) => release.model === "LLaDA3.0-Live"), false, "speech-only LLaDA release remains excluded");
   assert.equal(RELEASES.some((release) => release.model === "MiniCPM-o 5.5 DSpark"), false, "DSpark draft remains excluded");
+});
+
+test("December 31 Xing4.1 Flash adds China Telecom AI with official scope and exact metric separation", () => {
+  const xing = RELEASES.find((release) => release.model === "Xing4.1 Flash");
+
+  assert.ok(xing);
+  assert.equal(xing.provider, "China Telecom AI");
+  assert.equal(xing.group, "Chinese+Other");
+  assert.equal(xing.releaseDate, "2026-12-30");
+  assert.equal(xing.releaseCategory, "base");
+  assert.equal(xing.sourceType, "official");
+  assert.deepEqual(xing.focus, ["agentic", "programming"]);
+  assert.equal(xing.sourceUrl, "https://huggingface.co/XingChen-AGI/Xing4.1-Flash");
+  assert.deepEqual(xing.aliases, ["Xing4.1-Flash", "Xing4.1-flash", "XingChen-AGI/Xing4.1-Flash"]);
+  assert.equal(xing.codingIndex, null);
+  assert.equal(xing.scoreSourceUrl, undefined);
+  assert.equal(xing.intelligenceIndex, 33);
+  assert.equal(xing.intelligenceIndexConfiguration, "default");
+  assert.equal(xing.intelligenceIndexSourceUrl, "https://artificialanalysis.ai/models/xing4-1-flash");
+  assert.match(xing.notes, /distinct 285B-total\/17B-active sparse-MoE model.*agentic coding.*long-horizon/i);
+  assert.match(xing.notes, /MLA \+ DSA \+ IndexShare.*Ascend 910C\/MindSpore/i);
+  assert.match(xing.notes, /rather than the earlier Xing4\.1-Preview/i);
+  assert.match(xing.notes, /createdAt marker is 2026-12-30T07:27:12Z/i);
+  assert.match(xing.notes, /Intelligence Index 33.*single\/default effort level/i);
+  assert.match(xing.notes, /Easy Benchmarks returned Model Not Found/i);
+  assert.match(xing.notes, /not the dashboard's exact Coding Index/i);
 });

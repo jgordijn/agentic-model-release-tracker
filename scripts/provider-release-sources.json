@@ -257,6 +257,26 @@
       "excludeSignals": ["preview-only", "quantization", "snapshot", "alias", "platform only", "integration"]
     },
     {
+      "name": "China Telecom AI",
+      "group": "Chinese+Other",
+      "primarySources": [
+        "https://huggingface.co/XingChen-AGI",
+        "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+        "https://github.com/XingChen-AGI",
+        "https://www.teleai.com.cn/",
+        "https://www.teleai.com.cn/product/Xing4-1-Preview",
+        "https://modelscope.cn/organization/XingChen-AGI"
+      ],
+      "searchQueries": [
+        "site:huggingface.co/XingChen-AGI/Xing4.1-Flash Xing4.1 Flash model coding agentic after:{since}",
+        "site:github.com/XingChen-AGI Xing4.1 Flash model coding agentic after:{since}",
+        "site:teleai.com.cn Xing4.1 Flash model coding agentic after:{since}",
+        "site:modelscope.cn/models/XingChen-AGI Xing4.1 Flash model coding agentic after:{since}"
+      ],
+      "includeSignals": ["China Telecom AI", "Xing", "Xing4", "model", "coding", "agentic", "tool use", "long-horizon"],
+      "excludeSignals": ["preview-only", "snapshot", "quantization", "audio-only", "image-only", "intent-only"]
+    },
+    {
       "name": "DeepSeek",
       "group": "Chinese+Other",
       "primarySources": [

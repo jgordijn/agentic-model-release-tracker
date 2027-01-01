@@ -149,6 +149,7 @@ const requiredUrls = [
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+  "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
   "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
@@ -205,6 +206,8 @@ const benchmarkAuditUrls = [
   "https://easy-benchmarks.com/models/minicpm-o-5-5",
   "https://artificialanalysis.ai/models/uni-merge-qwen4-35b-a3b-general-10in1",
   "https://easy-benchmarks.com/models/uni-merge-qwen4-35b-a3b-general-10in1",
+  "https://artificialanalysis.ai/models/uni-merge-qwen3-8-27b-general-10in1",
+  "https://easy-benchmarks.com/models/uni-merge-qwen3-8-27b-general-10in1",
   "https://artificialanalysis.ai/models/xing4-1-flash",
   "https://easy-benchmarks.com/models/xing4-1-flash",
 ];

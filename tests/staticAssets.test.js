@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the December 31 refresh cache key", async () => {
+test("HTML and module imports use the January 1 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20261231a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20261231a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20261231a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20270101a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20270101a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20270101a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20261231a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261230a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261229a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261228a/);
@@ -400,6 +401,16 @@ test("provider release checklist covers configured discovery sources including C
   for (const signal of ["quantization", "base checkpoint", "fine-tune", "tiny", "lite", "preview-only", "image-only", "audio-only", "draft model", "speculative decoding", "benchmark-only", "dataset-only"]) {
     assert.ok(inclusion.excludeSignals.includes(signal), signal);
   }
+});
+
+test("InclusionAI checklist includes the official Qwen3.8 Uni-Merge release surface", async () => {
+  const source = await readFile(new URL("../scripts/provider-release-sources.json", import.meta.url), "utf8");
+  const config = JSON.parse(source);
+  const inclusion = config.providers.find((entry) => entry.name === "InclusionAI");
+
+  assert.ok(inclusion);
+  assert.ok(inclusion.primarySources.includes("https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1"));
+  assert.ok(inclusion.searchQueries.some((query) => query.includes("Uni-Merge-Qwen3.8-27B-General-10in1") && query.includes("{since}")));
 });
 
 test("Xiaomi checklist includes the official MiMo-V2.6 release surface", async () => {

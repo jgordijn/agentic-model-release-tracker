@@ -472,6 +472,7 @@
         "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
         "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
         "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1",
         "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
         "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
         "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
@@ -506,6 +507,7 @@
         "site:huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1 Uni-Merge General 10-in-1 coding agentic after:{since}",
         "site:huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1 Uni-Merge Domain-Mix 16-in-1 coding agentic after:{since}",
         "site:huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1 Uni-Merge Qwen4 35B A3B General 10-in-1 coding agentic after:{since}",
+        "site:huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1 Uni-Merge Qwen3.8-27B General 10-in-1 coding agentic after:{since}",
         "site:huggingface.co/inclusionAI/Ling-3.3-flash Ling 3.3 Flash model coding agentic after:{since}",
         "site:modelscope.cn/models/inclusionAI/Ling-3.3-flash Ling 3.3 Flash model after:{since}"
       ],

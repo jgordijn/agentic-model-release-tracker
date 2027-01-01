@@ -57,6 +57,9 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // December 30 official Hugging Face model-card availability; its exact
 // Artificial Analysis Coding Index is unavailable, while the separate AA
 // Intelligence Index value is stored at the exact model page.
+// The 2027-01-01 refresh adds InclusionAI's Uni-Merge Qwen3.8-27B General
+// 10-in-1 after the official project release marker; its exact Artificial
+// Analysis Coding Index is unavailable and remains null.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2604,6 +2607,21 @@ export const RELEASES = [
     sourceUrl: "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
     aliases: ["Xing4.1-Flash", "Xing4.1-flash", "XingChen-AGI/Xing4.1-Flash"],
     notes: "China Telecom Artificial Intelligence Technology's official Hugging Face model card introduces Xing4.1-Flash as a distinct 285B-total/17B-active sparse-MoE model for agentic coding and long-horizon complex agent tasks, with native 1M context, tool calling, and compatibility with Codex, OpenCode, Pi, Claude Code, and WorkBuddy. The model card documents substantive MLA + DSA + IndexShare architecture, coding/agent trajectory vocabulary, and Ascend 910C/MindSpore co-design; this is a new base-model iteration rather than the earlier Xing4.1-Preview, a preview-only configuration, quantization, snapshot, alias, or modality-only release. The official HF model API createdAt marker is 2026-12-30T07:27:12Z and is used as the public-availability fallback; its 2026-12-31 lastModified marker is not a release date. Artificial Analysis's exact model page independently says the model was released December 30, 2026 and reports Intelligence Index 33 for the single/default effort level, stored separately at https://artificialanalysis.ai/models/xing4-1-flash. No exact Artificial Analysis Coding Index field was exposed; Easy Benchmarks returned Model Not Found. The model card's Terminal-Bench, SWE-bench, AutomationBench, FrontierCode, and other values are not the dashboard's exact Coding Index, so codingIndex remains null. Direct official model-card/AA audit retrieved 2026-12-31."
+  }),
+  release({
+    model: "Uni-Merge Qwen3.8 General 10-in-1",
+    provider: "InclusionAI",
+    group: "Chinese+Other",
+    releaseDate: "2027-01-01",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "specialized-base",
+    sourceUrl: "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1",
+    aliases: [
+      "Uni-Merge-Qwen3.8-27B-General-10in1",
+      "inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1",
+    ],
+    notes: "InclusionAI's official Uni-merge GitHub release notes and project page mark the Qwen3.8-27B General 10-in-1 model as a 2027-01-01 release. The official Hugging Face model card identifies a distinct BF16 merged model built from ten Qwen3.8-27B LLM/MLLM specialists, including coding/SWE, terminal verification, long-horizon agent execution, tool use, GUI grounding, and document/OCR specialists; it reports gains on LiveCodeBench, Terminal-Bench, and tool-use evaluations. This is a substantive specialized-base family line, not the existing Qwen3.5 or Qwen4 Uni-Merge series, a harness, provider integration, quantization, serving alias, or pure snapshot. The official HF model API createdAt marker is 2026-12-31T14:14:13Z and is retained as supporting registry evidence, while the maker's explicit 2027-01-01 release marker controls the dashboard releaseDate. The exact Artificial Analysis candidate URL https://artificialanalysis.ai/models/uni-merge-qwen3-8-27b-general-10in1 could not be independently fetched because the dynamic page triggered anti-bot retrieval failure, and Easy Benchmarks returned Model Not Found; no exact Artificial Analysis Coding Index or Intelligence Index value is stored. LiveCodeBench, Terminal-Bench, maker benchmarks, and the base Qwen3.8 model's metrics are not substitutes, so codingIndex remains null. Direct official project/model-card/benchmark audit retrieved 2027-01-01."
   }),
 ];
 

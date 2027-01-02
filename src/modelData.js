@@ -60,6 +60,9 @@ const aaModelLeaderboard = "https://artificialanalysis.ai/leaderboards/models";
 // The 2027-01-01 refresh adds InclusionAI's Uni-Merge Qwen3.8-27B General
 // 10-in-1 after the official project release marker; its exact Artificial
 // Analysis Coding Index is unavailable and remains null.
+// The 2027-01-02 refresh adds Arcee AI's Neo-Flash-Base after its January 1
+// maker announcement; its exact Artificial Analysis Coding Index is not
+// listed and remains null. Neo-Lite-Base is excluded as an explicit lite tier.
 export const AA_INTELLIGENCE_SCORES = {
   "Agnes 2.5 Pro Theta": [24, "default", "https://artificialanalysis.ai/models/agnes-2-5-pro-theta"],
   "Agnes 3.0 Flash": [36, "default", "https://artificialanalysis.ai/models/agnes-3-0-flash"],
@@ -2622,6 +2625,18 @@ export const RELEASES = [
       "inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1",
     ],
     notes: "InclusionAI's official Uni-merge GitHub release notes and project page mark the Qwen3.8-27B General 10-in-1 model as a 2027-01-01 release. The official Hugging Face model card identifies a distinct BF16 merged model built from ten Qwen3.8-27B LLM/MLLM specialists, including coding/SWE, terminal verification, long-horizon agent execution, tool use, GUI grounding, and document/OCR specialists; it reports gains on LiveCodeBench, Terminal-Bench, and tool-use evaluations. This is a substantive specialized-base family line, not the existing Qwen3.5 or Qwen4 Uni-Merge series, a harness, provider integration, quantization, serving alias, or pure snapshot. The official HF model API createdAt marker is 2026-12-31T14:14:13Z and is retained as supporting registry evidence, while the maker's explicit 2027-01-01 release marker controls the dashboard releaseDate. The exact Artificial Analysis candidate URL https://artificialanalysis.ai/models/uni-merge-qwen3-8-27b-general-10in1 could not be independently fetched because the dynamic page triggered anti-bot retrieval failure, and Easy Benchmarks returned Model Not Found; no exact Artificial Analysis Coding Index or Intelligence Index value is stored. LiveCodeBench, Terminal-Bench, maker benchmarks, and the base Qwen3.8 model's metrics are not substitutes, so codingIndex remains null. Direct official project/model-card/benchmark audit retrieved 2027-01-01."
+  }),
+  release({
+    model: "Neo-Flash-Base",
+    provider: "Arcee AI",
+    group: "Chinese+Other",
+    releaseDate: "2027-01-01",
+    codingIndex: null,
+    focus: ["agentic", "programming"],
+    releaseCategory: "base",
+    sourceUrl: "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+    aliases: ["Neo-Flash-Base", "arcee-ai/Neo-Flash-Base", "neo-flash-base"],
+    notes: "Arcee AI's official January 1, 2027 announcement releases Neo-Flash-Base as the base model from its second-generation pre-training run: a 426B-parameter sparse MoE with 40% code in pre-training, explicit agentic-coding targeting, long-context training, and repository/PR-based synthetic coding data. The official Hugging Face model card independently identifies it as an instruction-untuned base model for text completion and fine-tuning. Neo-Lite-Base is not represented because the dashboard excludes explicit lite tiers. The exact Artificial Analysis candidate URL https://artificialanalysis.ai/models/arcee-neo-flash-base returned 404, the live Artificial Analysis leaderboard exposed Arcee Trinity rows but no Neo-Flash row, and Easy Benchmarks returned Model Not Found; no exact Artificial Analysis Coding Index value is stored. Arcee's code-loss and internal evaluation figures are not the requested Coding Index, so codingIndex remains null. Direct official announcement/model-card/benchmark audit retrieved 2027-01-02."
   }),
 ];
 

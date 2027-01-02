@@ -104,18 +104,18 @@ test("release model names are unique", () => {
   assert.equal(new Set(models).size, models.length);
 });
 
-test("January 1 refresh preserves the December 2 baseline and adds the current model rows", () => {
-  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash", "Uni-Merge Qwen4 General 10-in-1", "MiniCPM-o 5.5", "Xing4.1 Flash", "Uni-Merge Qwen3.8 General 10-in-1"]);
+test("January 2 refresh preserves the December 2 baseline and adds the current model rows", () => {
+  const newModels = new Set(["GLM-5.4", "MiniCPM5-15B-A2.5B", "MiniMax M4", "Muse Ember 1.1", "Nanbeige4.3-3B", "MAI Code 2.1", "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Decision 2", "Nemotron 3.5 Decision 8B", "Seed 2.2 Turbo", "Coze 2.2 Turbo", "Gemini Titanium", "Gemini Helium", "Muse Glimmer 1.5", "Nemotron-Labs Cascade-3-30B-A3B", "Claude Opus 5.6", "Claude Sonnet 5.6", "GPT-6.2 Cyber", "Kimi K3.2 Flash", "Tencent Hy4.1 Flash", "Agent-Venus", "Dory 2.0 4B", "Uni-Merge Qwen3.5 General 10-in-1", "Uni-Merge Qwen3.5 Domain-Mix 16-in-1", "Ling 3.3 Flash", "Uni-Merge Qwen4 General 10-in-1", "MiniCPM-o 5.5", "Xing4.1 Flash", "Uni-Merge Qwen3.8 General 10-in-1", "Neo-Flash-Base"]);
   const correctionModels = new Set(["Ling 3.2 Flash", "Agnes 3.0 Pro", "SubQ Savant 1.5"]);
   const baseline = RELEASES.filter((release) => !newModels.has(release.model) && !correctionModels.has(release.model));
 
   assert.equal(baseline.length, 187, "December 2 baseline row count before the current refresh");
   assert.equal(new Set(baseline.map((release) => release.model)).size, 187);
   assert.equal(Math.max(...baseline.map((release) => Date.parse(release.releaseDate))), Date.parse("2026-12-01"));
-  assert.equal(RELEASES.length, 220);
-  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 220);
+  assert.equal(RELEASES.length, 221);
+  assert.equal(new Set(RELEASES.map((release) => release.model)).size, 221);
   assert.equal(Math.max(...RELEASES.map((release) => Date.parse(release.releaseDate))), Date.parse("2027-01-01"));
-  assert.ok(RELEASES.every((release) => release.releaseDate <= "2027-01-01"), "no row is later than the research cutoff");
+  assert.ok(RELEASES.every((release) => release.releaseDate <= "2027-01-02"), "no row is later than the research cutoff");
 });
 
 test("December 28 correction adds Agnes 3.0 Pro with official provenance and exact metric unknowns", () => {
@@ -2335,4 +2335,29 @@ test("January 1 adds InclusionAI Uni-Merge Qwen3.8 with official scope and exact
   assert.match(merge.notes, /anti-bot retrieval failure/i);
   assert.match(merge.notes, /Easy Benchmarks returned Model Not Found/i);
   assert.match(merge.notes, /codingIndex remains null/i);
+});
+
+test("January 2 adds Arcee Neo-Flash-Base with official scope and exact metric unknown", () => {
+  const neo = RELEASES.find((release) => release.model === "Neo-Flash-Base");
+
+  assert.ok(neo);
+  assert.equal(neo.provider, "Arcee AI");
+  assert.equal(neo.group, "Chinese+Other");
+  assert.equal(neo.releaseDate, "2027-01-01");
+  assert.equal(neo.releaseCategory, "base");
+  assert.equal(neo.sourceType, "official");
+  assert.deepEqual(neo.focus, ["agentic", "programming"]);
+  assert.equal(neo.sourceUrl, "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base");
+  assert.deepEqual(neo.aliases, ["Neo-Flash-Base", "arcee-ai/Neo-Flash-Base", "neo-flash-base"]);
+  assert.equal(neo.codingIndex, null);
+  assert.equal(neo.scoreSourceUrl, undefined);
+  assert.equal(neo.intelligenceIndex, null);
+  assert.equal(neo.intelligenceIndexConfiguration, null);
+  assert.equal(neo.intelligenceIndexSourceUrl, null);
+  assert.match(neo.notes, /January 1, 2027 announcement.*426B-parameter sparse MoE/i);
+  assert.match(neo.notes, /40% code.*agentic-coding targeting/i);
+  assert.match(neo.notes, /Neo-Lite-Base.*explicit lite tiers/i);
+  assert.match(neo.notes, /Artificial Analysis candidate URL.*returned 404/i);
+  assert.match(neo.notes, /Easy Benchmarks returned Model Not Found/i);
+  assert.match(neo.notes, /codingIndex remains null/i);
 });

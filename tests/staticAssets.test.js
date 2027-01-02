@@ -31,13 +31,14 @@ test("app date defaults are derived from release data", async () => {
   assert.doesNotMatch(app, /const TODAY = "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("HTML and module imports use the January 1 refresh cache key", async () => {
+test("HTML and module imports use the January 2 refresh cache key", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
 
-  assert.match(html, /src="\.\/src\/app\.js\?v=20270101a"/);
-  assert.match(app, /"\.\/modelData\.js\?v=20270101a"/);
-  assert.match(app, /"\.\/dashboardLogic\.js\?v=20270101a"/);
+  assert.match(html, /src="\.\/src\/app\.js\?v=20270102a"/);
+  assert.match(app, /"\.\/modelData\.js\?v=20270102a"/);
+  assert.match(app, /"\.\/dashboardLogic\.js\?v=20270102a"/);
+  assert.doesNotMatch(`${html}\n${app}`, /20270101a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261231a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261230a/);
   assert.doesNotMatch(`${html}\n${app}`, /20261229a/);
@@ -168,6 +169,7 @@ test("provider release checklist covers configured discovery sources including C
     ["LongCat", "https://longcat.ai/blog/longcat-2.0"],
     ["Thinking Machines", "https://huggingface.co/blog/thinkingmachines-inkling"],
     ["Arcee AI", "https://huggingface.co/arcee-ai"],
+    ["Arcee AI", "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base"],
     ["Celeris", "https://celeris.ai/celeris-1-magnus"],
     ["InclusionAI", "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante"],
     ["Moonshot.ai", "https://www.kimi.ai/blog/kimi-k3-1-pro"],
@@ -179,6 +181,9 @@ test("provider release checklist covers configured discovery sources including C
     assert.ok(provider.primarySources.includes(requiredSource), `${providerName}: ${requiredSource}`);
     assert.ok(provider.searchQueries.some((query) => query.includes("{since}")), providerName);
   }
+
+  const arcee = config.providers.find((entry) => entry.name === "Arcee AI");
+  assert.ok(arcee.searchQueries.some((query) => query.includes("Neo-Flash-Base") && query.includes("{since}")));
 
   const inception = config.providers.find((entry) => entry.name === "Inception");
   assert.ok(inception.primarySources.includes("https://inceptionlabs.ai/blog/introducing-mercury-3"));

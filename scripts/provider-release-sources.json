@@ -592,11 +592,13 @@
       "primarySources": [
         "https://arcee.ai/",
         "https://arcee.ai/trinity",
+        "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
         "https://huggingface.co/arcee-ai",
         "https://docs.arcee.ai/get-started/models-overview"
       ],
       "searchQueries": [
         "site:arcee.ai Trinity model coding agentic after:{since}",
+        "site:arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base Neo-Flash-Base model coding agentic after:{since}",
         "site:huggingface.co/arcee-ai Trinity model tool calling coding after:{since}",
         "site:docs.arcee.ai Trinity model agentic coding after:{since}"
       ],

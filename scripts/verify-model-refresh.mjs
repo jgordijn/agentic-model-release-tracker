@@ -170,6 +170,9 @@ const requiredUrls = [
   "https://www.teleai.com.cn/",
   "https://artificialanalysis.ai/models/xing4-1-flash",
   "https://easy-benchmarks.com/models/xing4-1-flash",
+  "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+  "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+  "https://huggingface.co/api/models/arcee-ai/Neo-Flash-Base",
   "https://artificialanalysis.ai/leaderboards/models",
 ];
 const benchmarkAuditUrls = [
@@ -210,6 +213,8 @@ const benchmarkAuditUrls = [
   "https://easy-benchmarks.com/models/uni-merge-qwen3-8-27b-general-10in1",
   "https://artificialanalysis.ai/models/xing4-1-flash",
   "https://easy-benchmarks.com/models/xing4-1-flash",
+  "https://artificialanalysis.ai/models/arcee-neo-flash-base",
+  "https://easy-benchmarks.com/models/arcee-neo-flash-base",
 ];
 for (const required of requiredUrls) urls.add(required);
 for (const url of benchmarkAuditUrls) urls.add(url);
